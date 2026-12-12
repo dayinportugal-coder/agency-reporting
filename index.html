@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Reporting Automation for Small Agencies | Pedro Carvalho</title>
+<meta name="description" content="Fixed-price reporting automation for small marketing agencies. Monthly client reports and dashboards in Google Sheets or Excel, delivered in 5-10 days. Written scope, screen-recorded walkthrough, no calls.">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--brand:#0f766e;--brand-d:#115e59;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-weight:700}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600}
+.btn:hover{background:var(--brand-d)}
+.btn.alt{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.hero{padding:64px 0 48px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:720px}
+.hero .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;background:#ccfbf1;color:var(--brand-d);font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+section{padding:44px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:720px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 6px;font-size:20px}
+.price{font-size:34px;font-weight:800;margin:6px 0}
+.price small{font-size:14px;font-weight:500;color:var(--muted)}
+.card ul{padding-left:18px;margin:12px 0}
+.card li{margin:6px 0}
+.featured{border:2px solid var(--brand);position:relative}
+.tag{position:absolute;top:-12px;right:16px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.ba{grid-template-columns:1fr}}
+.before{border-left:4px solid #ef4444}.after{border-left:4px solid var(--brand)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{padding:32px 0;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">Pedro Carvalho <span style="font-weight:400;color:var(--muted)">· Day in Portugal</span></div>
+  <a class="btn" href="mailto:dayinportugal@gmail.com?subject=Reporting%20automation%20quote&body=Hi%20Pedro%2C%20here%20is%20our%20current%20monthly%20report%20workflow%3A">Request a fixed quote</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="pill">For small marketing &amp; e-commerce agencies</span>
+  <h1>Stop rebuilding the same client reports every month.</h1>
+  <p class="lead">I turn your messy monthly reporting spreadsheets into an automated Google Sheets or Excel system: raw exports in, a clean client-ready dashboard and report summary out. Fixed price, delivered in 5&ndash;10 days, everything in writing.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:dayinportugal@gmail.com?subject=Reporting%20automation%20quote&body=Hi%20Pedro%2C%20here%20is%20our%20current%20monthly%20report%20workflow%3A">Email me your current report</a>
+    <a class="btn alt" href="#packages">See fixed-price packages</a>
+  </div>
+  <p class="note" style="margin-top:14px">Send your current spreadsheet or workflow by email. You get a short screen-recorded breakdown and a fixed quote back. No calls, no meetings.</p>
+</div>
+
+<section class="alt"><div class="wrap">
+  <h2>The problem</h2>
+  <p class="sub">Monthly reporting is billable-time you can't bill. For most small agencies it looks like this:</p>
+  <div class="ba">
+    <div class="card before"><h3>Before</h3><ul>
+      <li>Export CSVs from ad platforms, analytics and the store, every month, for every client</li>
+      <li>Copy-paste into a spreadsheet that only one person understands</li>
+      <li>Fix broken formulas and charts by hand before each send</li>
+      <li>Hours per client, and every client looks slightly different</li>
+    </ul></div>
+    <div class="card after"><h3>After</h3><ul>
+      <li>Paste or drop the exports into one input tab</li>
+      <li>Formulas clean, merge and calculate the KPIs (spend, revenue, ROAS, CPA, MoM change)</li>
+      <li>Dashboard and plain-English summary table update by themselves</li>
+      <li>Same branded layout for every client, with a handover guide for your team</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+  <h2>Fixed-price packages</h2>
+  <p class="sub">One price, written scope, no hourly surprises. Pay 50% to start and 50% on delivery.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Starter</h3><div class="price">&euro;600 <small>fixed</small></div><p class="note">Delivery: 5 business days</p>
+      <ul>
+        <li>1 reporting template (Google Sheets or Excel)</li>
+        <li>1 data source (e.g. Google Ads, Meta Ads, GA4 or Shopify export)</li>
+        <li>KPI dashboard with charts, month-on-month change and a summary table</li>
+        <li>Written handover guide</li>
+        <li>Screen-recorded walkthrough (screen + voice)</li>
+        <li>1 round of revisions</li>
+      </ul></div>
+    <div class="card featured"><span class="tag">Most chosen for 3&ndash;10 clients</span><h3>Growth</h3><div class="price">&euro;1,200 <small>fixed</small></div><p class="note">Delivery: 7 business days</p>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>Up to 3 data sources combined in one report</li>
+        <li>Your agency branding (colours, logo, layout)</li>
+        <li>Multi-client master tab, up to 5 client reports</li>
+        <li>Anomaly flags (spend spikes, CPA or ROAS drops)</li>
+        <li>2 rounds of revisions + 14 days of email support</li>
+      </ul></div>
+    <div class="card"><h3>Scale</h3><div class="price">&euro;2,000 <small>fixed</small></div><p class="note">Delivery: 10 business days</p>
+      <ul>
+        <li>Everything in Growth</li>
+        <li>Up to 10 client reports, plus an agency-wide overview</li>
+        <li>Per-client profitability view (retainer vs. hours, if you share your time data)</li>
+        <li>Automation of the repeatable steps (Apps Script or Power Query, where the sources allow it)</li>
+        <li>Full documentation and a short training video for your team</li>
+        <li>3 rounds of revisions + 30 days of email support</li>
+      </ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">Prices in euros, one-off. Where VAT applies it is added on the invoice; otherwise the invoice states the applicable exemption or reverse-charge wording. Different needs (more clients, other sources)? Email me and I will quote a fixed price in writing.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>How it works (100% in writing)</h2>
+  <ol class="steps" style="margin-top:20px">
+    <li><strong>You email your current report or workflow.</strong> A sample spreadsheet and a short description is enough. Anonymise client data if you prefer.</li>
+    <li><strong>You get a 2-minute screen-recorded breakdown and a fixed quote</strong> (by email, normally within 2 business days): what I would automate, what it saves, which package fits.</li>
+    <li><strong>You accept by replying "accepted".</strong> I send an invoice for 50% and a one-page written scope.</li>
+    <li><strong>I build it.</strong> Delivery in 5&ndash;10 business days depending on the package. You get the file, the handover guide and the walkthrough video.</li>
+    <li><strong>Review and final 50%.</strong> Revisions as included in your package, then the final invoice.</li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What you get</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Built in a tool you already own</h3><p>Google Sheets or Excel. No new subscription, no lock-in, no login shared with a third-party platform. You keep the files and the formulas.</p></div>
+    <div class="card"><h3>Documented, so your team can run it</h3><p>Every file ships with a written guide and a screen-recorded walkthrough, so reporting no longer depends on one person.</p></div>
+    <div class="card"><h3>Fast because AI does the heavy lifting</h3><p>AI tools draft the formulas, checks and documentation; I review and test every file against your sample data before it reaches you.</p></div>
+    <div class="card"><h3>Light on your data</h3><p>I only need exports or anonymised samples, never your ad-account logins. Files you send are deleted from my systems within 30 days after final delivery, on request sooner.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Do we need to get on a call?</summary><p>No. Everything happens by email and recorded screen walkthroughs, so it fits around your calendar.</p></details>
+  <details><summary>Which data sources can you connect?</summary><p>Anything that exports to CSV or Sheets/Excel: Google Ads, Meta Ads, TikTok Ads, GA4, Shopify, WooCommerce, Stripe exports and similar. If a source cannot be exported, I will say so in the quote.</p></details>
+  <details><summary>Is it really fixed price?</summary><p>Yes. The scope in the written quote is the price. If something outside the scope comes up, I tell you before doing it and you decide.</p></details>
+  <details><summary>What if it doesn't work with our data?</summary><p>I test with your sample before delivering. If I can't deliver what the written scope describes, you do not pay the final 50%.</p></details>
+  <details><summary>Who owns the files?</summary><p>You do. You get the full, unlocked spreadsheet and can reuse it for as many clients as you like.</p></details>
+  <details><summary>How do I pay?</summary><p>By invoice (bank transfer or payment link included in the invoice). 50% at the start, 50% on delivery.</p></details>
+</div></section>
+
+<section><div class="wrap" style="text-align:center">
+  <h2>Send me your current monthly report</h2>
+  <p class="sub" style="margin-left:auto;margin-right:auto">Reply with the spreadsheet or a description of the workflow, and I will send a 2-minute screen-recorded breakdown plus a fixed quote.</p>
+  <a class="btn" href="mailto:dayinportugal@gmail.com?subject=Reporting%20automation%20quote&body=Hi%20Pedro%2C%20here%20is%20our%20current%20monthly%20report%20workflow%3A">dayinportugal@gmail.com</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <strong>Pedro Carvalho</strong> &middot; Day in Portugal &middot; Portugal &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a><br>
+  Independent IT consulting (reporting and spreadsheet automation). All communication in writing.
+</div></footer>
+</body>
+</html>
