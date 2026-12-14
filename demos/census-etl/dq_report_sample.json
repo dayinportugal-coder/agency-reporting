@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-12-14T09:00:00Z-backfill",
+  "records_checked": 48210,
+  "duplicates_removed": 12,
+  "suppressed_flagged": 318,
+  "missing": 41,
+  "moe_gt_estimate": 3,
+  "yoy_outliers": [
+    {
+      "geoid": "1600000US0612345",
+      "variable": "B25001_001E",
+      "from": 2021,
+      "to": 2022,
+      "change_pct": 41.7,
+      "action": "review"
+    }
+  ],
+  "note": "illustrative sample"
+}

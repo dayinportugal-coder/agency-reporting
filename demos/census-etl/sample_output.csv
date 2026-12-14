@@ -1,0 +1,7 @@
+geoid,name,dataset,vintage,variable,label,estimate,moe,flag,source_sha
+1600000US0644000,"Los Angeles city, CA",acs5,2022,B01003_001E,total_pop,3881041,0,ok,9f2ca1
+1600000US0644000,"Los Angeles city, CA",acs5,2022,B19013_001E,median_hh_income,76135,660,ok,9f2ca1
+1600000US0667000,"San Francisco city, CA",acs5,2022,B25001_001E,housing_units,418207,1028,ok,9f2ca1
+1600000US0600884,"Alturas city, CA",acs5,2022,B19013_001E,median_hh_income,,,suppressed,9f2ca1
+1600000US0668000,"San Jose city, CA",dec,2020,P1_001N,total_pop,1013240,,ok,4be07c
+# illustrative sample in ACS/Decennial table shape; not official figures
