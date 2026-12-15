@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TradingView chart alert agent · Demo by Day in Portugal</title>
+<style>:root{--ink:#0f172a;--mut:#64748b;--bg:#f4f6fb;--acc:#2563eb;--acc2:#f59e0b;--line:#e2e8f0;--up:#16a34a;--dn:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:22px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;min-width:0}.grid{display:grid;gap:16px}.lay>*{min-width:0}.lay{grid-template-columns:300px 1fr 340px}@media(max-width:1100px){.lay{grid-template-columns:1fr 1fr}.lay>.c2{grid-column:1/-1;order:-1}}@media(max-width:700px){.lay{grid-template-columns:1fr}main{padding:12px}}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:16px;margin:0 0 10px}h3{font-size:12px;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button.x{background:none;color:var(--mut);padding:2px 6px;font-size:16px}
+input[type=text]{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:13.5px}
+.ch{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.ch.on{border-color:var(--acc);background:#eff6ff}.ch .s{font-weight:800}.ch .u{font-size:11.5px;color:var(--mut);word-break:break-all}.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#e2e8f0;color:#334155;margin-top:3px}.tag.g{background:#dcfce7;color:#166534}.tag.y{background:#fef3c7;color:#92400e}
+.price{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.chg{font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}
+canvas#chart{width:100%;height:auto;aspect-ratio:760/470;display:block;border-radius:10px;background:#0b1220}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left}th{font-size:11px;text-transform:uppercase;color:var(--mut);background:#f8fafc}td.n{text-align:right;font-variant-numeric:tabular-nums}.tw{overflow-x:auto}
+.log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#0f172a;color:#cbd5e1;border-radius:10px;padding:10px;height:230px;overflow:auto;white-space:pre-wrap}.log .f{color:#4ade80}.log .s{color:#94a3b8}.log .w{color:#fbbf24}.log .r{color:#f87171}
+.tg{background:#17212b;border-radius:12px;padding:10px;height:560px;overflow:auto}.tgh{color:#fff;font-weight:700;font-size:14px;padding:4px 4px 10px;border-bottom:1px solid #ffffff15;margin-bottom:8px}.tgh small{display:block;color:#7f91a4;font-weight:500}.msg{background:#182533;color:#e9eef4;border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13px;white-space:pre-wrap;border-left:3px solid #5288c1}.msg.buy{border-left-color:#4ade80}.msg.sell{border-left-color:#f87171}.msg.info{border-left-color:#fbbf24}.msg .t{color:#7f91a4;font-size:11px;text-align:right;margin-top:4px}
+.note{background:#fff7e6;border:1px solid #fde3a7;border-radius:10px;padding:10px 12px;font-size:13px}.ctrl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:560px){.kv{grid-template-columns:1fr 1fr}}.kv div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px}.kv b{display:block;font-size:15px}.kv span{font-size:11.5px;color:var(--mut)}
+footer{max-width:1240px;margin:10px auto 30px;padding:0 22px;color:var(--mut);font-size:12px}</style></head><body>
+<header class="top"><div><b style="font-size:17px">Chart Alert Agent</b> <small>· reads your TradingView analysis, watches price, alerts on Telegram</small></div><span class="badge">DEMO · simulated prices</span></header>
+<main>
+<div class="note" style="margin-bottom:16px"><b>Not financial advice.</b> Signals are alerts based on your own chart annotations, not guarantees. In production prices come from an authorized market data API (exchange API such as Binance/Crypto.com or a licensed data provider), chart snapshots you publish or share are read by a vision model, and access respects TradingView's terms (no scraping of private data, no bypassing logins). <b>Everything on this page is sample data</b>; the price feed is simulated.</div>
+<div class="grid lay">
+<div class="card">
+<h2>Charts watched</h2>
+<div id="charts"></div>
+<h3>Add a TradingView link</h3>
+<input type="text" id="url" placeholder="https://www.tradingview.com/x/AbCd1234/">
+<div class="ctrl"><button id="add">Add chart</button></div>
+<div class="mut" id="addmsg" style="font-size:12px;margin-top:6px"></div>
+<h3>Link check</h3>
+<div class="mut" style="font-size:12.5px"><b>/x/…</b> links are static snapshots: the agent re-reads them when you publish a new one. <b>/chart/…</b> layouts change live; they are read from a shared layout in your own account, and an edit triggers a re-read and an "analysis updated" message.</div>
+</div>
+<div class="c2">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px"><div><div class="mut" id="pair" style="font-weight:700"></div><div><span class="price" id="px"></span> <span class="chg" id="chg"></span></div></div><div class="mut" style="font-size:12px;text-align:right">Daily candles · <span id="cnt"></span><br>Feed: <b>simulated</b> (sample data)</div></div>
+<canvas id="chart" width="760" height="470" style="margin-top:8px"></canvas>
+<div class="ctrl"><button id="play">Pause feed</button><button class="alt" id="step">Next daily close</button><button class="alt" id="edit">Simulate: author edits the chart</button><button class="alt" id="restart">Restart</button></div>
+</div>
+<div class="card"><h2>Levels read from the chart annotations</h2><div class="mut" style="font-size:12.5px;margin-bottom:8px" id="ver"></div><div class="kv" id="kv"></div><div class="tw" style="margin-top:10px"><table><thead><tr><th>Level</th><th>Role</th><th class="n">Price</th><th>Source on chart</th><th class="n">Conf.</th></tr></thead><tbody id="lv"></tbody></table></div></div>
+<div class="card"><h2>Rule engine</h2><div class="mut" style="font-size:12.5px;margin-bottom:8px">Signals fire only on a <b>daily or weekly candle close</b> beyond a level. Intrabar touches are logged as "waiting for close". The same level and direction cannot alert again within an 8-candle cooldown, so there are no duplicates.</div><div class="log" id="log"></div></div>
+</div>
+<div class="card"><h2>Telegram preview</h2><div class="tg"><div class="tgh">Chart Alert Agent<small>bot · alerts to your private chat</small></div><div id="tg"></div></div></div>
+</div>
+</main>
+<footer>Demo built by Pedro · Day in Portugal. Sample data only: charts, annotation levels, prices and alerts are invented and simulated in your browser. Not financial advice. In the real project: Python worker, authorized market data API, a vision model to read the chart snapshots, rules stored per chart, Telegram Bot API, running 24/7 on a small VPS.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function series(pts,n,seed,vol){const r=rnd(seed),out=[];for(let i=0;i<n;i++){const t=i/(n-1)*(pts.length-1),k=Math.min(Math.floor(t),pts.length-2),f=t-k;const base=pts[k]+(pts[k+1]-pts[k])*f;out.push(base*(1+(r()-.5)*vol))}return out}
+function candles(closes,seed,vol){const r=rnd(seed);let prev=closes[0];return closes.map(c=>{const o=prev,h=Math.max(o,c)*(1+r()*vol),l=Math.min(o,c)*(1-r()*vol);prev=c;return{o,h,l,c}})}
+const CH=[
+ {sym:'CRO/USDT',url:'https://www.tradingview.com/x/CRo3779W/',type:'snapshot',dec:5,
+  wave:'Impulse (1)-(5) down complete at 0.03010; new wave 1 up in progress, wave 2 held above 0.03010',next:'Wave 3 up toward the 0.5 and 0.618 retracements',
+  levels:[{n:'Fib 0.382',role:'trigger',dir:'up',p:0.03779,src:'Fibonacci retracement 0.05023 → 0.03010',cf:.96},{n:'Fib 0.5',role:'target',p:0.04017,src:'Fibonacci retracement',cf:.95},{n:'Fib 0.618',role:'target',p:0.04254,src:'Fibonacci retracement',cf:.95},{n:'Resistance',role:'resistance',p:0.03650,src:'Horizontal zone 0.0362–0.0365',cf:.88},{n:'Support',role:'support',p:0.03380,src:'Horizontal zone',cf:.86},{n:'Wave 2 low',role:'invalidation',p:0.03010,src:'Label "(5)" / "2" low',cf:.92}],
+  hist:series([0.0502,0.046,0.0475,0.041,0.0425,0.0345,0.0362,0.0301,0.0352,0.0331,0.0366],70,11,.012),
+  fut:[0.03700,0.03735,0.03760,0.03730,0.03792,0.03860,0.03912,0.03845,0.03765,0.03830,0.03950,0.04030,0.04105,0.04180,0.04262,0.04210,0.04150,0.04230,0.04300,0.04250],wick:{2:0.03812}},
+ {sym:'BTC/USDT',url:'https://www.tradingview.com/chart/Kp8sLmQ2/',type:'layout',dec:0,
+  wave:'Wave (iv) correction ended at 86,900; wave (v) up expected',next:'Wave (v) toward the 1.0 extension',
+  levels:[{n:'Fib 0.618',role:'trigger',dir:'up',p:97400,src:'Fibonacci retracement 104,800 → 86,900',cf:.94},{n:'Fib ext. 1.0',role:'target',p:104800,src:'Trend-based Fib extension',cf:.9},{n:'Support',role:'support',p:91200,src:'Trendline + zone',cf:.85},{n:'Wave (iv) low',role:'invalidation',p:86900,src:'Label "(iv)"',cf:.93}],
+  hist:series([104800,99000,101500,92000,95500,86900,93000,90500,95800],70,23,.01),
+  fut:[96200,96900,97100,96500,97900,98600,99800,98900,100900,102300,101400,103200,104100,105200,104300,103800,105600,106100,105000,106400],wick:{2:97650}},
+ {sym:'SOL/USDT',url:'https://www.tradingview.com/x/So1AbcZ9/',type:'snapshot',dec:2,
+  wave:'Correction A-B-C: wave B top at 196.00; wave C down expected',next:'Wave C down toward the 0.786 retracement',
+  levels:[{n:'Support (wave A low)',role:'trigger',dir:'down',p:182.50,src:'Horizontal zone + label "A"',cf:.9},{n:'Fib 0.786',role:'target',p:164.20,src:'Fibonacci retracement 150 → 196',cf:.91},{n:'Wave B high',role:'invalidation_short',p:196.00,src:'Label "B"',cf:.93}],
+  hist:series([170,188,176,194,181,196,190,186.5],70,37,.012),
+  fut:[185.6,184.4,183.1,183.9,181.7,179.2,176.5,178.8,174.1,171.3,168.9,170.2,166.8,163.9,165.2,162.7,166.4,164.1,161.9,160.5],wick:{2:182.1}}
+];
+let sel=0,run=true,tick=0,TICKS=6,idx=0;const COOL=8;
+CH.forEach(c=>{c.ver=1;reset(c)});
+function reset(c){c.cd=candles(c.hist,c.sym.length*7,.012);c.i=0;c.cur=null;c.fired={};c.log=[];c.wk=0}
+let tgMsgs=[];
+function fmt(c,p){return p.toLocaleString('en-US',{minimumFractionDigits:c.dec,maximumFractionDigits:c.dec})}
+function pct(a,b){return((b-a)/a*100).toFixed(1)}
+function dayLabel(c){return 'D'+(c.cd.length+1)}
+function addLog(c,cls,txt){c.log.push([cls,`[${c.sym} ${dayLabel(c)}] ${txt}`]);if(c.log.length>120)c.log.shift()}
+function tg(kind,txt){const d=new Date();tgMsgs.unshift({kind,txt,t:d.toTimeString().slice(0,5)});if(tgMsgs.length>40)tgMsgs.pop();drawTG()}
+function drawTG(){$('tg').innerHTML=tgMsgs.length?tgMsgs.map(m=>`<div class="msg ${m.kind}">${m.txt}<div class="t">${m.t} (simulated)</div></div>`).join(''):'<div class="mut" style="color:#7f91a4;font-size:13px;padding:6px">No alerts yet. Alerts appear here only after a candle closes beyond a level.</div>'}
+function L(c,role){return c.levels.find(l=>l.role==role)}
+function nextTarget(c,price,up){const ts=c.levels.filter(l=>l.role=='target').map(l=>l.p).sort((a,b)=>up?a-b:b-a);return ts.find(p=>up?p>price:p<price)||ts[ts.length-1]}
+function signal(c,side,lvl,close,reason,weekly){const up=side=='BUY';const inv=up?L(c,'invalidation'):L(c,'invalidation_short');const tgt=nextTarget(c,close,up);
+ const g=(Math.abs(tgt-close)/close*100).toFixed(1),loss=(Math.abs(inv.p-close)/close*100).toFixed(1);
+ tg(up?'buy':'sell',`<b>${up?'BUY':'SELL'} signal · ${c.sym}</b>\nPrice: ${fmt(c,close)} (${weekly?'weekly':'daily'} close)\nReason: ${reason}\nNext expected move: ${c.next}\nTarget: ${fmt(c,tgt)} (+${g}% potential gain)\nInvalidation: ${fmt(c,inv.p)} (-${loss}% potential loss)\nChart: ${c.url}\n<i>Alert from your chart annotations, not financial advice.</i>`)}
+function evalClose(c,k){const prev=c.cd[c.cd.length-1].c,close=k.c;const weekly=(c.cd.length+1)%7==0;
+ let any=false;
+ c.levels.forEach(l=>{const crossUp=prev<l.p&&close>=l.p,crossDn=prev>l.p&&close<=l.p;const wickUp=prev<l.p&&close<l.p&&k.h>=l.p,wickDn=prev>l.p&&close>l.p&&k.l<=l.p;
+  if(wickUp||wickDn){const isT=l.role=='trigger'&&(l.dir=='up')==wickUp;addLog(c,isT?'w':'s',isT?`wick ${wickUp?'above':'below'} ${l.n} ${fmt(c,l.p)} but close ${fmt(c,close)} did not confirm: waiting for close, no alert`:`intrabar retest of ${l.n} ${fmt(c,l.p)} held on the close: no alert`);return}
+  if(!crossUp&&!crossDn)return;any=true;const dir=crossUp?'up':'down',key=l.n+':'+dir;const last=c.fired[key];
+  if(last!=null&&c.cd.length-last<COOL){addLog(c,'s',`duplicate suppressed: ${l.n} ${dir} already handled ${c.cd.length-last} candle(s) ago (cooldown ${COOL})`);return}
+  c.fired[key]=c.cd.length;
+  if(l.role=='trigger'&&l.dir==dir){addLog(c,'f',`SIGNAL: ${weekly?'weekly':'daily'} close ${fmt(c,close)} ${dir=='up'?'above':'below'} ${l.n} ${fmt(c,l.p)} → Telegram sent`);signal(c,dir=='up'?'BUY':'SELL',l,close,`${weekly?'Weekly':'Daily'} close ${dir=='up'?'above':'below'} ${l.n} (${fmt(c,l.p)}). ${c.wave}.`,weekly)}
+  else if(l.role=='trigger'){addLog(c,'w',`close back ${dir=='up'?'above':'below'} ${l.n}: breakout weakened → info alert`);tg('info',`<b>Watch · ${c.sym}</b>\nPrice ${fmt(c,close)} closed back ${dir=='up'?'above':'below'} ${l.n} (${fmt(c,l.p)}). The breakout is not confirmed any more; the invalidation level is unchanged.`)}
+  else if(l.role=='target'&&(dir=='up')!=(c.levels.find(z=>z.role=='trigger').dir=='down')){addLog(c,'f',`target reached: ${l.n} ${fmt(c,l.p)} → Telegram sent`);tg('info',`<b>Target reached · ${c.sym}</b>\n${l.n} at ${fmt(c,l.p)} hit on the daily close (${fmt(c,close)}). ${(()=>{const n=nextTarget(c,close,dir=='up');return (dir=='up'?n>close:n<close)?'Next target on your chart: '+fmt(c,n)+'.':'This is the last target drawn on your chart.'})()} Consider your exit plan.`)}
+  else if(l.role=='invalidation'&&dir=='down'||l.role=='invalidation_short'&&dir=='up'){addLog(c,'r',`INVALIDATION: close beyond ${l.n} → Telegram sent`);tg('sell',`<b>Invalidation · ${c.sym}</b>\nClose ${fmt(c,close)} beyond ${l.n} (${fmt(c,l.p)}). The wave count on your chart is invalid; signals for this chart are paused until you update the analysis.`)}
+  else addLog(c,'s',`crossed ${l.role} ${l.n} ${fmt(c,l.p)} ${dir}: logged, no alert by rule`);
+ });
+ if(weekly){addLog(c,'s',`weekly candle closed at ${fmt(c,close)}`);const t=c.levels.find(l=>l.role=='trigger');const ok=t.dir=='up'?close>t.p:close<t.p;const key='weekly:'+t.n;if(ok&&!c.fired[key]){c.fired[key]=c.cd.length;addLog(c,'f','weekly close confirms the trigger → Telegram sent');tg('info',`<b>Weekly confirmation · ${c.sym}</b>\nWeekly candle closed at ${fmt(c,close)}, ${t.dir=='up'?'above':'below'} ${t.n} (${fmt(c,t.p)}). Signal confirmed on the higher timeframe.`)}}
+ if(!any&&!weekly)addLog(c,'s',`daily close ${fmt(c,close)}: no level crossed`);
+}
+function feed(c,final){if(c.i>=c.fut.length){return false}const target=c.fut[c.i],o=c.cd[c.cd.length-1].c;const r=rnd(c.cd.length*31+tick);if(!c.cur)c.cur={o,h:o,l:o,c:o};const f=final?1:tick/TICKS;let p=o+(target-o)*f+(final?0:(r()-.5)*Math.abs(target-o)*0.8);
+ if(!final&&c.wick&&c.wick[c.i]&&tick==Math.floor(TICKS/2))p=c.wick[c.i];c.cur.c=p;c.cur.h=Math.max(c.cur.h,p);c.cur.l=Math.min(c.cur.l,p);return true}
+function closeCandle(c){if(c.i>=c.fut.length)return;feed(c,true);const k=c.cur;evalClose(c,k);c.cd.push(k);c.cur=null;c.i++;if(c.i>=c.fut.length)addLog(c,'s','end of sample data for this chart');}
+function stepAll(final){CH.forEach(c=>{if(c.pending)return;if(final)closeCandle(c);else feed(c,false)})}
+let endT=0;function loop(){if(!run)return;if(CH.every(c=>c.i>=c.fut.length)){if(++endT>40){endT=0;CH.forEach(c=>{reset(c);addLog(c,'s','sample data replayed from the start')});tgMsgs=[];drawTG()}draw();return}tick++;if(tick>=TICKS){tick=0;stepAll(true)}else stepAll(false);draw()}
+setInterval(loop,350);
+function draw(){const c=CH[sel];drawList();const last=c.cur?c.cur.c:c.cd[c.cd.length-1].c,prev=c.cd[c.cd.length-1].c,p0=c.cd[c.cd.length-2]?.c||prev;
+ $('pair').textContent=c.sym+' · '+(c.type=='snapshot'?'snapshot link':'chart layout');$('px').textContent=fmt(c,last);const ch=c.cur?pct(prev,last):pct(p0,prev);$('chg').textContent=(ch>=0?'+':'')+ch+'%';$('chg').className='chg '+(ch>=0?'up':'dn');$('cnt').textContent=c.cd.length+' closed';
+ $('ver').innerHTML=`Snapshot v${c.ver} read by the vision model · wave count: <b>${c.wave}</b>`;
+ const tr=c.levels.find(l=>l.role=='trigger'),inv=c.levels.find(l=>l.role.startsWith('invalidation'));
+ $('kv').innerHTML=`<div><span>Bias</span><b class="${tr.dir=='up'?'up':'dn'}">${tr.dir=='up'?'Bullish':'Bearish'}</b></div><div><span>Trigger</span><b>${fmt(c,tr.p)}</b></div><div><span>Next target</span><b>${fmt(c,nextTarget(c,last,tr.dir=='up'))}</b></div><div><span>Invalidation</span><b>${fmt(c,inv.p)}</b></div>`;
+ const RN={trigger:'Trigger',target:'Target',resistance:'Resistance',support:'Support',invalidation:'Invalidation',invalidation_short:'Invalidation'};
+ $('lv').innerHTML=c.levels.map(l=>`<tr><td><b>${l.n}</b></td><td>${RN[l.role]}${l.dir?' ('+l.dir+')':''}</td><td class="n">${fmt(c,l.p)}</td><td>${l.src}</td><td class="n">${Math.round(l.cf*100)}%</td></tr>`).join('');
+ const lg=$('log');lg.innerHTML=c.log.map(([k,t])=>`<span class="${k}">${t}</span>`).join('\n')||'<span class="s">Waiting for the first candle close…</span>';lg.scrollTop=lg.scrollHeight;
+ chart(c)}
+function drawList(){$('charts').innerHTML=CH.map((c,i)=>`<div class="ch ${i==sel?'on':''}" data-i="${i}"><div><div class="s">${c.sym}</div><div class="u">${c.url}</div><span class="tag ${c.pending?'y':'g'}">${c.pending?'reading chart…':(c.type=='snapshot'?'static snapshot':'live layout')+' · watching'}</span></div><button class="x" data-del="${i}" title="Remove">×</button></div>`).join('')}
+$('charts').onclick=e=>{const d=e.target.dataset.del;if(d!=null){if(CH.length<=1)return;CH.splice(+d,1);if(sel>=CH.length)sel=CH.length-1;draw();return}const el=e.target.closest('.ch');if(el){sel=+el.dataset.i;draw()}};
+function chart(c){const cv=$('chart'),x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);x.fillStyle='#0b1220';x.fillRect(0,0,W,H);
+ const all=c.cur?c.cd.concat([c.cur]):c.cd;const vis=all.slice(-60);const ps=vis.flatMap(k=>[k.h,k.l]).concat(c.levels.map(l=>l.p));let mn=Math.min(...ps),mx=Math.max(...ps);const pad=(mx-mn)*.06;mn-=pad;mx+=pad;
+ const R=86,y=p=>H-28-(p-mn)/(mx-mn)*(H-50),cw=(W-R-20)/62;
+ x.strokeStyle='#ffffff10';x.lineWidth=1;for(let i=0;i<6;i++){const yy=20+i*(H-50)/5;x.beginPath();x.moveTo(0,yy);x.lineTo(W-R,yy);x.stroke()}
+ const COL={trigger:'#facc15',target:'#60a5fa',resistance:'#f472b6',support:'#a78bfa',invalidation:'#f87171',invalidation_short:'#f87171'};
+ x.font='bold 14px system-ui';c.levels.forEach(l=>{const yy=y(l.p);x.strokeStyle=COL[l.role];x.setLineDash(l.role.startsWith('target')?[8,6]:l.role.startsWith('inval')?[3,4]:[]);x.lineWidth=2;x.beginPath();x.moveTo(10,yy);x.lineTo(W-R,yy);x.stroke();x.setLineDash([]);x.fillStyle=COL[l.role];x.fillText(l.n,14,yy-6);x.fillRect(W-R+2,yy-12,R-6,24);x.fillStyle='#0b1220';x.font='bold 13px system-ui';x.fillText(fmt(c,l.p),W-R+6,yy+5);x.font='bold 14px system-ui'});
+ vis.forEach((k,i)=>{const cx=20+i*cw+cw/2,up=k.c>=k.o;x.strokeStyle=x.fillStyle=up?'#22c55e':'#ef4444';x.lineWidth=2;x.beginPath();x.moveTo(cx,y(k.h));x.lineTo(cx,y(k.l));x.stroke();const t=Math.min(y(k.o),y(k.c)),h=Math.max(2,Math.abs(y(k.o)-y(k.c)));x.fillRect(cx-cw*.35,t,cw*.7,h);if(k===c.cur){x.strokeStyle='#fff';x.lineWidth=1;x.strokeRect(cx-cw*.35-3,t-3,cw*.7+6,h+6)}});
+ // wave labels on historic swings
+ const labs=c.sym.startsWith('CRO')?['(3)','(4)','(5)','1','2']:c.sym.startsWith('BTC')?['(i)','(ii)','(iii)','(iv)']:['A','B'];const off=all.length-vis.length,sw=[];for(let i=3;i<vis.length-3;i++){if(off+i>=c.hist.length-2)break;const a=vis[i];const hi=vis.slice(i-3,i+4).every(b=>b.h<=a.h),lo=vis.slice(i-3,i+4).every(b=>b.l>=a.l);if(hi||lo)sw.push([i,hi?a.h:a.l,hi])}
+ const pick=sw.slice(-labs.length);x.font='bold 15px system-ui';pick.forEach(([i,p,hi],j)=>{const cx=20+i*cw+cw/2;x.fillStyle='#e2e8f0';x.textAlign='center';x.fillText(labs[j]||'',cx,hi?y(p)-10:y(p)+24);x.textAlign='left'});
+ x.fillStyle='#64748b';x.font='11px system-ui';x.fillText('Annotations as read from the chart snapshot (sample) · simulated prices',14,H-8)}
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause feed':'Resume feed'};
+$('step').onclick=()=>{tick=0;stepAll(true);draw()};
+$('restart').onclick=()=>{CH.forEach(reset);tgMsgs=[];drawTG();tick=0;draw()};
+$('edit').onclick=()=>{const c=CH[sel];const t=c.levels.filter(l=>l.role=='target').pop();const old=t.p;t.p=+(t.p*(c.levels.find(l=>l.role=='trigger').dir=='up'?1.04:0.96)).toFixed(c.dec+1);c.ver++;
+ addLog(c,'w',`chart changed: snapshot v${c.ver} detected (image hash differs) → re-read by vision model; ${t.n} moved ${fmt(c,old)} → ${fmt(c,t.p)}`);
+ tg('info',`<b>Analysis updated · ${c.sym}</b>\nYour chart changed (v${c.ver}). ${t.n}: ${fmt(c,old)} → ${fmt(c,t.p)}. Other levels unchanged. Rules updated automatically.`);draw()};
+$('add').onclick=()=>{const u=$('url').value.trim();const m=$('addmsg');
+ if(!/^https:\/\/(www\.)?tradingview\.com\/(x|chart)\/[A-Za-z0-9]+\/?/.test(u)){m.textContent='Please paste a tradingview.com/x/… snapshot or /chart/… layout link.';return}
+ if(CH.some(c=>c.url==u)){m.textContent='This chart is already being watched.';return}
+ const type=/\/x\//.test(u)?'snapshot':'layout';const c={sym:'ETH/USDT',url:u,type,dec:2,pending:true,ver:1,wave:'Wave 4 flat ended at 3,050; wave 5 up expected',next:'Wave 5 toward the 1.618 extension',
+  levels:[{n:'Resistance (wave 3 high)',role:'trigger',dir:'up',p:3420,src:'Horizontal zone + label "3"',cf:.89},{n:'Fib ext. 1.618',role:'target',p:3780,src:'Trend-based Fib extension',cf:.87},{n:'Wave 4 low',role:'invalidation',p:3050,src:'Label "4"',cf:.91}],
+  hist:series([2700,3100,2950,3440,3050,3300],70,51,.012),fut:[3330,3370,3405,3390,3445,3480,3520,3470,3560,3610,3580,3650,3700,3760,3795,3740,3810,3790,3850,3820],wick:{2:3428}};
+ reset(c);CH.push(c);sel=CH.length-1;$('url').value='';m.textContent=type=='snapshot'?'Static snapshot detected: reading it with the vision model (demo assigns sample ETH levels).':'Live layout detected: will be re-read on every change (demo assigns sample ETH levels).';draw();
+ setTimeout(()=>{c.pending=false;addLog(c,'s','chart read: 3 levels extracted, wave count recognised, rules created');draw()},1500)};
+drawTG();draw();
+</script></body></html>

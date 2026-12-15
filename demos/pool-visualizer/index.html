@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AI Pool Visualizer for pool builders · Demo by Day in Portugal</title>
+<style>:root{--ink:#0b2540;--mut:#5b6475;--bg:#f3f7fa;--acc:#0e7490;--acc2:#f59e0b;--line:#e2e8f0}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0e7490,#0b2540);color:#fff;padding:34px 22px}.hero .in{max-width:1180px;margin:0 auto}.hero h1{font-size:32px;margin:0 0 8px}.hero p{max-width:720px;opacity:.9;margin:0}
+main{max-width:1180px;margin:0 auto;padding:22px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.lay{grid-template-columns:360px 1fr}@media(max-width:900px){.lay{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.mut{color:var(--mut)}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:wait}
+.step{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.opt{border:2px solid var(--line);border-radius:10px;padding:6px;text-align:center;cursor:pointer;font-size:12px;background:#fff;color:var(--ink);font-weight:600}.opt.on{border-color:var(--acc);background:#ecfeff}.opt svg{width:100%;height:38px;display:block}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw .opt{padding:4px 8px;display:flex;align-items:center;gap:6px}.dot{width:18px;height:18px;border-radius:50%;border:1px solid #0002;display:inline-block}
+label.f{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}input[type=file]{font-size:13px;max-width:100%}input[type=range]{width:100%}input[type=number],input[type=text],input[type=email]{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#cbd5e1;user-select:none;touch-action:none}.ba canvas{position:absolute;inset:0;width:100%;height:100%}#after{clip-path:inset(0 0 0 50%)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 6px #0006;cursor:ew-resize}.handle::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:50%;width:34px;height:34px;line-height:34px;text-align:center;font-weight:800;box-shadow:0 2px 8px #0005}
+.lbl{position:absolute;top:10px;background:#0b2540cc;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}.lbl.l{left:10px}.lbl.r{right:10px}
+.ov{position:absolute;inset:0;background:#0b2540cc;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-weight:600;text-align:center;padding:20px}.ov.on{display:flex}
+.note{background:#fff7e6;border:1px solid #fde3a7;border-radius:10px;padding:10px 12px;font-size:13.5px}.raw{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#0f172a;color:#cbd5e1;border-radius:10px;padding:12px;white-space:pre-wrap;overflow:auto;max-height:300px}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}@media(max-width:700px){.pipe{grid-template-columns:1fr 1fr}}.pipe div{background:#f1f5f9;border-radius:10px;padding:8px;font-size:12.5px}.pipe div.done{background:#ccfbf1}.pipe b{display:block;font-size:13px}
+.seo{grid-template-columns:1fr 1fr}@media(max-width:800px){.seo{grid-template-columns:1fr}}.serp{border:1px solid var(--line);border-radius:10px;padding:12px;font-family:Arial,sans-serif}.serp .u{color:#202124;font-size:12px}.serp .t{color:#1a0dab;font-size:19px;margin:2px 0}.serp .d{color:#4d5156;font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-size:13px}.chips button.on{background:var(--ink);color:#fff}
+footer{max-width:1180px;margin:10px auto 30px;padding:0 22px;color:var(--mut);font-size:12px}</style></head><body>
+<header class="top"><div><b style="font-size:17px">BlueLine Pools</b> <small>· sample pool-builder website</small></div><span class="badge">DEMO · sample data</span></header>
+<section class="hero"><div class="in"><h1>See your new pool before we dig</h1><p>Upload a photo of your backyard and your scaled survey, choose a shape and finishes, and get a photo-realistic preview in seconds. Drag the slider to compare before and after.</p></div></section>
+<main>
+<div class="grid lay">
+<div class="card" id="panel">
+<h2><span class="step">1</span>Your backyard</h2>
+<label class="f">Backyard photo (back of the house)</label><input type="file" id="photo" accept="image/*">
+<div class="mut" style="font-size:12.5px;margin-top:4px" id="photoInfo">Using the bundled sample backyard (illustration, no people).</div>
+<label class="f">Scaled survey / site plan (PDF or image)</label><input type="file" id="survey" accept="image/*,.pdf">
+<div class="row"><div><label class="f">Pool length (m)</label><input type="number" id="len" value="8" min="3" max="15" step="0.5"></div><div><label class="f">Pool width (m)</label><input type="number" id="wid" value="4" min="2" max="8" step="0.5"></div></div>
+<div class="mut" style="font-size:12.5px;margin-top:4px" id="surveyInfo">Survey scale sets the pool size and the setback from the house.</div>
+<h2 style="margin-top:16px"><span class="step">2</span>Pool shape</h2>
+<div class="opts" id="shapes"></div>
+<h2 style="margin-top:16px"><span class="step">3</span>Materials</h2>
+<h3>Interior tile / finish</h3><div class="sw" id="tiles"></div>
+<h3>Coping</h3><div class="sw" id="copings"></div>
+<h3>Decking</h3><div class="sw" id="decks"></div>
+<h3>Position in the yard</h3>
+<label class="f" style="font-weight:500">Left / right</label><input type="range" id="px" min="20" max="80" value="50">
+<label class="f" style="font-weight:500">Distance from the house</label><input type="range" id="py" min="58" max="82" value="70">
+<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button id="gen">Generate my pool</button><button class="alt" id="reset">Reset</button></div>
+</div>
+<div>
+<div class="card">
+<h2><span class="step">4</span>Before / after</h2>
+<div class="ba" id="ba"><canvas id="before" width="1280" height="800"></canvas><canvas id="after" width="1280" height="800"></canvas><div class="handle" id="handle"></div><span class="lbl l">Before</span><span class="lbl r">After</span><div class="ov" id="ov"><div id="ovt">Generating…</div><div style="font-size:12.5px;opacity:.85">Demo: composited in your browser</div></div></div>
+<div class="pipe" id="pipe"><div><b>Upload</b>photo + survey</div><div><b>Mask</b>pool footprint from shape, size, position</div><div><b>Prompt</b>shape + finishes as text</div><div><b>Inpaint</b>image model fills only the mask</div><div><b>Slider</b>before / after on your site</div></div>
+<p class="note" style="margin-top:12px"><b>How this demo works:</b> the "after" image is drawn in your browser by compositing a pool overlay onto the photo, so you can try it offline. <b>In production, "Generate" calls an image-generation API with an inpainting model</b>: the photo and a mask of the pool area go up, together with a prompt built from the options, and only the masked area is repainted to look photo-realistic. Each generation is billed by the API provider, on the site owner's own API key.</p>
+</div>
+<div class="card"><h2>Request sent to the image API (preview)</h2><div class="raw" id="payload"></div></div>
+<div class="card"><h2>Get a quote with this design</h2><div class="row"><div><label class="f">Name</label><input type="text" placeholder="Your name"></div><div><label class="f">Email</label><input type="email" placeholder="you@example.com"></div></div><div style="margin-top:10px"><button class="alt" id="quote">Send my design (demo)</button> <span class="mut" id="qmsg" style="font-size:13px"></span></div></div>
+</div></div>
+
+<div class="card"><h2>SEO: city and county landing pages</h2>
+<p class="mut">One template, one page per service area, each with its own title, intro, local photos, FAQ and the visualizer embedded. Pick a sample city to preview the generated page.</p>
+<div class="chips" id="cities"></div>
+<div class="grid seo" style="margin-top:12px">
+<div><h3>Google result preview</h3><div class="serp"><div class="u" id="sU"></div><div class="t" id="sT"></div><div class="d" id="sD"></div></div>
+<h3>Page outline</h3><div class="raw" id="outline" style="max-height:240px"></div></div>
+<div><h3>schema.org JSON-LD (in the page head)</h3><div class="raw" id="ld"></div></div>
+</div>
+<p class="note" style="margin-top:12px">Each city page gets a unique URL (/pool-visualizer/&lt;city&gt;/), a canonical tag, an XML sitemap entry and <code>Service</code> + <code>LocalBusiness</code> markup with <code>areaServed</code>. Text is written per city (local permits, soil, typical yard sizes) rather than copied, so the pages are not treated as duplicates. The cities here are only examples.</p>
+</div>
+</main>
+<footer>Demo built by Pedro · Day in Portugal. Sample data only: "BlueLine Pools", the backyard illustration, cities and prices are invented. The pool is composited in your browser; no photo is uploaded anywhere. In the real project the Generate step calls an image-generation API (inpainting with a mask) on the client's own API key.</footer>
+<script>
+const W=1280,H=800;
+const SHAPES={rect:'Rectangle',kidney:'Kidney',L:'L-shape',free:'Freeform'};
+const TILES={ocean:['Ocean blue','#1d8fc4','#0b4f7a'],aqua:['Caribbean aqua','#3cc6c9','#11807f'],pebble:['Grey pebble','#5f8fa3','#2d4f5e'],midnight:['Midnight','#1f4e8c','#0d2346']};
+const COPINGS={travertine:['Travertine','#e8dcc4'],granite:['Grey granite','#9aa3ab'],white:['White stone','#f5f3ee'],charcoal:['Charcoal','#4b5058']};
+const DECKS={pavers:['Sand pavers','#d9c7a6'],wood:['Timber deck','#a8743f'],concrete:['Stamped concrete','#bdb7ad'],grass:['Lawn only','#5f9b3e']};
+const S={shape:'kidney',tile:'ocean',coping:'travertine',deck:'pavers',len:8,wid:4,px:50,py:70,img:null,survey:null,generated:false};
+const $=id=>document.getElementById(id);
+function shapePath(c,k,w,h){c.beginPath();
+ if(k=='rect'){c.rect(-w/2,-h/2,w,h);}
+ else if(k=='deck'){const r=Math.min(w,h)*0.12;c.roundRect?c.roundRect(-w/2,-h/2,w,h,r):c.rect(-w/2,-h/2,w,h);}
+ else if(k=='L'){c.moveTo(-w/2,-h/2);c.lineTo(w/2,-h/2);c.lineTo(w/2,h*0.05);c.lineTo(w*0.05,h*0.05);c.lineTo(w*0.05,h/2);c.lineTo(-w/2,h/2);c.closePath();}
+ else if(k=='kidney'){c.moveTo(-w*0.45,-h*0.1);c.bezierCurveTo(-w*0.55,-h*0.6,-w*0.05,-h*0.62,w*0.05,-h*0.3);c.bezierCurveTo(w*0.12,-h*0.12,w*0.2,-h*0.55,w*0.38,-h*0.42);c.bezierCurveTo(w*0.6,-h*0.25,w*0.55,h*0.5,w*0.15,h*0.48);c.bezierCurveTo(-w*0.2,h*0.47,-w*0.4,h*0.45,-w*0.48,h*0.2);c.bezierCurveTo(-w*0.52,h*0.08,-w*0.47,-h*0.02,-w*0.45,-h*0.1);}
+ else {c.moveTo(-w*0.5,0);c.bezierCurveTo(-w*0.5,-h*0.55,-w*0.1,-h*0.45,w*0.05,-h*0.5);c.bezierCurveTo(w*0.3,-h*0.58,w*0.52,-h*0.35,w*0.5,-h*0.05);c.bezierCurveTo(w*0.48,h*0.3,w*0.25,h*0.42,w*0.1,h*0.5);c.bezierCurveTo(-w*0.15,h*0.58,-w*0.5,h*0.45,-w*0.5,0);}
+}
+function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function drawSample(c){const r=rnd(7);
+ let g=c.createLinearGradient(0,0,0,300);g.addColorStop(0,'#7fb7e6');g.addColorStop(1,'#d6ebf7');c.fillStyle=g;c.fillRect(0,0,W,320);
+ c.fillStyle='#ffffffb0';[[180,70,90],[260,60,70],[900,90,110],[990,80,80]].forEach(([x,y,s])=>{c.beginPath();c.ellipse(x,y,s,s*0.32,0,0,7);c.fill()});
+ // distant trees
+ for(let i=0;i<26;i++){c.fillStyle=['#3f6e3a','#4c7d42','#355f33'][i%3];c.beginPath();c.ellipse(i*52+r()*20,300,40+r()*20,60+r()*30,0,0,7);c.fill()}
+ // house back wall
+ c.fillStyle='#e9e1d3';c.fillRect(120,120,1040,250);c.fillStyle='#7a4a35';c.beginPath();c.moveTo(90,130);c.lineTo(640,30);c.lineTo(1190,130);c.closePath();c.fill();
+ c.fillStyle='#5e3828';for(let y=50;y<130;y+=14){c.fillRect(640-(y-30)*5.5,y,(y-30)*11,2)}
+ // windows + patio door
+ const win=(x,y,w,h)=>{c.fillStyle='#fff';c.fillRect(x-6,y-6,w+12,h+12);let gg=c.createLinearGradient(x,y,x+w,y+h);gg.addColorStop(0,'#9cc3dc');gg.addColorStop(1,'#46708c');c.fillStyle=gg;c.fillRect(x,y,w,h);c.fillStyle='#fff';c.fillRect(x+w/2-2,y,4,h);c.fillRect(x,y+h/2-2,w,4)};
+ win(200,180,120,110);win(380,180,120,110);win(850,180,120,110);win(1010,180,100,110);
+ c.fillStyle='#fff';c.fillRect(560,170,220,200);let dg=c.createLinearGradient(566,176,774,370);dg.addColorStop(0,'#a9cde3');dg.addColorStop(1,'#3d6680');c.fillStyle=dg;c.fillRect(568,178,204,192);c.fillStyle='#fff';c.fillRect(667,178,6,192);
+ // patio slab
+ c.fillStyle='#c9c2b6';c.beginPath();c.moveTo(80,370);c.lineTo(1200,370);c.lineTo(1260,420);c.lineTo(20,420);c.closePath();c.fill();
+ c.strokeStyle='#b3ab9e';c.lineWidth=2;for(let x=20;x<1260;x+=70){c.beginPath();c.moveTo(80+(x-20)*0.9,370);c.lineTo(x,420);c.stroke()}
+ // lawn
+ g=c.createLinearGradient(0,420,0,H);g.addColorStop(0,'#6fa64a');g.addColorStop(1,'#3f7a2b');c.fillStyle=g;c.fillRect(0,420,W,H-420);
+ for(let i=0;i<5000;i++){const y=420+r()*380,x=r()*W;c.strokeStyle=r()>.5?'#5c943c':'#82b85a';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+(r()-.5)*3,y-3-(y-420)/60);c.stroke()}
+ // fences
+ c.fillStyle='#b98b5a';for(let x=0;x<120;x+=14){c.fillRect(x,300-x*0.3,11,170+x*0.2)}for(let x=1160;x<W;x+=14){c.fillRect(x,300-(W-x)*0.3,11,170+(W-x)*0.2)}
+ // shrubs
+ [[60,600,70],[1220,620,80],[140,470,45],[1130,470,50]].forEach(([x,y,s])=>{c.fillStyle='#2f5e26';c.beginPath();c.ellipse(x,y,s,s*0.7,0,0,7);c.fill();c.fillStyle='#3d7431';c.beginPath();c.ellipse(x-s*0.2,y-s*0.2,s*0.6,s*0.45,0,0,7);c.fill()});
+}
+function drawBase(c){c.clearRect(0,0,W,H);if(S.img){const i=S.img,sc=Math.max(W/i.width,H/i.height);c.drawImage(i,(W-i.width*sc)/2,(H-i.height*sc)/2,i.width*sc,i.height*sc)}else drawSample(c)}
+function drawPool(c){
+ const cx=W*S.px/100,cy=H*S.py/100;const persp=0.38+0.5*(S.py-58)/24; // closer = bigger
+ const ppm=50*(0.75+0.6*(S.py-58)/24); // pixels per metre
+ const w=S.len*ppm,h=S.wid*ppm;
+ c.save();c.translate(cx,cy);c.scale(1,persp);
+ const dk=DECKS[S.deck][1],cp=COPINGS[S.coping][1],t=TILES[S.tile];
+ if(S.deck!='grass'){c.save();c.shadowColor='#0005';c.shadowBlur=20;c.fillStyle=dk;shapePath(c,'deck',w+ppm*3.2,h+ppm*3.2);c.fill();c.restore();
+  c.save();shapePath(c,'deck',w+ppm*3.2,h+ppm*3.2);c.clip();c.strokeStyle='#0000001c';c.lineWidth=2;
+  if(S.deck=='wood'){for(let y=-h;y<h;y+=ppm*0.18){c.beginPath();c.moveTo(-w,y);c.lineTo(w,y);c.stroke()}}
+  else if(S.deck=='pavers'){for(let y=-h;y<h;y+=ppm*0.6){c.beginPath();c.moveTo(-w,y);c.lineTo(w,y);c.stroke()}for(let x=-w;x<w;x+=ppm*0.6){c.beginPath();c.moveTo(x,-h);c.lineTo(x,h);c.stroke()}}
+  else{c.fillStyle='#0000000d';for(let i=0;i<300;i++){c.fillRect((Math.sin(i*12.9)*w),(Math.cos(i*7.3)*h),3,3)}}
+  c.restore()}
+ // coping
+ c.save();c.shadowColor='#0006';c.shadowBlur=8;c.fillStyle=cp;shapePath(c,S.shape,w+ppm*0.7,h+ppm*0.7);c.fill();c.restore();
+ // water
+ let g=c.createLinearGradient(0,-h/2,0,h/2);g.addColorStop(0,t[2]);g.addColorStop(0.5,t[1]);g.addColorStop(1,t[2]);
+ c.save();shapePath(c,S.shape,w,h);c.clip();c.fillStyle=g;c.fillRect(-w,-h,2*w,2*h);
+ // inner wall shade (top edge)
+ let sh=c.createLinearGradient(0,-h/2,0,-h/2+ppm*0.9);sh.addColorStop(0,'#00000066');sh.addColorStop(1,'#0000');c.fillStyle=sh;c.fillRect(-w,-h,2*w,h/2+ppm*0.9);
+ // caustics
+ c.strokeStyle='#ffffff40';c.lineWidth=2;for(let i=0;i<26;i++){c.beginPath();const yy=-h/2+i*h/25;for(let x=-w/2;x<=w/2;x+=12){c.lineTo(x,yy+Math.sin(x/17+i*1.7)*4+Math.cos(x/9+i)*2)}c.stroke()}
+ // sky reflection
+ let rf=c.createLinearGradient(-w/2,-h/2,w/2,h/2);rf.addColorStop(0,'#ffffff30');rf.addColorStop(.45,'#ffffff05');rf.addColorStop(1,'#ffffff22');c.fillStyle=rf;c.fillRect(-w,-h,2*w,2*h);
+ c.restore();
+ c.strokeStyle='#ffffff55';c.lineWidth=1.5;shapePath(c,S.shape,w,h);c.stroke();
+ c.restore();
+}
+function render(){drawBase($('before').getContext('2d'));const a=$('after').getContext('2d');drawBase(a);if(S.generated)drawPool(a);else{a.fillStyle='#0b254066';a.fillRect(0,0,W,H);a.fillStyle='#fff';a.font='bold 34px system-ui';a.textAlign='center';a.fillText('Press "Generate my pool"',W*0.75,H/2)}payload()}
+function prompt(){return `Photo-realistic in-ground ${SHAPES[S.shape].toLowerCase()} swimming pool, ${S.len} m x ${S.wid} m, ${TILES[S.tile][0].toLowerCase()} interior finish, ${COPINGS[S.coping][0].toLowerCase()} coping, ${DECKS[S.deck][0].toLowerCase()} surround, natural daylight matching the photo, correct perspective and shadows, keep house and garden unchanged.`}
+function payload(){$('payload').textContent=JSON.stringify({endpoint:'POST /v1/images/edits  (inpainting model, provider of your choice)',image:S.img?'customer_upload.jpg':'sample_backyard.jpg',mask:`pool_mask.png  (${SHAPES[S.shape]}, ${S.len}x${S.wid} m, from survey scale, centre ${S.px}% / ${S.py}%)`,survey:S.survey||'none uploaded (manual size)',prompt:prompt(),n:1,size:'1536x1024',api_key:'site owner\'s key, stored server-side',cost_note:'billed per generation by the provider'},null,2)}
+function opt(el,obj,key,pre){$(el).innerHTML='';Object.entries(obj).forEach(([k,v])=>{const b=document.createElement('button');b.className='opt'+(S[key]==k?' on':'');b.innerHTML=pre?pre(k,v):`<span class="dot" style="background:${v[1]}"></span>${v[0]}`;b.onclick=()=>{S[key]=k;opt(el,obj,key,pre);render()};$(el).appendChild(b)})}
+function shapeIcon(k){const c=document.createElement('canvas');c.width=120;c.height=60;const x=c.getContext('2d');x.translate(60,30);x.fillStyle='#e8dcc4';shapePath(x,k,104,52);x.fill();x.fillStyle='#1d8fc4';shapePath(x,k,94,44);x.fill();return c.toDataURL()}
+opt('shapes',SHAPES,'shape',(k,v)=>`<img src="${shapeIcon(k)}" alt="" style="width:100%;height:38px;object-fit:contain">${v}`);
+opt('tiles',TILES,'tile');opt('copings',COPINGS,'coping');opt('decks',DECKS,'deck');
+['len','wid','px','py'].forEach(id=>$(id).oninput=()=>{S[id]=+$(id).value||S[id];render()});
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{S.img=i;$('photoInfo').textContent='Using your photo: '+f.name+' (stays in your browser).';render()};i.src=r.result};r.readAsDataURL(f)};
+$('survey').onchange=e=>{const f=e.target.files[0];if(!f)return;S.survey=f.name;$('surveyInfo').textContent='Survey loaded: '+f.name+'. In production the scale bar is read to convert metres to pixels and check setbacks.';payload()};
+$('gen').onclick=()=>{const b=$('gen');b.disabled=true;$('ov').classList.add('on');const steps=['Building the pool mask…','Writing the prompt from your options…','Inpainting (demo: local composite)…','Preparing before / after…'];const ps=[...$('pipe').children];ps.forEach(p=>p.classList.remove('done'));let i=0;const t=setInterval(()=>{if(i<steps.length){$('ovt').textContent=steps[i];ps[i]&&ps[i].classList.add('done');i++}else{clearInterval(t);ps[4].classList.add('done');S.generated=true;render();$('ov').classList.remove('on');b.disabled=false;setPos(50)}},550);if(innerWidth<900)$('ba').scrollIntoView({behavior:'smooth',block:'center'})};
+$('reset').onclick=()=>{Object.assign(S,{shape:'kidney',tile:'ocean',coping:'travertine',deck:'pavers',len:8,wid:4,px:50,py:70,img:null,survey:null,generated:false});['len','wid','px','py'].forEach(id=>$(id).value=S[id]);$('photo').value='';$('survey').value='';$('photoInfo').textContent='Using the bundled sample backyard (illustration, no people).';opt('shapes',SHAPES,'shape',(k,v)=>`<img src="${shapeIcon(k)}" alt="" style="width:100%;height:38px;object-fit:contain">${v}`);opt('tiles',TILES,'tile');opt('copings',COPINGS,'coping');opt('decks',DECKS,'deck');render()};
+$('quote').onclick=()=>{$('qmsg').textContent='Demo only: in production the design image and options go to the builder\'s CRM or email.'};
+// slider
+function setPos(p){p=Math.max(0,Math.min(100,p));$('after').style.clipPath=`inset(0 0 0 ${p}%)`;$('handle').style.left=p+'%'}
+let drag=false;const ba=$('ba');const mv=e=>{if(!drag)return;const r=ba.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)};
+ba.addEventListener('pointerdown',e=>{drag=true;mv(e)});window.addEventListener('pointermove',mv);window.addEventListener('pointerup',()=>drag=false);
+// SEO
+const CITIES=[['Austin','Travis County','TX'],['Scottsdale','Maricopa County','AZ'],['Tampa','Hillsborough County','FL'],['Irvine','Orange County','CA'],['Plano','Collin County','TX']];
+function seo(i){const [c,co,st]=CITIES[i];const slug=c.toLowerCase();[...$('cities').children].forEach((b,j)=>b.className=j==i?'on':'');
+ $('sU').textContent=`bluelinepools.example › pool-visualizer › ${slug}`;$('sT').textContent=`Pool Visualizer in ${c}, ${st} | See Your Pool Before You Build`;$('sD').textContent=`Upload a photo of your ${c} backyard and preview a custom pool in seconds. Serving ${c} and all of ${co}. Free design consultation.`;
+ $('outline').textContent=`URL: /pool-visualizer/${slug}/\n<title>Pool Visualizer in ${c}, ${st} | BlueLine Pools</title>\n<link rel="canonical" href="https://bluelinepools.example/pool-visualizer/${slug}/">\nH1: Pool visualizer in ${c}\nH2: See your ${c} backyard with a new pool\n   [embedded visualizer]\nH2: Pool designs popular in ${co}\nH2: Permits and setbacks in ${c} (unique local text)\nH2: Recent projects near ${c} (gallery)\nH2: FAQ (FAQPage markup)\nCTA: Get a quote`;
+ $('ld').textContent=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","name":"BlueLine Pools","url":"https://bluelinepools.example/","areaServed":[{"@type":"City","name":c},{"@type":"AdministrativeArea","name":co}]},{"@type":"Service","serviceType":"Swimming pool design and construction","name":`Pool visualizer in ${c}`,"provider":{"@type":"LocalBusiness","name":"BlueLine Pools"},"areaServed":{"@type":"City","name":`${c}, ${st}`},"url":`https://bluelinepools.example/pool-visualizer/${slug}/`}]},null,2)}
+CITIES.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>seo(i);$('cities').appendChild(b)});seo(0);
+render();
+</script></body></html>
