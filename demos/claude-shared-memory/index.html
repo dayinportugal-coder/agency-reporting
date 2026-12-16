@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Shared project memory for teams on Claude · Setup guide · Demo by Day in Portugal</title>
+<style>:root{--ink:#1f1d1a;--mut:#6b665e;--bg:#f7f4ef;--acc:#c2410c;--acc2:#0f766e;--line:#e7e1d8}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.5}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:#fbbf24;color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#7c2d12,#1f1d1a);color:#fff;padding:30px 22px}.hero .in{max-width:1150px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:800px;opacity:.92;margin:0}
+main{max-width:1150px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.layer{border-radius:12px;padding:12px;border:2px solid var(--line)}.layer b{display:block}.l1{border-color:#0f766e;background:#f0fdfa}.l2{border-color:#c2410c;background:#fff7ed}.l3{border-color:#6b665e;background:#fafaf9}
+label{display:block;font-size:12.5px;font-weight:600;margin:8px 0 3px}input,textarea,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-family:inherit;background:#fff}textarea{min-height:92px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:11.5px;text-transform:uppercase;color:var(--mut)}td.c,th.c{text-align:center}
+pre{background:#1f1d1a;color:#fde7c7;border-radius:10px;padding:12px;font-size:12px;overflow:auto;white-space:pre-wrap;margin:0;max-height:360px}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.pe{background:#ffedd5;color:#9a3412}.pv{background:#ccfbf1;color:#115e59}.pn{background:#f5f5f4;color:#57534e}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}.q .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.q .opts button{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:12.5px;padding:6px 10px}.q .fb{font-size:12.5px;margin-top:6px}.q.right{border-color:#0f766e}.q.wrong{border-color:#c2410c}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13.5px;margin:6px 0}.chk input{width:auto;margin-top:4px}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+footer{max-width:1150px;margin:0 auto;padding:4px 22px 30px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Project-wise shared memory on Claude</b> <small>· structure, access, routine</small></div><span class="badge">GUIDE + INTERACTIVE DEMO · EXAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>Separate memory per project, shared knowledge only where you choose</h1><p>A practical setup for a team using Claude.ai Projects (Team plan) and Claude Code: one Project per client or project, a small curated “team knowledge” layer copied in selectively, clear roles, and a 15-minute weekly hygiene routine. Build your own structure below.</p></div></section>
+<main>
+<div class="card"><h2>1 · The three layers</h2><div class="g3">
+<div class="layer l1"><b>Team knowledge (shared, curated)</b><span class="small">Company profile, tone of voice, glossary, standard processes. Lives in one master folder or repo that one owner maintains. <em>Copied into</em> the Projects that need it — never everything into everything.</span></div>
+<div class="layer l2"><b>Project knowledge (one per client/project)</b><span class="small">A Claude Project with its own instructions and knowledge files. Members see only Projects they are added to. Each Project also has its own Claude memory, separate from other Projects.</span></div>
+<div class="layer l3"><b>Personal (per person)</b><span class="small">Each user's own chats and account memory. Useful, but not where the team's source of truth lives — anything the team relies on goes into project knowledge or instructions.</span></div></div>
+<h3>What Claude actually provides (as documented by Anthropic, Dec 2026)</h3>
+<table><tr><th>Feature</th><th>How we use it</th></tr>
+<tr><td><b>Projects</b>: knowledge files + project instructions</td><td>One per client/project; the instructions hold the rules, the knowledge holds the documents.</td></tr>
+<tr><td><b>Sharing on Team/Enterprise</b> (classic projects): Private (invited members) or shared with the whole organisation; permissions <i>Can view</i> or <i>Can edit</i></td><td>Client Projects private; only the “Team handbook” Project shared org-wide. Editors are few.</td></tr>
+<tr><td><b>Admin controls</b>: Owners can turn off project sharing or public projects</td><td>Turn off public projects if client confidentiality requires it; keep invited sharing.</td></tr>
+<tr><td><b>Memory in projects</b>: each project has its own memory; Claude does not use memory from other projects. A project can turn off “Use account memory” to stay fully separate. On Team/Enterprise, owners decide whether memory is available.</td><td>Turn off account memory on sensitive client Projects so nothing from outside leaks in.</td></tr>
+<tr><td><b>Claude Code</b>: <code>CLAUDE.md</code> in the repo (shared via Git), <code>~/.claude/CLAUDE.md</code> for personal preferences, <code>@path</code> imports, <code>/memory</code> to edit</td><td>One CLAUDE.md per repo; it imports the shared team conventions file, so coding rules match the Project instructions.</td></tr></table>
+<div class="note" style="margin-top:10px">Caveat: the newer version of Projects (beta) is private to its creator and can't be shared, so team Projects should be created as classic Projects. Group sharing is an Enterprise beta. Features change; the setup is checked against your plan's settings on day 1.</div></div>
+
+<div class="card"><h2>2 · Build your structure</h2><div class="g2"><div>
+<label>Team / company short name</label><input id="team" value="NovaWorks">
+<label>Clients or projects (one per line, format: Client – Project)</label><textarea id="projs">Acme Foods – Website rebuild
+Acme Foods – Ads 2027
+BlueRiver Clinic – Patient app
+Internal – Sales playbook</textarea>
+<label>Team members (Name : role)</label><textarea id="mem">Ravi : lead
+Anita : developer
+Karan : marketing
+Meera : intern</textarea>
+<label>Shared team-knowledge files</label><textarea id="kn">company-profile.md
+tone-of-voice.md
+coding-conventions.md
+glossary.md</textarea>
+<div style="margin-top:10px"><button id="gen">Generate structure</button></div></div>
+<div><div class="tabs" id="otabs"><button class="on" data-o="names">Projects &amp; names</button><button data-o="acc">Access matrix</button><button data-o="ins">Project instructions</button><button data-o="cm">CLAUDE.md</button></div><div id="out"></div></div></div></div>
+
+<div class="g2">
+<div class="card"><h2>3 · Where does this go?</h2><p class="small mut">Quick check for the team — the most common mixing mistakes.</p><div id="quiz"></div><p class="small" id="score"></p></div>
+<div class="card"><h2>4 · Memory hygiene routine</h2><div class="chk" id="hyg"></div><p class="small mut">Ticks are saved in this browser only (localStorage).</p>
+<h3>Naming rules</h3><ul class="small"><li><code>[CLIENT] Project – scope</code>, e.g. <code>[ACME] Website rebuild</code>; internal ones start with <code>[TEAM]</code>.</li><li>Knowledge files: <code>yyyy-mm-dd_topic_v2.md</code>; delete the old version when you upload a new one.</li><li>Shared files keep the same name in every Project, so they are easy to update everywhere.</li></ul></div>
+</div>
+</main>
+<footer>Demo built by Pedro · Day in Portugal. Team, client and member names are example data. This page doesn't connect to Claude or any account; it generates text you can copy. Feature descriptions are summarised from Anthropic's public help centre and docs and should be checked against your plan.</footer>
+<script>
+const $=s=>document.querySelector(s);let O='names',data;
+const slug=s=>s.trim().toUpperCase().replace(/[^A-Z0-9]+/g,'').slice(0,6);
+function parse(){const projs=$('#projs').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [c,p]=l.split(/\s+[–-]\s+/);return{c:(c||l).trim(),p:(p||'General').trim()}});
+const mem=$('#mem').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[n,r]=l.split(':');return{n:n.trim(),r:(r||'member').trim().toLowerCase()}});
+const kn=$('#kn').value.split('\n').map(l=>l.trim()).filter(Boolean);return{team:$('#team').value.trim()||'TEAM',projs,mem,kn}}
+function pname(p){return(/^internal$/i.test(p.c)?'[TEAM]':'['+slug(p.c)+']')+' '+p.p}
+function needs(p,k){if(/coding|code|dev/i.test(k))return /web|app|site|code|platform|api/i.test(p.p);if(/tone|voice|brand/i.test(k))return /ad|market|site|web|sales|content|social/i.test(p.p);return true}
+function render(){const d=data;let h='';
+if(O==='names'){h='<table><tr><th>Claude Project</th><th>Visibility</th><th>Shared files copied in</th><th>Account memory</th></tr>'+d.projs.map(p=>{const intern=/^internal$/i.test(p.c);const files=d.kn.filter(k=>needs(p,k));return`<tr><td><b>${pname(p)}</b></td><td>${intern?'<span class="pill pv">org-wide</span>':'<span class="pill pn">private · invited</span>'}</td><td class="small">${files.join('<br>')}</td><td class="small">${intern?'on':'off (fully separate)'}</td></tr>`}).join('')+`<tr><td><b>[TEAM] Team handbook</b></td><td><span class="pill pv">org-wide · view</span></td><td class="small">all shared files (master copy)</td><td class="small">on</td></tr></table>`}
+if(O==='acc'){h='<table><tr><th>Member</th>'+d.projs.map(p=>`<th class="c small">${pname(p)}</th>`).join('')+'</tr>'+d.mem.map((m,i)=>'<tr><td><b>'+m.n+'</b> <span class="small mut">'+m.r+'</span></td>'+d.projs.map(p=>{let a='—';if(m.r.includes('lead'))a='<span class="pill pe">Can edit</span>';else if(m.r.includes('dev')&&/web|app|site|code|platform/i.test(p.p))a='<span class="pill pe">Can edit</span>';else if(m.r.includes('market')&&/ad|market|sales|site|web/i.test(p.p))a='<span class="pill pe">Can edit</span>';else if(m.r.includes('intern')&&/^internal$/i.test(p.c))a='<span class="pill pv">Can view</span>';else if(/^internal$/i.test(p.c))a='<span class="pill pv">Can view</span>';return`<td class="c">${a}</td>`}).join('')+'</tr>').join('')+'</table><p class="small mut">Rule of thumb: one or two editors per Project (they own instructions and knowledge); everyone else Can view or is not added. Remove people when a project ends.</p>'}
+if(O==='ins'){const p=d.projs[0];h='<pre>'+esc(`# ${pname(p)} — project instructions
+Owner: ${(d.mem.find(m=>m.r.includes('lead'))||d.mem[0]||{n:'—'}).n} · last reviewed: YYYY-MM-DD
+
+## Scope
+You are helping the ${d.team} team on "${p.p}" for ${p.c}. Only use the knowledge files in this Project. If something is not in them, say so and ask; do not assume details from other clients.
+
+## Sources of truth (in knowledge)
+${d.kn.filter(k=>needs(p,k)).map(k=>'- '+k+'  (team-shared, do not edit here; master in [TEAM] Team handbook)').join('\n')}
+- ${p.c.toLowerCase().replace(/\s+/g,'-')}_brief.md  (project-specific)
+- decisions-log.md  (dated decisions; newest first)
+
+## Rules
+- Confidential: never mention other clients or reuse their material.
+- Follow tone-of-voice.md for client-facing text.
+- When a decision is made, propose a one-line entry for decisions-log.md.`)+'</pre>'}
+if(O==='cm'){const p=d.projs.find(p=>/web|app|site|code|platform/i.test(p.p))||d.projs[0];h='<pre>'+esc(`# CLAUDE.md — ${p.c} / ${p.p}
+# Committed to the repo, so every developer and Claude Code session shares it.
+
+## Shared team conventions (single master file, imported)
+@docs/team/coding-conventions.md
+@docs/team/glossary.md
+
+## This project
+- Stack: <fill in>
+- Run tests: <command>
+- Never commit secrets; config comes from .env (not committed).
+
+## Context boundaries
+- Client: ${p.c}. Do not reference other clients' code or data.
+- Product decisions live in docs/decisions-log.md (same content as the Claude.ai Project "${pname(p)}").
+
+# Personal preferences go in ~/.claude/CLAUDE.md, not here.`)+'</pre><p class="small mut">Keep <code>docs/team/</code> in sync with the master team-knowledge files (e.g. a small shared repo or a copy step in your release checklist).</p>'}
+$('#out').innerHTML=h}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('#gen').onclick=()=>{data=parse();render()};document.querySelectorAll('#otabs button').forEach(b=>b.onclick=()=>{O=b.dataset.o;document.querySelectorAll('#otabs button').forEach(x=>x.classList.toggle('on',x===b));render()});data=parse();render();
+const Q=[['Acme\'s price list for 2027','Project knowledge','Client-specific: only the [ACME] Projects.'],['Your company\'s tone-of-voice guide','Team knowledge','Master copy in the Team handbook, copied into the Projects that write client-facing text.'],['“I prefer answers in bullet points”','Personal','A personal preference: your own settings or ~/.claude/CLAUDE.md, not a shared Project.'],['BlueRiver Clinic patient data export','Nowhere','Personal/health data shouldn\'t be uploaded unless your agreements and plan settings explicitly allow it; use anonymised samples.'],['Coding conventions for all repos','Team knowledge','One master file, imported with @path into each repo\'s CLAUDE.md.'],['Decision: “launch moved to 3 March” for Acme','Project knowledge','Add a dated line to that Project\'s decisions-log.md, not just in a chat.']];
+const OPTS=['Team knowledge','Project knowledge','Personal','Nowhere'];let sc=0,done=0;
+$('#quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><b>${q[0]}</b><div class="opts">${OPTS.map(o=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+document.querySelectorAll('#quiz .opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=Q[i],el=$('#q'+i);if(el.dataset.done)return;el.dataset.done=1;done++;const ok=b.textContent===q[1];if(ok)sc++;el.classList.add(ok?'right':'wrong');el.querySelector('.fb').innerHTML=(ok?'✔ ':'✖ Answer: <b>'+q[1]+'</b>. ')+q[2];$('#score').textContent=`Score: ${sc}/${done}`});
+const H=['Weekly (15 min): each Project owner removes outdated knowledge files and replaces them with the latest version.','Weekly: move decisions from chats into decisions-log.md.','Weekly: review what Claude has remembered in sensitive Projects and remove anything wrong or out of scope.','Monthly: update team-knowledge masters, then re-copy them to the Projects that use them (same file names).','Monthly: review Project members; remove people who left the project or the team.','When a project ends: archive (or delete) the Project, export the decisions log, remove access.','New member: add only to the Projects they work on; share the naming rules and this page.'];
+const saved=JSON.parse(localStorage.getItem('hyg')||'[]');$('#hyg').innerHTML=H.map((h,i)=>`<label><input type="checkbox" data-i="${i}" ${saved[i]?'checked':''}>${h}</label>`).join('');
+document.querySelectorAll('#hyg input').forEach(c=>c.onchange=()=>{const s=[...document.querySelectorAll('#hyg input')].map(x=>x.checked);localStorage.setItem('hyg',JSON.stringify(s))});
+</script></body></html>

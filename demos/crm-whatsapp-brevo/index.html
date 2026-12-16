@@ -1,0 +1,149 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>SmartHome CRM + WhatsApp IA + Brevo · Simulador de flujo · Demo by Day in Portugal</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Simulador de flujo de leads</b> <small>· SmartHome CRM → DAPTA (WhatsApp) → Brevo</small></div><span class="badge">DEMO · DATOS DE EJEMPLO</span></header>
+<section class="hero"><div class="in"><h1>Ningún lead espera horas: CRM como fuente única, WhatsApp en minutos, Brevo limpio</h1><p>Prueba el flujo propuesto para un proyecto inmobiliario tipo “Viupark Home”: llega un lead, se validan consentimiento y opt-out, el agente DAPTA envía la plantilla aprobada, la respuesta vuelve al mismo <code>prospectId</code> en SmartHome y Brevo solo recibe a quien debe recibir.</p>
+<div class="flow"><span>① Lead Meta / Google / web</span><span>② SmartHome CRM (fuente única)</span><span>③ Reglas: Habeas Data · E.164 · opt-out · duplicados</span><span>④ DAPTA · plantilla Meta</span><span>⑤ Write-back API V2</span><span>⑥ Brevo: segmentos y secuencias</span></div></div></section>
+<main>
+<div class="tabs"><button class="on" data-t="sim">1 · Simulador de leads</button><button data-t="brevo">2 · Limpieza Brevo (37.000 contactos)</button><button data-t="mail">3 · Secuencias de email</button><button data-t="opt">4 · Opt-out global y anti-duplicados</button></div>
+
+<section id="t-sim">
+<div class="grid g3">
+<div class="card"><h2>Escenario</h2>
+<label>Disparador</label><select id="trig"><option value="speed">2c · Lead nuevo fuera de horario (17:00–9:00)</option><option value="office">2c · Lead en horario sin contacto en 60 min</option><option value="rescue">2 · Asesor marca “descartado – sin respuesta”</option><option value="react">2b · Reactivación de descartados (lote)</option></select>
+<label>Lead de ejemplo</label><select id="lead"></select>
+<label>Respuesta del lead</label><select id="resp"><option value="wa">Botón “Seguir por WhatsApp”</option><option value="call">Botón “Prefiero llamada”</option><option value="no">Botón “No me interesa”</option><option value="stop">Texto libre: “stop, no me escriban”</option><option value="none">Sin respuesta</option></select>
+<div style="display:flex;gap:8px;margin-top:14px"><button id="run">▶ Ejecutar flujo</button><button class="alt" id="reset">Reiniciar</button></div>
+<h3>Ficha en SmartHome (ejemplo)</h3><div id="card" class="small"></div>
+</div>
+<div class="card"><h2>Línea de tiempo</h2><ul class="tl" id="tl"><li class="mut">Elige un escenario y pulsa “Ejecutar flujo”.</li></ul>
+<h3>Llamadas a SmartHome API V2 (simuladas)</h3><pre id="api">// aquí aparecerán updateProspect, setProspectCustomField, postEvent…</pre></div>
+<div><div class="phone"><div class="bar">🟢 Viupark Home · WhatsApp Business</div><div class="msgs" id="msgs"><div class="m mut">Vista previa del chat con el lead.</div></div></div></div>
+</div></section>
+
+<section id="t-brevo" hidden>
+<div class="card"><h2>Diagnóstico antes de tocar nada <span class="pill p-y">CSV para aprobación</span></h2>
+<p class="mut small">Cifras de ejemplo con el tamaño real descrito (≈37.000 contactos, 65 listas). Nada se borra salvo contactos de prueba; todo lo demás se marca, se bloquea o se re-segmenta tras tu aprobación.</p>
+<div class="kpis"><div class="kpi"><span class="mut small">Contactos en Brevo</span><b>37.012</b></div><div class="kpi"><span class="mut small">Listas actuales</span><b>65</b></div><div class="kpi"><span class="mut small">Emparejados con CRM</span><b id="kmatch">—</b></div><div class="kpi"><span class="mut small">Aptos para marketing</span><b id="kok">—</b></div></div>
+<h3>Clasificación</h3><table id="cls"><thead><tr><th>Categoría</th><th>Regla</th><th class="n">Contactos</th><th>Acción tras aprobación</th></tr></thead><tbody></tbody></table>
+<h3>Emparejamiento Brevo ↔ SmartHome (sin búsqueda por teléfono en la API)</h3>
+<table id="mt"><thead><tr><th>Paso</th><th>Método</th><th class="n">Emparejados</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+<div class="grid g2">
+<div class="card"><h2>Segmentos nuevos</h2><table id="seg"><thead><tr><th>Segmento</th><th>Filtro</th><th class="n">Contactos</th></tr></thead><tbody></tbody></table>
+<p class="small mut" id="plan"></p></div>
+<div class="card"><h2>Vista previa del CSV de aprobación</h2><pre id="csv"></pre><div style="margin-top:10px"><button id="dl">⬇ Descargar CSV de ejemplo</button></div></div>
+</div></section>
+
+<section id="t-mail" hidden>
+<div class="card"><h2>Secuencias en Brevo, disparadas desde SmartHome</h2><p class="mut small">Vosotros entregáis copy y HTML; yo los cargo como plantillas y automatizo el envío. Todas respetan consentimiento y “No contactar – marketing”. Los emails de prospecto excluyen compradores.</p>
+<div class="seq">
+<div class="em"><div class="d">≤ 5 min · lead nuevo</div><b>Gracias por tu interés en Viupark Home</b><p class="small mut">Condición: email + consentimiento. Botón “Hablar con un asesor” → tarea en CRM.</p></div>
+<div class="em"><div class="d">Visita registrada</div><b>Gracias por visitarnos en la sala de ventas</b><p class="small mut">Disparo: evento de visita en SmartHome. Incluye resumen del proyecto y contacto del asesor asignado.</p></div>
+<div class="em"><div class="d">Día 2 · 7 · 14 (a confirmar)</div><b>Seguimiento a prospectos sin visita</b><p class="small mut">Se detiene al registrar visita, compra u opt-out.</p></div>
+<div class="em"><div class="d">Mensual</div><b>Newsletter por segmento</b><p class="small mut">Plantilla ligada a segmentos dimensionados al plan de 20.000 emails/mes; vosotros actualizáis contenido y enviáis.</p></div>
+</div></div>
+<div class="card"><h2>Simulación de un prospecto en la secuencia de seguimiento</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button data-ev="0">Lead nuevo</button><button data-ev="2" class="alt">Día 2 sin visita</button><button data-ev="7" class="alt">Día 7 sin visita</button><button data-ev="v" class="alt">Registra visita</button><button data-ev="u" class="alt">Se da de baja en Brevo</button></div>
+<ul class="tl" id="mtl" style="margin-top:12px"></ul></div>
+</section>
+
+<section id="t-opt" hidden>
+<div class="grid g2">
+<div class="card"><h2>“No contactar – marketing” a nivel de cliente</h2>
+<table><thead><tr><th>Origen</th><th>Efecto</th></tr></thead><tbody>
+<tr><td>Botón WhatsApp “No me interesa”</td><td><span class="pill p-r">opt-out global</span></td></tr>
+<tr><td>Texto libre (“stop”, “no me escriban”, “baja”)</td><td><span class="pill p-r">opt-out global</span></td></tr>
+<tr><td>Baja o queja de spam en Brevo</td><td><span class="pill p-r">opt-out global</span> vía webhook → setCustomerCustomField</td></tr>
+<tr><td>Mensajes de servicio a compradores (pagos, obra, entrega, posventa)</td><td><span class="pill p-g">nunca se bloquean</span> (transaccionales)</td></tr>
+<tr><td>La persona nos escribe por iniciativa propia</td><td><span class="pill p-b">único caso que lo limpia</span></td></tr></tbody></table></div>
+<div class="card"><h2>Cómo evito duplicados</h2>
+<ul class="small"><li><b>Clave de idempotencia</b> por envío: <code>prospectId + flujo + nº plantilla</code>; si ya existe, no se envía.</li><li><b>Campo “Rescate IA”</b> en el prospecto como candado: enviado / respondió / no interesado / sin respuesta.</li><li><b>Siempre write-back al mismo prospectId</b> (updateProspect, changeProspectSaleCycleStage, postEvent); nunca se crea un prospecto desde DAPTA.</li><li><b>Contactos Brevo</b> con email como identificador único y atributo <code>SMARTHOME_ID</code>.</li><li><b>Ventana de 24 h de Meta</b>: fuera de ella solo plantillas aprobadas; dentro, conversación libre del agente. Lotes diarios dentro del límite del número y pausa automática si baja la calificación de calidad.</li></ul>
+<div class="note">Sin sandbox: todas las pruebas con prospectos ficticios y vuestra aprobación antes de activar nada sobre datos reales.</div></div>
+</div></section>
+</main>
+<footer>Demo built by Pedro · Day in Portugal. Datos de ejemplo: los leads, teléfonos, emails, cifras y listas son inventados; “Viupark Home” solo se usa para contextualizar. No se conecta a SmartHome, DAPTA, Brevo ni WhatsApp: las llamadas a la API se muestran simuladas. En el proyecto real se usarían vuestras cuentas, plantillas aprobadas por Meta y vuestro copy.</footer>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['sim','brevo','mail','opt'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t)});
+const LEADS=[
+{id:'P-48213',name:'Laura Gómez',src:'Meta Lead Ads',phone:'310 555 0142',email:'laura.gomez@example.com',habeas:true,opt:false,rescued:false,adv:'Asesora Camila'},
+{id:'P-48219',name:'Andrés Pardo',src:'Google Ads (formulario web)',phone:'+57 (315) 555-0188',email:'apardo@example.com',habeas:true,opt:false,rescued:false,adv:'Asesor Julián'},
+{id:'P-47102',name:'Marcela Ruiz',src:'Sitio web',phone:'601 555 0100',email:'mruiz@example.com',habeas:true,opt:false,rescued:false,adv:'Asesora Camila'},
+{id:'P-46005',name:'Felipe Torres',src:'Meta Lead Ads',phone:'300 555 0175',email:'ftorres@example.com',habeas:false,opt:false,rescued:false,adv:'Asesor Julián'},
+{id:'P-45591',name:'Diana Castro',src:'Google Ads',phone:'312 555 0119',email:'dcastro@example.com',habeas:true,opt:true,rescued:false,adv:'Asesora Camila'},
+{id:'P-44870',name:'Santiago Mejía',src:'Meta Lead Ads',phone:'318 555 0163',email:'smejia@example.com',habeas:true,opt:false,rescued:true,adv:'Asesor Julián'}];
+const notes=['','','fijo, no móvil','sin Habeas Data','opt-out activo','ya rescatado'];
+LEADS.forEach((l,i)=>$('#lead').insertAdjacentHTML('beforeend',`<option value="${i}">${l.name} · ${l.src}${notes[i]?' ('+notes[i]+')':''}</option>`));
+function e164(p){let d=p.replace(/\D/g,'');if(d.startsWith('57')&&d.length===12)d=d.slice(2);if(d.length===10&&d[0]==='3')return'+57'+d;return null}
+function showCard(){const l=LEADS[$('#lead').value];$('#card').innerHTML=`<table><tr><td>prospectId</td><td><b>${l.id}</b></td></tr><tr><td>Nombre</td><td>${l.name}</td></tr><tr><td>Fuente</td><td>${l.src}</td></tr><tr><td>Teléfono</td><td>${l.phone}</td></tr><tr><td>Habeas Data</td><td>${l.habeas?'<span class="pill p-g">sí</span>':'<span class="pill p-r">no</span>'}</td></tr><tr><td>Opt-out</td><td>${l.opt?'<span class="pill p-r">No contactar</span>':'<span class="pill p-g">no</span>'}</td></tr><tr><td>Rescate IA</td><td>${l.rescued?'<span class="pill p-y">ya enviado</span>':'—'}</td></tr><tr><td>Asesor</td><td>${l.adv}</td></tr></table>`}
+$('#lead').onchange=showCard;showCard();
+let timers=[];function clear(){timers.forEach(clearTimeout);timers=[];$('#tl').innerHTML='';$('#msgs').innerHTML='';$('#api').textContent=''}
+function step(cls,title,txt,t){timers.push(setTimeout(()=>{$('#tl').insertAdjacentHTML('beforeend',`<li class="${cls}"><b>${title}</b>${txt?'<span class="small">'+txt+'</span>':''}<div class="t">${t||''}</div></li>`)},q+=380))}
+function msg(txt,me,btns,tag){timers.push(setTimeout(()=>{$('#msgs').insertAdjacentHTML('beforeend',`<div class="m ${me?'me':''}">${txt}${btns?'<div class="qb">'+btns.map(b=>`<button>${b}</button>`).join('')+'</div>':''}${tag?'<span class="tag">'+tag+'</span>':''}</div>`);$('#msgs').scrollTop=9e9},q+=450))}
+function api(o){timers.push(setTimeout(()=>{$('#api').textContent+=JSON.stringify(o,null,1)+'\n'},q))}
+let q=0;
+$('#reset').onclick=()=>{clear();$('#tl').innerHTML='<li class="mut">Elige un escenario y pulsa “Ejecutar flujo”.</li>';$('#msgs').innerHTML='<div class="m mut">Vista previa del chat con el lead.</div>';$('#api').textContent='// aquí aparecerán updateProspect, setProspectCustomField, postEvent…'};
+$('#run').onclick=()=>{clear();q=0;const l=LEADS[$('#lead').value],trig=$('#trig').value,resp=$('#resp').value;const first=l.name.split(' ')[0];
+const T={speed:['Lead creado 21:47 (fuera de horario)','Envío ≤ 5 min','Plantilla “gracias_fuera_horario”'],office:['Lead creado 10:12, sin contacto del asesor a las 11:12','Umbral 60 min (a confirmar)','Plantilla “gracias_horario”'],rescue:['Asesor marca “descartado – sin respuesta”','Espera 24 h · envío 8:00–19:00 Bogotá','Plantilla rescate #1'],react:['Incluido en lote de reactivación (lista aprobada)','Lote diario dentro del límite de Meta','Plantilla reactivación']}[trig];
+step('ok','Disparo: '+T[0],'Automatización nativa de SmartHome envía prospectId '+l.id+' al flujo.','SmartHome');
+const ph=e164(l.phone);
+if(!l.habeas){step('stop','Detenido: sin consentimiento Habeas Data','getCustomerHabeasData → false. No se envía nada.','Regla');api({call:'getCustomerHabeasData',prospectId:l.id,result:{whatsapp:false}});return}
+step('ok','Habeas Data OK','getCustomerHabeasData → WhatsApp autorizado');
+if(!ph){step('stop','Detenido: no hay móvil válido',`"${l.phone}" no normaliza a E.164 móvil (+57 3xx…). Se crea tarea para el asesor.`,'Regla');api({call:'postEvent',prospectId:l.id,type:'task',note:'Sin móvil válido para WhatsApp'});return}
+step('ok','Teléfono normalizado a E.164',l.phone+' → '+ph);
+if(l.opt){step('stop','Detenido: “No contactar – marketing”','El opt-out global bloquea cualquier mensaje saliente de DAPTA.','Regla');return}
+if(l.rescued&&trig!=='speed'&&trig!=='office'){step('stop','Detenido: ya rescatado','Campo “Rescate IA” = enviado. Un solo mensaje por persona.','Anti-duplicado');return}
+step('ok','Clave de idempotencia libre',`${l.id}:${trig}:t1 no existe → se envía`);
+step('wait',T[1],'',T[2]);
+msg(`Hola ${first} 👋 Gracias por tu interés en Viupark Home. Soy el asistente virtual del equipo de ventas. ¿Cómo prefieres continuar?`,0,['💬 Seguir por WhatsApp','📞 Prefiero llamada','🙅 No me interesa'],'Plantilla aprobada por Meta · '+T[2]);
+api({call:'setProspectCustomField',prospectId:l.id,field:'Rescate IA',value:'enviado'});
+if(resp==='none'){step('wait','Sin respuesta','Día 5: plantilla #2 y fin del flujo.','Día 5');msg(`${first}, te escribimos de nuevo por si te sirve: podemos enviarte precios y disponibilidad por aquí o agendar una visita a la sala de ventas.`,0,['💬 Seguir por WhatsApp','📞 Prefiero llamada','🙅 No me interesa'],'Plantilla #2 · día 5');step('ok','Write-back final','Rescate IA = sin respuesta. Sin más mensajes.','SmartHome');api({call:'setProspectCustomField',prospectId:l.id,field:'Rescate IA',value:'sin respuesta'});return}
+if(resp==='no'||resp==='stop'){msg(resp==='no'?'🙅 No me interesa':'stop, no me escriban',1);step('stop','Opt-out global aplicado','Se marca “No contactar – marketing” a nivel de cliente (todos los proyectos). Brevo lo bloquea para marketing.','SmartHome + Brevo');msg('Entendido, no te volveremos a escribir. ¡Gracias!',0,null,'Respuesta dentro de la ventana de 24 h');api({call:'setCustomerCustomField',customer:l.email,field:'No contactar – marketing',value:true});api({call:'setProspectCustomField',prospectId:l.id,field:'Rescate IA',value:'no interesado'});api({brevo:'contacts/update',email:l.email,emailBlacklisted:true});return}
+if(resp==='call'){msg('📞 Prefiero llamada',1);msg('Perfecto. ¿En qué franja te llamamos?',0,['9:00–12:00','12:00–15:00','15:00–17:00']);msg('12:00–15:00',1);step('ok','Tarea de llamada creada',`Tarea para ${l.adv}: llamar 12:00–15:00.`,'SmartHome');msg(`Listo, ${l.adv.split(' ')[1]} te llamará entre 12:00 y 15:00. 🙌`);api({call:'postEvent',prospectId:l.id,type:'task',title:'Llamar al lead (IA)',window:'12:00-15:00',assignee:l.adv});api({call:'setProspectCustomField',prospectId:l.id,field:'Rescate IA',value:'respondió'});if(trig==='react')api({call:'changeProspectSaleCycleStage',prospectId:l.id,cycle:'EMBUDO GRADECO',stage:'Atendido IA'});return}
+msg('💬 Seguir por WhatsApp',1);msg('¡Genial! Para orientarte mejor: ¿buscas el apartamento para vivir o para invertir?',0,['🏠 Vivir','📈 Invertir']);msg('📈 Invertir',1);msg('¿Te interesa renta corta (turística) o renta tradicional?',0,['Renta corta','Renta tradicional']);msg('Renta corta',1);
+step('ok','Calificación','Uso: inversión · renta corta','DAPTA');
+msg('Te propongo visitar la sala de ventas. Horarios libres con '+l.adv+':',0,['Jue 10:00','Jue 15:30','Vie 11:00','Reunión virtual']);msg('Jue 15:30',1);
+step('ok','Visita agendada en el calendario real del asesor','getAgendaAvailable → postCalendarEvent','SmartHome');msg('✅ Visita confirmada: jueves 15:30 en la sala de ventas. Te enviaremos la ubicación.');
+api({call:'getAgendaAvailable',advisor:l.adv});api({call:'postCalendarEvent',prospectId:l.id,start:'jueves 15:30',type:'visita sala de ventas'});api({call:'updateProspect',prospectId:l.id,note:'IA: inversión, renta corta. Visita agendada.'});api({call:'setProspectCustomField',prospectId:l.id,field:'Rescate IA',value:'respondió'});if(trig==='react')api({call:'changeProspectSaleCycleStage',prospectId:l.id,cycle:'EMBUDO GRADECO',stage:'Atendido IA'});
+step('ok','Brevo','Contacto sincronizado: proyecto, etapa, asesor, fuente, consentimiento. Entra en “gracias por tu visita” tras el evento.','Brevo');};
+/* Brevo */
+const CLS=[['Rebote duro','hard bounce en campañas','2.184','Marcar email inválido en SmartHome; excluir'],['Baja (unsubscribe)','evento de baja','1.402','“No contactar – marketing” en SmartHome'],['Queja de spam','spam complaint','91','“No contactar – marketing” + blocklist'],['Sin email ni teléfono','campos vacíos','3.316','Reportar; excluir de segmentos'],['Contacto de prueba','TEST / PRUEBA / dominios internos','64','Eliminar (única eliminación), conservar 1 lista semilla'],['Ya bloqueado en SmartHome','flag en CRM','538','Blocklist de marketing en Brevo'],['Apto para marketing','resto','29.417','Re-segmentar por proyecto y tipo']];
+CLS.forEach(r=>$('#cls tbody').insertAdjacentHTML('beforeend',`<tr><td><b>${r[0]}</b></td><td class="small mut">${r[1]}</td><td class="n">${r[2]}</td><td class="small">${r[3]}</td></tr>`));
+const MT=[['1','Email exacto (getCustomerByEmail / export CRM)',24180],['2','Email normalizado (minúsculas, espacios, gmail/hotmail typos)',1312],['3','Teléfono E.164 contra export del CRM (la API no busca por teléfono)',2207],['4','Nombre + proyecto, solo como sugerencia para revisión manual',386]];let tot=0;
+MT.forEach(r=>{tot+=r[2];$('#mt tbody').insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td class="small">${r[1]}</td><td class="n">${r[2].toLocaleString('es-CO')}</td><td style="width:120px"><div class="bar2"><i style="width:${r[2]/242}%"></i></div></td></tr>`)});
+$('#mt tbody').insertAdjacentHTML('beforeend',`<tr><td></td><td class="small"><b>Sin emparejar → se reportan</b></td><td class="n"><b>${(37012-tot).toLocaleString('es-CO')}</b></td><td></td></tr>`);
+$('#kmatch').textContent=tot.toLocaleString('es-CO');$('#kok').textContent='29.417';
+const SEG=[['Viupark Home · prospectos activos','proyecto=VH, tipo=prospecto, sin compra, consentimiento',6840],['Viupark Home · compradores (solo servicio)','tipo=comprador → transaccionales',412],['Otros proyectos · prospectos','proyecto≠VH, últimos 24 meses',9120],['Inversionistas renta corta','calificación IA = inversión/renta corta',2310],['Eventos y ferias','origen=evento, últimos 24 meses',3105],['Proveedores (no marketing)','tipo=proveedor → excluido de newsletter',1180]];
+let mk=0;SEG.forEach(s=>{if(!/servicio|no marketing/.test(s[0]))mk+=s[2];$('#seg tbody').insertAdjacentHTML('beforeend',`<tr><td><b>${s[0]}</b></td><td class="small mut">${s[1]}</td><td class="n">${s[2].toLocaleString('es-CO')}</td></tr>`)});
+$('#plan').textContent=`Newsletter mensual a segmentos de marketing: ${mk.toLocaleString('es-CO')} envíos → cabe en el plan de 20.000 emails/mes con margen para la secuencia de seguimiento. Listas de 2024 o anteriores y duplicadas: exportación de respaldo y eliminación de la lista (no de los contactos).`;
+const CSV='email,tipo,proyectos,categoria,fecha,campaña,crm_match,accion\nlaura.gomez@example.com,prospecto,VH,apto,2026-11-03,Lanzamiento VH,P-48213,segmento VH activos\nj.perez@example.com,prospecto,VH;Otro,rebote_duro,2025-08-19,Feria Vivienda,P-31120,email_invalido\nmaria.r@example.com,comprador,VH,baja,2026-02-11,Newsletter feb,P-29004,no_contactar_marketing\ntest.ventas@example.com,interno,—,prueba,2024-05-02,—,—,eliminar\ncarlos.v@example.com,proveedor,Otro,apto,2025-10-30,—,C-8812,segmento proveedores\nsin.match@example.com,prospecto,Otro,apto,2023-06-14,Lista 2023,—,reportar_sin_match';
+$('#csv').textContent=CSV;$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([CSV],{type:'text/csv'}));a.download='brevo_aprobacion_EJEMPLO.csv';a.click()};
+/* mail sim */
+let st={visit:false,unsub:false,sent:[]};
+document.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const e=b.dataset.ev,L=$('#mtl');const add=(c,t,x)=>L.insertAdjacentHTML('beforeend',`<li class="${c}"><b>${t}</b><span class="small">${x}</span></li>`);
+if(e==='0'){L.innerHTML='';st={visit:false,unsub:false};add('ok','Email “Gracias por tu interés” enviado (≤ 5 min)','Contacto creado en Brevo con SMARTHOME_ID, proyecto VH, etapa “Nuevo”, consentimiento sí.');return}
+if(st.unsub){add('stop','Nada enviado','Opt-out global activo.');return}
+if(e==='v'){st.visit=true;add('ok','Email “Gracias por tu visita” enviado','Secuencia de seguimiento detenida (visita registrada).');return}
+if(e==='u'){st.unsub=true;add('stop','Baja en Brevo → webhook','SmartHome: “No contactar – marketing” = sí. Se detienen secuencias y WhatsApp saliente.');return}
+if(st.visit){add('stop','Seguimiento omitido','Ya visitó la sala de ventas.');return}
+add('ok','Seguimiento día '+e+' enviado','Condición: prospecto abierto, sin visita, sin compra, sin opt-out.')});
+</script></body></html>

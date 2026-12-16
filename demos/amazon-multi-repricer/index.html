@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Multi-marketplace Amazon repricer · Demo by Day in Portugal</title>
+<style>:root{--ink:#131a22;--mut:#5f6b7a;--bg:#f3f4f6;--acc:#ff9900;--acc-d:#c46f00;--blue:#146eb4;--line:#e3e6ea;--ok:#15803d;--red:#b91c1c}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header.top{background:#131a22;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#232f3e,#131a22);color:#fff;padding:26px 22px;border-bottom:4px solid var(--acc)}.hero .in{max-width:1250px;margin:0 auto}.hero h1{font-size:26px;margin:0 0 6px}.hero p{max-width:850px;opacity:.9;margin:0}
+main{max-width:1250px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}h2{font-size:17px;margin:0 0 10px}h3{font-size:12px;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12px}
+.mk{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.mk button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:13px}.mk button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}@media(max-width:1000px){.rules{grid-template-columns:repeat(2,1fr)}}label{display:block;font-size:12px;font-weight:600;margin-bottom:3px;color:var(--mut)}select,input{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
+.btn{background:var(--acc);color:#111;border:0;border-radius:9px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:13.5px}.btn.alt{background:#fff;border:1px solid var(--line)}.btn.blue{background:var(--blue);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{display:block;font-size:20px}
+.tw{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:980px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-size:11px;text-transform:uppercase;color:var(--mut);letter-spacing:.03em;background:#fafafa;position:sticky;top:0}td.l,th.l{text-align:left}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--red);font-weight:700}.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}.p-ok{background:#dcfce7;color:#166534}.p-fl{background:#fee2e2;color:#991b1b}.p-cap{background:#e0f2fe;color:#075985}.p-bb{background:#fef3c7;color:#92400e}.p-hold{background:#f1f5f9;color:#334155}
+pre{background:#0b1220;color:#fde68a;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;white-space:pre-wrap;margin:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.log div{font-size:12.5px;border-bottom:1px dashed var(--line);padding:5px 0;font-family:ui-monospace,Menlo,monospace}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}footer{max-width:1250px;margin:0 auto;padding:4px 22px 30px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Multi-marketplace repricer</b> <small>· amazon.in · amazon.com · amazon.co.uk · amazon.de</small></div><span class="badge">DEMO · EXAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>One cost base, four marketplaces, prices that never go below your floor</h1><p>Set rules per marketplace (strategy, margin floor, ceiling, fees, FX), preview every proposed change with the reason, then apply. The real version reads competitive prices and pushes updates through Amazon's Selling Partner API using your own seller credentials.</p></div></section>
+<main>
+<div class="card"><h2>1 · Rules per marketplace</h2>
+<div class="mk" id="mk"></div>
+<div class="rules">
+<div><label>Strategy</label><select id="r_strat"><option value="bb">Match Buy Box</option><option value="beat">Beat lowest by amount</option><option value="margin">Fixed target margin</option></select></div>
+<div><label>Undercut amount</label><input id="r_under" type="number" step="0.01"></div>
+<div><label>Min margin % (floor)</label><input id="r_min" type="number" step="1"></div>
+<div><label>Max price × cost (ceiling)</label><input id="r_max" type="number" step="0.1"></div>
+<div><label>Referral fee %</label><input id="r_fee" type="number" step="0.5"></div>
+<div><label>Fulfilment fee / unit</label><input id="r_ful" type="number" step="0.1"></div>
+<div><label>FX: 1 INR = </label><input id="r_fx" type="number" step="0.0001"></div>
+<div><label>Max change per run %</label><input id="r_step" type="number" step="1"></div>
+<div><label>Ignore sellers rated below %</label><input id="r_rate" type="number" step="1"></div>
+<div><label>Round to</label><select id="r_round"><option value="99">.99 ending</option><option value="49">.49 / .99</option><option value="0">none</option></select></div>
+<div><label>Schedule</label><select id="r_sched"><option>Every 15 min</option><option>Hourly</option><option>On offer-change notification</option></select></div>
+<div style="display:flex;align-items:flex-end"><button class="btn" id="run" style="width:100%">▶ Preview repricing</button></div>
+</div>
+<p class="small mut" style="margin:10px 0 0">Fees and FX are editable example values, not Amazon's current fee tables. The real setup reads fee estimates per SKU from the API instead of a flat percentage.</p></div>
+
+<div class="card"><h2>2 · Preview <span class="small mut" id="mkname"></span></h2>
+<div class="kpis" id="kpis"></div>
+<div class="tw"><table id="tb"><thead><tr><th class="l">SKU</th><th class="l">Product</th><th>Cost (INR)</th><th>Floor</th><th>Ceiling</th><th>Your price</th><th>Buy Box</th><th>Lowest rival</th><th>New price</th><th>Change</th><th>Margin</th><th class="l">Status / reason</th></tr></thead><tbody></tbody></table></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn blue" id="apply" disabled>Apply changes (simulated)</button><button class="btn alt" id="all">Preview all 4 marketplaces</button><button class="btn alt" id="csv">⬇ Export CSV</button></div></div>
+
+<div class="g2">
+<div class="card"><h2>3 · Update payload (SP-API, simulated)</h2><pre id="pl">// Click "Apply changes" to see the request body per SKU.</pre>
+<p class="small mut">Prices would be sent with the Listings Items API (patch of the <code>purchasable_offer</code> attribute) or a JSON listings feed for bulk runs; competitor and Buy Box data from the Product Pricing API, refreshed by offer-change notifications.</p></div>
+<div class="card"><h2>4 · Change log</h2><div class="log" id="log"><div class="mut">No changes applied yet.</div></div></div>
+</div>
+<div class="card"><h2>Setup in your account</h2><div class="g2"><ol class="small"><li>Register a private SP-API app in your Seller Central (self-authorised, your credentials stay with you).</li><li>Link the marketplaces of your unified account (IN is a separate seller account if you sell there).</li><li>Import SKUs + cost price from a CSV/Google Sheet; set rules per marketplace in this dashboard.</li><li>Dry-run mode for a week (preview only, log kept), then switch on automatic updates.</li></ol><div class="note">Safety first: every price is clamped between floor and ceiling, changes are limited per run, and any SKU with missing cost or fee data is held, never repriced. Amazon's own free automated pricing tool is an alternative for simple cases; this setup adds cost-based floors, FX and one dashboard for all marketplaces.</div></div></div>
+</main>
+<footer>Demo built by Pedro · Day in Portugal. All SKUs, products, prices, competitor data, fees and FX rates are invented example data. Nothing connects to Amazon; the API payloads are shown for illustration and run only in your browser.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const MK={in:{n:'amazon.in',cur:'₹',code:'INR',fx:1,fee:12,ful:65,under:5,min:18,max:2.6,strat:'bb',step:10,rate:85,round:'0',mid:'A21TJRUUN4KGV'},
+com:{n:'amazon.com',cur:'$',code:'USD',fx:0.0118,fee:15,ful:4.2,under:0.10,min:22,max:3.2,strat:'beat',step:8,rate:90,round:'99',mid:'ATVPDKIKX0DER'},
+uk:{n:'amazon.co.uk',cur:'£',code:'GBP',fx:0.0093,fee:15,ful:3.1,under:0.10,min:22,max:3.2,strat:'bb',step:8,rate:90,round:'99',mid:'A1F83G8C2ARO7P'},
+de:{n:'amazon.de',cur:'€',code:'EUR',fx:0.0109,fee:15,ful:3.4,under:0.10,min:22,max:3.2,strat:'margin',step:8,rate:90,round:'49',mid:'A1PA6795UKMFR9'}};
+const SKU=[['BR-CPR-001','Copper water bottle 1L',420],['BR-CPR-002','Copper tumbler set (4)',610],['YG-MAT-010','Cork yoga mat 6mm',980],['TX-CUS-021','Block-print cushion cover (2)',360],['SP-MSL-033','Masala tin, steel, 7 jars',540],['HD-LMP-045','Brass diya lamp, small',290],['TX-BED-050','Cotton bedsheet king, jaipuri',890],['KT-KNF-061','Forged chef knife 8"',1150]];
+// competitor data per marketplace: [your price, buybox, lowest, lowest rating, buybox owned]
+const COMP={};let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+Object.keys(MK).forEach(k=>{COMP[k]=SKU.map((s,i)=>{const m=MK[k];const base=s[2]*m.fx*(k==='in'?2.1:2.4);const yours=+(base*(0.95+rnd()*0.15)).toFixed(2);const bb=+(base*(0.88+rnd()*0.2)).toFixed(2);const low=+(Math.min(bb,base*(0.75+rnd()*0.2))).toFixed(2);return{yours,bb,low,lowRate:Math.round(78+rnd()*21),own:rnd()<0.25,missing:(k==='de'&&i===6)}})});
+let cur='in',last=[],logs=[];
+Object.entries(MK).forEach(([k,m])=>$('#mk').insertAdjacentHTML('beforeend',`<button data-k="${k}" class="${k==cur?'on':''}">${m.n} · ${m.code}</button>`));
+document.querySelectorAll('#mk button').forEach(b=>b.onclick=()=>{save();cur=b.dataset.k;document.querySelectorAll('#mk button').forEach(x=>x.classList.toggle('on',x===b));load();run()});
+const F={strat:'r_strat',under:'r_under',min:'r_min',max:'r_max',fee:'r_fee',ful:'r_ful',fx:'r_fx',step:'r_step',rate:'r_rate',round:'r_round'};
+function load(){const m=MK[cur];for(const[k,id]of Object.entries(F))$('#'+id).value=m[k];$('#r_fx').disabled=cur==='in'}
+function save(){const m=MK[cur];for(const[k,id]of Object.entries(F)){const v=$('#'+id).value;m[k]=(k==='strat'||k==='round')?v:+v}}
+function rnd2(p,mode){if(mode==='0')return Math.round(p*100)/100;if(mode==='99')return Math.round(p+0.01)-0.01;return Math.round((p+0.01)*2)/2-0.01}
+const stepOf=mode=>mode==='0'?0.01:mode==='49'?0.5:1;
+function calc(k){const m=MK[k];return SKU.map((s,i)=>{const c=COMP[k][i];const cost=s[2]*m.fx;const net=1-m.fee/100;
+const floor=(cost*(1+m.min/100)+m.ful)/net;const ceil=cost*m.max/net+m.ful;let target,reason,st='ok';
+if(c.missing)return{s,c,cost,floor,ceil,np:c.yours,st:'hold',reason:'Held: fee estimate missing for this SKU'};
+const rival=c.lowRate<m.rate?c.bb:c.low;
+if(m.strat==='bb'){target=c.own?c.yours:c.bb;reason=c.own?'You own the Buy Box → hold':'Match Buy Box '+m.cur+c.bb}
+else if(m.strat==='beat'){target=rival-m.under;reason='Beat '+(c.lowRate<m.rate?'Buy Box (lowest seller rated '+c.lowRate+'% ignored)':'lowest rival')+' by '+m.cur+m.under}
+else{target=(cost*(1+(m.min+12)/100)+m.ful)/net;reason='Target margin '+(m.min+12)+'%'}
+if(c.own&&m.strat!=='margin'){st='bb'}
+let np=target;if(np<floor){np=floor;st='fl';reason+=' → clamped to floor'}if(np>ceil){np=ceil;st='cap';reason+=' → capped at ceiling'}
+const lim=c.yours*m.step/100;if(np<c.yours-lim){np=c.yours-lim;reason+=' (max −'+m.step+'% per run)'}if(np>c.yours+lim){np=c.yours+lim;reason+=' (max +'+m.step+'% per run)'}
+np=rnd2(np,m.round);const sp=stepOf(m.round);if(np<c.yours-lim-0.001)np=+(np+sp).toFixed(2);if(np>c.yours+lim+0.001)np=+(np-sp).toFixed(2);let g=0;while(np<floor&&g++<50)np=+(np+sp).toFixed(2);
+const margin=((np*net-m.ful)-cost)/cost*100;return{s,c,cost,floor,ceil,np,st,reason,margin}})}
+const fmt=(k,v)=>MK[k].cur+(MK[k].code==='INR'?Math.round(v).toLocaleString('en-IN'):v.toFixed(2));
+function run(){save();const k=cur;last=calc(k);$('#mkname').textContent='· '+MK[k].n+' · prices in '+MK[k].code;
+const B={ok:['p-ok','reprice'],fl:['p-fl','at floor'],cap:['p-cap','at ceiling'],bb:['p-bb','Buy Box'],hold:['p-hold','held']};
+$('#tb tbody').innerHTML=last.map(r=>{const d=r.np-r.c.yours,pc=d/r.c.yours*100;return`<tr><td class="l"><code>${r.s[0]}</code></td><td class="l">${r.s[1]}</td><td>₹${r.s[2]}</td><td>${fmt(k,r.floor)}</td><td>${fmt(k,r.ceil)}</td><td>${fmt(k,r.c.yours)}</td><td>${fmt(k,r.c.bb)}${r.c.own?' ★':''}</td><td>${fmt(k,r.c.low)} <span class="small mut">${r.c.lowRate}%</span></td><td><b>${fmt(k,r.np)}</b></td><td class="${d>0.004?'up':d<-0.004?'dn':''}">${Math.abs(d)<0.005?'—':(d>0?'+':'')+pc.toFixed(1)+'%'}</td><td>${r.margin!==undefined?r.margin.toFixed(0)+'%':'—'}</td><td class="l"><span class="pill ${B[r.st][0]}">${B[r.st][1]}</span> <span class="small">${r.reason}</span></td></tr>`}).join('');
+const ch=last.filter(r=>r.st!=='hold'&&Math.abs(r.np-r.c.yours)>=0.005);
+const avgM=last.filter(r=>r.margin!==undefined).reduce((a,r)=>a+r.margin,0)/last.filter(r=>r.margin!==undefined).length;
+$('#kpis').innerHTML=`<div class="kpi"><span class="small mut">SKUs</span><b>${last.length}</b></div><div class="kpi"><span class="small mut">Price changes</span><b>${ch.length}</b></div><div class="kpi"><span class="small mut">At floor</span><b>${last.filter(r=>r.st==='fl').length}</b></div><div class="kpi"><span class="small mut">Held (data missing)</span><b>${last.filter(r=>r.st==='hold').length}</b></div><div class="kpi"><span class="small mut">Avg margin after</span><b>${avgM.toFixed(0)}%</b></div>`;
+$('#apply').disabled=!ch.length}
+$('#run').onclick=run;
+$('#apply').onclick=()=>{const k=cur,m=MK[k];const ch=last.filter(r=>r.st!=='hold'&&Math.abs(r.np-r.c.yours)>=0.005);const t=new Date().toLocaleTimeString('en-GB');
+const bodies=ch.map(r=>({sku:r.s[0],marketplaceIds:[m.mid],patches:[{op:'replace',path:'/attributes/purchasable_offer',value:[{marketplace_id:m.mid,currency:m.code,our_price:[{schedule:[{value_with_tax:+r.np.toFixed(2)}]}]}]}]}));
+$('#pl').textContent=bodies.map(b=>`PATCH /listings/2021-08-01/items/{sellerId}/${b.sku}?marketplaceIds=${m.mid}\n`+JSON.stringify({productType:'PRODUCT',patches:b.patches},null,1)).join('\n\n');
+const ph=$('#log .mut');if(ph)ph.remove();ch.forEach((r,i)=>{r.c.yours=r.np;$('#log').insertAdjacentHTML('afterbegin',`<div>${t} · ${m.n} · ${r.s[0]} → ${fmt(k,r.np)} · ACCEPTED (sim)</div>`);logs.push(1)});run()};
+$('#all').onclick=()=>{save();let rows=[];Object.keys(MK).forEach(k=>{calc(k).forEach(r=>{if(r.st!=='hold'&&Math.abs(r.np-r.c.yours)>=0.005)rows.push(k)})});alertBox(Object.keys(MK).map(k=>`${MK[k].n}: ${rows.filter(x=>x===k).length} changes`).join(' · '))};
+function alertBox(t){$('#log').insertAdjacentHTML('afterbegin',`<div style="color:#146eb4">Preview all marketplaces → ${t}</div>`);const ph=$('#log .mut');if(ph)ph.remove()}
+$('#csv').onclick=()=>{const k=cur;const rows=[['marketplace','sku','product','current','new','status','reason']].concat(last.map(r=>[MK[k].n,r.s[0],r.s[1],r.c.yours.toFixed(2),r.np.toFixed(2),r.st,r.reason]));const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='repricing_preview_EXAMPLE.csv';a.click()};
+load();run();
+</script></body></html>

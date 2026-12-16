@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Packers & Movers lead chatbot · Demo by Day in Portugal</title>
+<style>:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--acc:#ea580c;--acc2:#0ea5e9;--line:#e2e8f0;--ok:#16a34a}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:#fbbf24;color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#ea580c,#7c2d12);color:#fff;padding:28px 22px}.hero .in{max-width:1150px;margin:0 auto}.hero h1{font-size:27px;margin:0 0 8px}.hero p{max-width:760px;opacity:.93;margin:0}
+main{max-width:1150px;margin:0 auto;padding:20px;display:grid;grid-template-columns:400px 1fr;gap:18px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}h2{font-size:17px;margin:0 0 10px}h3{font-size:12px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+.chat{background:#fff;border-radius:18px;box-shadow:0 10px 30px #0f172a22;overflow:hidden;display:flex;flex-direction:column;height:640px;border:1px solid var(--line)}
+.chat .hd{background:var(--acc);color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}.av{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-weight:900}.chat .hd small{display:block;opacity:.85;font-size:11.5px}
+.prog{height:4px;background:#fed7aa}.prog i{display:block;height:100%;background:#7c2d12;width:0;transition:.3s}
+#msgs{flex:1;overflow:auto;padding:12px;background:#fff7ed}.m{max-width:84%;padding:8px 11px;border-radius:14px;margin:6px 0;font-size:13.5px;white-space:pre-line}.bot{background:#fff;border:1px solid #fde2c8;border-bottom-left-radius:4px}.me{background:var(--acc);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.typing{color:var(--mut);font-size:12px;padding:2px 6px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#fff;border-top:1px solid var(--line);min-height:10px}.qr button{background:#fff;color:var(--acc);border:1.5px solid var(--acc);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}.qr button:hover{background:#fff7ed}
+.inp{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:#fff}.inp input{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px}.inp button,.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.err{color:#b91c1c;font-size:12px;padding:0 12px 6px;background:#fff;min-height:0}
+.lead{border:2px solid var(--ok);border-radius:14px;padding:14px;background:#f0fdf4}.lead table{width:100%;font-size:13.5px;border-collapse:collapse}.lead td{padding:5px 4px;border-bottom:1px solid #dcfce7}.lead td:first-child{color:var(--mut);width:42%}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}.hot{background:#fee2e2;color:#991b1b}.warm{background:#fef3c7;color:#92400e}.cold{background:#e0f2fe;color:#075985}.okp{background:#dcfce7;color:#166534}
+pre{background:#0b1220;color:#fde68a;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:300px;white-space:pre-wrap;margin:0}
+ol.f li{margin-bottom:6px;font-size:13.5px}footer{max-width:1150px;margin:0 auto;padding:4px 22px 30px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Moving-enquiry lead bot</b> <small>· flow designed for Xpressbot (web chat / WhatsApp)</small></div><span class="badge">DEMO · EXAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>Turn every “how much to shift my house?” into a complete lead</h1><p>Try it as a customer: the bot asks for the move date, pickup and delivery, home size, then name, phone, email and preferred call time — validating each answer — and pushes a clean lead to your CRM.</p></div></section>
+<main>
+<div><div class="chat"><div class="hd"><div class="av">SM</div><div><b>ShiftEasy Packers & Movers</b><small>Example business · usually replies instantly</small></div></div><div class="prog"><i id="pg"></i></div><div id="msgs"></div><div class="err" id="err"></div><div class="qr" id="qr"></div><div class="inp"><input id="in" placeholder="Type your answer…" autocomplete="off"><button id="send">Send</button></div></div>
+<div style="margin-top:10px;display:flex;gap:8px"><button class="btn alt" id="restart">↺ Restart chat</button><button class="btn alt" id="auto">⚡ Fill with sample answers</button></div></div>
+<div>
+<div class="card"><h2>Lead sent to CRM</h2><div id="leadbox"><p class="mut small">Complete the chat to see the lead card and the payload that would be posted to your CRM.</p></div></div>
+<div class="card"><h2>How it would be built in Xpressbot</h2><ol class="f"><li><b>User Input Flow</b> with the 8 questions above, quick-reply buttons for home size and call time, and validation on phone (Indian 10-digit mobile) and email.</li><li><b>HTTP API step</b> (or Outbound Webhook) that posts the answers to your CRM as a new lead, with source “Chatbot”, and stores the returned lead ID on the contact.</li><li><b>Follow-up</b>: confirmation message to the customer, and a reminder if the chat is abandoned halfway (WhatsApp templates if on WhatsApp).</li><li><b>Hand-off</b>: “Talk to a person” button at any step, and the lead marked hot when the move is within 7 days.</li></ol><p class="small mut">Which CRM you use decides the exact API fields; the JSON on this page is an example structure.</p></div>
+</div></main>
+<footer>Demo built by Pedro · Day in Portugal. “ShiftEasy Packers & Movers”, cities and all answers are example data. Nothing is sent anywhere: the CRM post is simulated in your browser.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const STEPS=[
+{k:'date',q:'Hi 👋 Welcome to ShiftEasy Packers & Movers! I can get you a free moving quote in under a minute.\n\nWhen are you planning to move?',qr:['This week','Next week','Within a month','Pick a date'],type:'date'},
+{k:'pickup',q:'Great. Where are we picking up from? (area, city)',ph:'e.g. Kalyan West, Thane'},
+{k:'delivery',q:'And where are you moving to?',ph:'e.g. Whitefield, Bengaluru'},
+{k:'size',q:'What size is the home?',qr:['1 RK','1 BHK','2 BHK','3 BHK','4 BHK / Villa','Office / Shop','Only a few items']},
+{k:'name',q:'Almost done! What is your name?',ph:'Your name'},
+{k:'phone',q:'Thanks, {name}. Your mobile number? Our team will call you with the quote.',ph:'10-digit mobile'},
+{k:'email',q:'Your email for the written quote?',ph:'name@example.com',qr:['Skip']},
+{k:'time',q:'When is the best time to call you?',qr:['Morning (9–12)','Afternoon (12–4)','Evening (4–8)','Anytime']}];
+let i=0,ans={},busy=false;
+function bot(t){busy=true;$('#qr').innerHTML='';const ty=document.createElement('div');ty.className='typing';ty.textContent='ShiftEasy is typing…';$('#msgs').appendChild(ty);scroll();return new Promise(r=>setTimeout(()=>{ty.remove();add(t,'bot');busy=false;r()},550))}
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#msgs').appendChild(d);scroll()}
+function scroll(){$('#msgs').scrollTop=9e9}
+async function ask(){$('#pg').style.width=(i/STEPS.length*100)+'%';if(i>=STEPS.length)return finish();const s=STEPS[i];await bot(s.q.replace('{name}',ans.name||''));$('#in').placeholder=s.ph||'Type your answer…';$('#in').type='text';
+if(s.qr)$('#qr').innerHTML=s.qr.map(x=>`<button>${x}</button>`).join('');document.querySelectorAll('#qr button').forEach(b=>b.onclick=()=>answer(b.textContent));}
+function fmt(d){return d.toISOString().slice(0,10)}
+function answer(v){if(busy)return;v=v.trim();$('#err').textContent='';if(!v)return;const s=STEPS[i];let val=v;
+if(s.k==='date'){const t=new Date();if(v==='Pick a date'){add(v,'me');$('#in').type='date';$('#in').min=fmt(t);$('#qr').innerHTML='';$('#in').focus();return}
+ if(v==='This week')val=fmt(new Date(t.getTime()+3*864e5));else if(v==='Next week')val=fmt(new Date(t.getTime()+9*864e5));else if(v==='Within a month')val=fmt(new Date(t.getTime()+25*864e5));else if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$('#err').textContent='Please pick a date or tap an option.';return}}
+if(s.k==='phone'){let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);if(!/^[6-9]\d{9}$/.test(d)){$('#err').textContent='Please enter a valid 10-digit Indian mobile number (starts with 6–9).';return}val='+91 '+d.slice(0,5)+' '+d.slice(5)}
+if(s.k==='email'&&v!=='Skip'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('#err').textContent='That email looks incomplete — try again or tap Skip.';return}
+if(s.k==='email'&&v==='Skip')val='';
+if((s.k==='pickup'||s.k==='delivery')&&v.length<3){$('#err').textContent='Please add the area and city.';return}
+if(s.k==='name'&&v.length<2){$('#err').textContent='Please enter your name.';return}
+add(v,'me');ans[s.k]=s.k==='name'?v.replace(/\b\w/g,c=>c.toUpperCase()):val;$('#in').value='';$('#in').type='text';i++;ask()}
+async function finish(){$('#pg').style.width='100%';
+const days=Math.round((new Date(ans.date)-new Date())/864e5);const score=days<=7?['hot','HOT · moving within 7 days']:days<=30?['warm','WARM · within a month']:['cold','PLANNING · more than a month'];
+await bot(`Thank you, ${ans.name}! ✅ Here is what I have:\n📅 ${ans.date}\n📍 ${ans.pickup} → ${ans.delivery}\n🏠 ${ans.size}\n📞 ${ans.phone}${ans.email?'\n✉️ '+ans.email:''}\n🕑 ${ans.time}\n\nOur moving advisor will call you ${ans.time.toLowerCase().startsWith('any')?'shortly':'in the '+ans.time.split(' ')[0].toLowerCase()} with your quote.`);
+$('#qr').innerHTML='<button>Talk to a person now</button><button>Add special items (piano, bike…)</button>';
+const id='LD-'+(10000+Math.floor(Math.random()*89999));
+const payload={source:'Xpressbot · Web chat',lead_id:id,created_at:new Date().toISOString(),name:ans.name,phone:ans.phone,email:ans.email||null,preferred_contact_time:ans.time,move:{date:ans.date,pickup:ans.pickup,delivery:ans.delivery,home_size:ans.size},priority:score[0],status:'New',assigned_to:'Sales team'};
+$('#leadbox').innerHTML=`<div class="lead"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>${id} · ${ans.name}</b><span class="pill ${score[0]}">${score[1]}</span></div><table><tr><td>Move date</td><td>${ans.date}</td></tr><tr><td>Pickup</td><td>${ans.pickup}</td></tr><tr><td>Delivery</td><td>${ans.delivery}</td></tr><tr><td>Home size</td><td>${ans.size}</td></tr><tr><td>Phone</td><td>${ans.phone}</td></tr><tr><td>Email</td><td>${ans.email||'—'}</td></tr><tr><td>Call time</td><td>${ans.time}</td></tr></table><p class="small" style="margin:8px 0 0"><span class="pill okp">201 Created</span> POST /api/leads → CRM (simulated)</p></div><h3>Payload</h3><pre>${JSON.stringify(payload,null,2)}</pre>`}
+$('#send').onclick=()=>answer($('#in').value);$('#in').onkeydown=e=>{if(e.key==='Enter')answer($('#in').value)};
+$('#restart').onclick=()=>{i=0;ans={};$('#msgs').innerHTML='';$('#leadbox').innerHTML='<p class="mut small">Complete the chat to see the lead card and the payload that would be posted to your CRM.</p>';ask()};
+$('#auto').onclick=async()=>{if(i>0)$('#restart').onclick();const A=['Next week','Kalyan West, Thane','Whitefield, Bengaluru','2 BHK','rahul sharma','98765 43210','rahul.sharma@example.com','Evening (4–8)'];for(const a of A){while(busy)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,250));answer(a)}};
+ask();
+</script></body></html>
