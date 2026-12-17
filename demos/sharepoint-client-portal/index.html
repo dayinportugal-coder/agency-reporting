@@ -144,7 +144,7 @@ $("#run").onclick=async()=>{if(!pending)return;const p=pending;const lib=$("#tar
  await step(0,"Trigger: file created → "+lib+"/"+p.name);
  await step(1,p.kind==="xlsx"?"Run script (Office Script): read used range → JSON values":"Get file content → extract PDF text layer");
  const serials=extract(p.text);
- await step(2,"Compose: regex \b\\d{6,10}\\b → "+serials.length+" serial(s): "+(serials.join(", ")||"none"));
+ await step(2,"Compose: regex \\b\\d{6,10}\\b → "+serials.length+" serial(s): "+(serials.join(", ")||"none"));
  const wo=(p.text.match(/WO-\d+/)||["WO-"+(24900+runs.length)])[0];
  let dm=p.text.match(/\d{4}-\d{2}-\d{2}/)||p.text.match(/\d{2}\/\d{2}\/\d{4}/);let date=dm?dm[0]:new Date().toISOString().slice(0,10);
  if(date.includes("/")){const [d,m,y]=date.split("/");date=y+"-"+m+"-"+d}
