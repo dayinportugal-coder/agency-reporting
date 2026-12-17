@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Claude sourcing & sales outreach · Human review queue · Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+
+.lead{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin-bottom:10px;cursor:pointer}.lead.on{border-color:var(--acc);box-shadow:0 0 0 3px #0f766e22}
+.lead .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.score{font-weight:800;font-size:18px}.s-hi{color:#166534}.s-md{color:#b45309}.s-lo{color:#991b1b}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;font-size:13px}.kv span:nth-child(odd){color:var(--mut)}
+textarea.draft{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;background:#fffef9}
+.chan{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;background:#f1f5f9}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filters button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 10px}.filters button.on{background:var(--ink);color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style></head><body>
+<header class="top"><div><b>Claude Sourcing & Sales Workflow</b> <small>· find suppliers & leads · enrich · score fit · draft replies · human approval queue</small></div><span class="badge">DEMO · SAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>Claude finds and organises suppliers and leads, drafts the reply, and a person approves every message</h1>
+<p>Interactive prototype of the end-to-end workflow: sourcing runs collect suppliers and sales leads from email, LinkedIn and website forms; each record is enriched (contacts, products, prices, MOQ, buying need, decision-maker role, likelihood to buy) and scored; Claude drafts a reply in your tone; nothing leaves the queue until someone clicks Approve.</p>
+<div class="flow"><span>① Source: directories · LinkedIn · inbox · forms</span><span>② Enrich & normalise</span><span>③ Fit score</span><span>④ Claude draft</span><span>⑤ Review: approve / edit / ignore</span><span>⑥ Send via channel</span><span>⑦ Export CSV</span></div></div></section>
+<main>
+<div class="kpis" id="kpis" style="margin-bottom:16px"></div>
+<div class="grid" style="grid-template-columns:420px 1fr">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Review queue</h2><button id="more" class="alt">+ Run sourcing (simulate)</button></div>
+<div class="filters" id="f" style="margin-top:10px"><button class="on" data-f="pending">Pending</button><button data-f="approved">Approved</button><button data-f="ignored">Ignored</button><button data-f="supplier">Suppliers</button><button data-f="lead">Leads</button><button data-f="all">All</button></div>
+<div id="list"></div></div>
+<div class="card" id="detail"><h2>Record</h2><p class="mut">Select a record from the queue.</p></div>
+</div>
+<div class="grid g2">
+<div class="card"><h2>Data structure</h2><table class="small"><thead><tr><th>Field</th><th>Suppliers</th><th>Leads</th><th>Source</th></tr></thead><tbody>
+<tr><td>Company, contact name, email, phone, LinkedIn</td><td>✓</td><td>✓</td><td>directory / website / signature</td></tr>
+<tr><td>Products or services, unit price, MOQ, lead time</td><td>✓</td><td></td><td>catalogue, quote emails</td></tr>
+<tr><td>Buying need, decision-maker role</td><td></td><td>✓</td><td>enquiry text, LinkedIn title</td></tr>
+<tr><td>Likelihood to buy / fit score (0–100) + reasons</td><td>✓</td><td>✓</td><td>Claude, with scoring rules</td></tr>
+<tr><td>Channel, last message, draft, status, reviewer, timestamps</td><td>✓</td><td>✓</td><td>workflow</td></tr></tbody></table></div>
+<div class="card"><h2>How the workflow runs</h2><ol class="small" style="padding-left:18px;margin:0">
+<li>Scheduled sourcing (n8n/Make): search queries per product category; results deduplicated by domain + email.</li>
+<li>Claude extraction with a fixed JSON schema, so every record lands in the same columns; missing values stay empty instead of guessed.</li>
+<li>Scoring rules you control (category match, MOQ vs. your order size, region, role seniority, buying signals).</li>
+<li>Claude drafts replies from your templates, tone guide and product facts; drafts go to the review queue.</li>
+<li>Approval sends through the original channel. LinkedIn actions stay manual/assisted to respect platform rules. Opt-outs are honoured.</li>
+<li>Weekly export / dashboard and a short guide to adjust prompts, rules and templates.</li></ol>
+<div style="margin-top:10px"><button id="csv">⬇ Export queue to CSV</button> <span class="small mut" id="csvm"></span></div></div>
+</div>
+</main>
+<footer>Demo built by Pedro Carvalho · Day in Portugal. All companies, contacts, prices and messages are invented sample data (example.com addresses). Claude responses are pre-written examples shown as if generated; nothing is sent to any email, LinkedIn or website.</footer>
+<script>
+const $=s=>document.querySelector(s);
+let id=0;
+const D=(type,company,contact,role,channel,info,score,reasons,msg,draft)=> ({id:++id,type,company,contact,role,channel,info,score,reasons,msg,draft,status:"pending",edited:false});
+const R=[
+D("supplier","Sample Ceramics Co. (example)","Li Wei","Export manager","Email",{Products:"Stoneware mugs, bowls",Price:"USD 1.80–3.20 / pc",MOQ:"500 pcs",Lead:"25 days",Country:"—"},86,["Category match","MOQ within target","Replied within 24h"],"Hello, please find our catalogue attached. MOQ is 500 pcs, prices USD 1.80–3.20 depending on glaze.","Dear Li Wei,\n\nThank you for the catalogue. We are interested in the stoneware mugs. Could you confirm the price for 1,000 pcs with our logo, sample cost and lead time for a first order?\n\nBest regards"),
+D("lead","Example Home Store (example)","Marta Silva","Owner / buyer","Website form",{Need:"Wants 300 ceramic planters for spring","Role":"Owner (decision maker)","Likelihood":"High",Budget:"USD 4–6k"},91,["Clear buying need","Decision maker","Quantity stated"],"Hi, do you supply ceramic planters? We need about 300 for spring, budget around 5k.","Hi Marta,\n\nThank you for reaching out. Yes, we supply ceramic planters and 300 units fits well within a USD 4–6k budget depending on size and finish. Could you share the sizes you prefer? I can send options and prices by email.\n\nBest regards"),
+D("lead","Demo Retail Group (example)","James Carter","Marketing coordinator","LinkedIn",{Need:"Asked about branded gifts","Role":"Coordinator (influencer)","Likelihood":"Medium",Budget:"unknown"},63,["Relevant interest","Not the decision maker","No quantity"],"Saw your post on branded gifts, do you do custom packaging too?","Hi James,\n\nThanks for connecting. Yes, we offer custom packaging for branded gifts. Who on your team usually handles purchasing? I'd be happy to share examples and pricing.\n\nBest regards"),
+D("supplier","Placeholder Textiles Ltd (example)","A. Khan","Sales","Email",{Products:"Cotton tote bags",Price:"USD 0.95 / pc",MOQ:"3,000 pcs",Lead:"40 days",Country:"—"},48,["MOQ above target","Long lead time"],"Our MOQ is 3,000 pcs per design, production 40 days.","Dear A. Khan,\n\nThank you for the details. Our first order would be around 800 pcs. Would a smaller MOQ be possible for a trial order, perhaps at a slightly higher unit price?\n\nBest regards"),
+D("lead","Mockup Café Chain (example)","Sofia Rossi","Operations manager","Email",{Need:"Quote for 1,200 logo cups","Role":"Operations manager (decision maker)","Likelihood":"High",Budget:"stated"},88,["Quantity stated","Decision maker","Deadline mentioned"],"We need 1,200 logo cups before March. Please send a quote.","Hi Sofia,\n\nThank you for your request. For 1,200 logo cups delivered before March, we can prepare a quote with two finish options. Could you confirm the cup size and send your logo file?\n\nBest regards"),
+D("lead","Sample Events Agency (example)","Tom Becker","Assistant","Website form",{Need:"General question about catalogue","Role":"Assistant","Likelihood":"Low",Budget:"unknown"},35,["No buying signal","Junior role"],"Can you send your catalogue?","Hello Tom,\n\nOf course, please find our catalogue attached. If you have an upcoming event, tell me the quantities and date and I can suggest suitable items.\n\nBest regards"),
+];
+const EXTRA=[
+D("supplier","Example Glassworks (example)","Nora Lind","Account manager","Email",{Products:"Glass jars 250ml",Price:"USD 0.70 / pc",MOQ:"1,000 pcs",Lead:"20 days",Country:"—"},74,["Category match","MOQ acceptable"],"Jars 250ml at USD 0.70, MOQ 1,000.","Dear Nora,\n\nThank you. Could you share pricing for 2,000 and 5,000 pcs, and whether custom lids are available?\n\nBest regards"),
+D("lead","Demo Boutique Hotels (example)","Priya Nair","Procurement lead","LinkedIn",{Need:"Amenities for 3 hotels","Role":"Procurement lead","Likelihood":"High",Budget:"unknown"},82,["Multi-site need","Procurement role"],"We are reviewing suppliers for guest amenities across 3 hotels.","Hi Priya,\n\nThanks for reaching out. We supply guest amenities and can quote for 3 hotels with consistent branding. Could you share approximate quantities per item?\n\nBest regards")];
+let filter="pending",sel=R[0].id;
+const sc=s=>s>=75?"s-hi":s>=50?"s-md":"s-lo";
+function visible(){return R.filter(r=>filter==="all"||r.status===filter||r.type===filter)}
+function kpis(){const c=s=>R.filter(r=>r.status===s).length;$("#kpis").innerHTML=[["Records",R.length],["Pending review",c("pending")],["Approved",c("approved")],["Suppliers / leads",R.filter(r=>r.type==="supplier").length+" / "+R.filter(r=>r.type==="lead").length]].map(k=>'<div class="kpi"><span class="mut small">'+k[0]+'</span><b>'+k[1]+'</b></div>').join("")}
+function pill(r){return r.status==="approved"?'<span class="pill p-g">approved'+(r.edited?" (edited)":"")+'</span>':r.status==="ignored"?'<span class="pill p-s">ignored</span>':'<span class="pill p-y">pending</span>'}
+function renderList(){const v=visible();if(!v.find(r=>r.id===sel)&&v.length)sel=v[0].id;
+ $("#list").innerHTML=v.map(r=>'<div class="lead '+(r.id===sel?"on":"")+'" data-id="'+r.id+'"><div class="h"><div><b>'+r.company+'</b><div class="small mut">'+r.contact+' · '+r.role+'</div></div><span class="score '+sc(r.score)+'">'+r.score+'</span></div><div style="margin-top:6px;display:flex;gap:6px;align-items:center"><span class="pill '+(r.type==="supplier"?"p-b":"p-g")+'">'+r.type+'</span><span class="chan">'+r.channel+'</span>'+pill(r)+'</div></div>').join("")||'<p class="mut small">No records in this view.</p>';
+ document.querySelectorAll(".lead").forEach(e=>e.onclick=()=>{sel=+e.dataset.id;render()});renderDetail();kpis()}
+function renderDetail(){const r=R.find(x=>x.id===sel);const d=$("#detail");if(!r){d.innerHTML='<h2>Record</h2><p class="mut">Nothing selected.</p>';return}
+ d.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">'+r.company+'</h2><div>Fit score <span class="score '+sc(r.score)+'">'+r.score+'</span>/100 '+pill(r)+'</div></div>'+
+ '<h3>Enriched data</h3><div class="kv"><span>Type</span><span>'+r.type+'</span><span>Contact</span><span>'+r.contact+' · '+r.role+'</span><span>Channel</span><span>'+r.channel+'</span>'+Object.entries(r.info).map(([k,v])=>'<span>'+k+'</span><span>'+v+'</span>').join("")+'</div>'+
+ '<h3>Why this score</h3><div>'+r.reasons.map(x=>'<span class="pill p-s">'+x+'</span> ').join("")+'</div>'+
+ '<h3>Incoming message</h3><div class="small" style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px">'+r.msg+'</div>'+
+ '<h3>Claude draft reply</h3><textarea class="draft" id="draft" '+(r.status!=="pending"?"readonly":"")+'>'+r.draft.replace(/</g,"&lt;")+'</textarea>'+
+ '<div class="acts">'+(r.status==="pending"?'<button id="ap">✓ Approve</button><button class="alt" id="ed">✎ Save edit</button><button class="alt" id="ig">✕ Ignore</button>':'<button class="alt" id="re">↺ Move back to pending</button>')+'<span class="small mut" id="dm" style="align-self:center"></span></div>'+
+ (r.status==="approved"?'<p class="small note" style="margin-top:10px">Approved: queued to send via '+r.channel+(r.channel==="LinkedIn"?" (assisted: copied for manual sending to respect LinkedIn rules)":"")+'.</p>':'');
+ if(r.status==="pending"){
+  $("#ap").onclick=()=>{r.draft=$("#draft").value;r.status="approved";render()};
+  $("#ed").onclick=()=>{r.draft=$("#draft").value;r.edited=true;$("#dm").textContent="Edit saved."};
+  $("#ig").onclick=()=>{r.status="ignored";render()};
+ } else $("#re").onclick=()=>{r.status="pending";render()};
+}
+function render(){renderList()}
+document.querySelectorAll("#f button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("#f button").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("#more").onclick=()=>{const n=EXTRA.shift();if(n){R.unshift(n);sel=n.id;filter="pending";document.querySelectorAll("#f button").forEach(x=>x.classList.toggle("on",x.dataset.f==="pending"));render()}else $("#more").disabled=true};
+$("#csv").onclick=()=>{const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["id","type","company","contact","role","channel","fit_score","status","edited","draft"]];R.forEach(r=>rows.push([r.id,r.type,r.company,r.contact,r.role,r.channel,r.score,r.status,r.edited,r.draft]));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(x=>x.map(esc).join(",")).join("\n")],{type:"text/csv"}));a.download="sourcing_queue_SAMPLE.csv";a.click();$("#csvm").textContent=R.length+" records exported."};
+render();
+</script></body></html>

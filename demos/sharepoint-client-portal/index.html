@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>SharePoint Client Portal · Serial number indexing demo · Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+
+.sp{display:grid;grid-template-columns:250px 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+@media(max-width:900px){.sp{grid-template-columns:1fr}}
+.sp .nav{background:#f8fafc;border-right:1px solid var(--line);padding:12px;max-height:640px;overflow:auto}
+.sp .nav .lib{display:flex;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:13px}
+.sp .nav .lib:hover{background:#eef2f7}.sp .nav .lib.on{background:#e0edff;font-weight:700}
+.sp .main{padding:14px;min-width:0}
+.spbar{background:#0364b8;color:#fff;padding:9px 16px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.spbar input{width:260px;background:#ffffff22;border:1px solid #ffffff55;color:#fff}.spbar input::placeholder{color:#dbeafe}
+.drop{border:2px dashed #93c5fd;border-radius:12px;padding:14px;text-align:center;background:#f0f7ff}
+.chip{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:6px;padding:1px 6px;margin:1px;font-size:12px;font-variant-numeric:tabular-nums}
+.chip.hit{background:#fde68a;color:#78350f}
+mark{background:#fde68a}
+.lock{font-size:11px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.steps span{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;background:#fff;color:var(--mut)}
+.steps span.on{border-color:var(--acc);color:var(--acc);font-weight:700;background:#ecfdf5}
+code{font-size:12.5px}
+.role{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style></head><body>
+<header class="top"><div><b>SharePoint Client Document Portal</b> <small>· one library per client · isolated permissions · SerialNumbers metadata</small></div><span class="badge">DEMO · SAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>A client searches a serial number and finds the right inspection report, Excel or PDF</h1>
+<p>Prototype of the proposed design: one site, one document library per client (150+), broken permission inheritance, and a Power Automate flow with an Office Script that reads each uploaded Excel/PDF, extracts the serial numbers and writes them to an indexed <code>SerialNumbers</code> column. Upload a sample file, switch the signed-in user, and search.</p>
+<div class="flow"><span>① Staff uploads Excel / PDF</span><span>② Power Automate trigger: file created</span><span>③ Office Script / PDF text → extract serials</span><span>④ Write SerialNumbers + Work Order + Date</span><span>⑤ Client searches the indexed column</span></div></div></section>
+<main>
+<div class="spbar"><div><b>Client Portal</b> · Documents</div>
+<div class="role"><label style="margin:0;color:#fff">Signed in as</label><select id="role" style="width:auto"></select></div></div>
+<div id="perm" class="note" style="margin-bottom:12px"></div>
+<div class="sp">
+<aside class="nav"><h3 style="margin-top:0">Document libraries</h3><input id="libq" placeholder="Filter libraries…" style="margin-bottom:8px"><div id="libs"></div><p class="small mut" id="libcount"></p></aside>
+<section class="main">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 id="libname" style="margin:0"></h2>
+<div style="display:flex;gap:8px;align-items:center"><input id="sq" placeholder="Search serial number, e.g. 3030777" style="width:260px"><span class="small mut" id="scount"></span></div></div>
+<p class="small mut" id="scope"></p>
+<div style="overflow:auto"><table id="files"><thead><tr><th>Name</th><th>Type</th><th>Work Order</th><th>Inspection Date</th><th>SerialNumbers (metadata)</th><th>Indexed</th></tr></thead><tbody></tbody></table></div>
+</section></div>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h2>Flow simulator: upload → extract → tag</h2>
+<p class="small mut">Pick a sample file or drop your own Excel (.xlsx/.csv) or PDF. Parsing runs in your browser; nothing is uploaded anywhere.</p>
+<div class="drop" id="drop"><b>Drop a file here</b> or <input type="file" id="fi" accept=".xlsx,.xls,.csv,.pdf,.txt" style="width:auto;display:inline-block">
+<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center" id="samples"></div></div>
+<label>Target library</label><select id="target"></select>
+<div class="steps" id="steps"><span>1 · Trigger</span><span>2 · Read content</span><span>3 · Extract serials</span><span>4 · Update metadata</span><span>5 · Searchable</span></div>
+<button id="run" disabled>▶ Run flow</button>
+<h3>Extracted content (preview)</h3><pre id="prev">// choose a file</pre>
+</div>
+<div class="card"><h2>Flow run history</h2><pre id="log">// Power Automate run log (simulated)</pre>
+<h3>Proposed flow (plain description)</h3>
+<ol class="small" style="padding-left:18px;margin:0">
+<li>Trigger: <i>When a file is created (properties only)</i> on each client library, or one flow per library created by the provisioning script.</li>
+<li>Condition on file type: <b>.xlsx</b> → <i>Run script</i> (Office Script reads the used range and returns all values as JSON). <b>.pdf</b> → extract text (PDF text layer; scanned PDFs need OCR, e.g. AI Builder).</li>
+<li>Normalise: serials are matched as 6–10 digit tokens, including cells stored as pure numbers; duplicates removed.</li>
+<li><i>Update file properties</i>: SerialNumbers (multi-line), WorkOrder, Company, InspectionDate. The file itself is not modified.</li>
+<li>Clients filter/search the SerialNumbers column (indexed). Staff can also use a cross-library search page.</li></ol>
+<h3>Permissions model</h3>
+<p class="small">Site owners + <b>Internal Staff</b> group: full control on every library. Each library <code>CL-xxxx</code> breaks inheritance and grants only its <b>CL-xxxx Members</b> group (Read/Contribute as needed). No client is in more than one group; sharing links are restricted. New clients are provisioned with PnP PowerShell / a Power Automate flow from a client list.</p>
+</div></div>
+</main>
+<footer>Demo built by Pedro Carvalho · Day in Portugal. All clients, files, work orders and serial numbers shown are invented sample data. Nothing connects to SharePoint, Power Automate or Office Scripts: the flow and permission checks are simulated in the browser to show the intended behaviour.</footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const CLIENTS=[["CL-0101","Harbour Point Estates"],["CL-0102","Northgate Facilities"],["CL-0103","Riverside Housing Co."],["CL-0104","Kestrel Property Mgmt"],["CL-0105","Oakfield Schools Trust"],["CL-0106","Bluewater Retail Parks"],["CL-0107","Summit Logistics Ltd"],["CL-0108","Meadowbrook Care Homes"],["CL-0109","Ironbridge Engineering"],["CL-0110","Lakeside Leisure Group"]];
+const libs={};const TYPES=["xlsx","pdf"];
+function rnd(seed){let x=seed;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648}}
+const R=rnd(42);let serial=3030100;
+CLIENTS.forEach(([id,name],ci)=>{const files=[];const n=4+Math.floor(R()*4);
+ for(let i=0;i<n;i++){const t=R()<.5?"xlsx":"pdf";const k=2+Math.floor(R()*5);const s=[];for(let j=0;j<k;j++){serial+=3+Math.floor(R()*40);s.push(String(serial))}
+  const wo="WO-"+String(24000+Math.floor(R()*900));const d=new Date(2026,8+Math.floor(R()*3),1+Math.floor(R()*27)).toISOString().slice(0,10);
+  files.push({name:(t==="xlsx"?"Inspection_":"Report_")+wo+(t==="xlsx"?".xlsx":".pdf"),type:t,wo,date:d,serials:s,indexed:true})}
+ libs[id]={id,name,files}});
+// put the example serial from the brief in one file
+libs["CL-0103"].files[1].serials.push("3030777");libs["CL-0103"].files[1].type=libs["CL-0103"].files[1].type;
+let role="staff",cur="CL-0101";
+const roleSel=$("#role");roleSel.innerHTML='<option value="staff">Internal staff (all libraries)</option>'+CLIENTS.map(([id,n])=>'<option value="'+id+'">Client user · '+n+'</option>').join("");
+function visibleLibs(){return role==="staff"?Object.values(libs):[libs[role]]}
+function renderLibs(){const q=$("#libq").value.toLowerCase();const v=visibleLibs().filter(l=>(l.id+" "+l.name).toLowerCase().includes(q));
+ if(!v.find(l=>l.id===cur))cur=v[0]?.id||visibleLibs()[0].id;
+ $("#libs").innerHTML=v.map(l=>'<div class="lib '+(l.id===cur?"on":"")+'" data-id="'+l.id+'"><span>'+l.id+' · '+l.name+'</span><span class="mut small">'+l.files.length+'</span></div>').join("");
+ const total=Object.keys(libs).length;
+ $("#libcount").textContent=role==="staff"?total+" libraries in this demo (design scales to 150+ with scripted provisioning).":"You only see your own library. The other "+(total-1)+" are not listed and return Access denied.";
+ document.querySelectorAll(".lib").forEach(e=>e.onclick=()=>{cur=e.dataset.id;render()});
+ $("#perm").innerHTML=role==="staff"?"🔓 <b>Internal staff:</b> member of the Internal Staff group, which has access to all client libraries. Can upload, so the flow runs on every new file.":"🔒 <b>"+libs[role].name+":</b> member of group “"+role+" Members” only. Library "+role+" has unique permissions (inheritance broken); any attempt to open another library is denied by SharePoint.";
+ const t=$("#target");const tv=visibleLibs();t.innerHTML=tv.map(l=>'<option value="'+l.id+'">'+l.id+' · '+l.name+'</option>').join("");if(tv.find(l=>l.id===cur))t.value=cur;
+}
+function hl(s,q){return q&&s.includes(q)?'<span class="chip hit">'+s+'</span>':'<span class="chip">'+s+'</span>'}
+function renderFiles(){const q=$("#sq").value.trim();const L=libs[cur];$("#libname").textContent=L.id+" · "+L.name;
+ let rows=L.files.map(f=>({f,lib:L}));
+ // staff cross-library search when query present
+ if(role==="staff"&&q){rows=[];Object.values(libs).forEach(l=>l.files.forEach(f=>rows.push({f,lib:l})))}
+ const m=rows.filter(r=>!q||r.f.serials.some(s=>s.includes(q))||r.f.name.toLowerCase().includes(q.toLowerCase())||r.f.wo.toLowerCase().includes(q.toLowerCase()));
+ $("#files tbody").innerHTML=m.map(({f,lib})=>'<tr><td>'+(role==="staff"&&q?'<span class="mut small">'+lib.id+'</span> ':'')+(f.type==="xlsx"?"📗 ":"📕 ")+f.name+'</td><td>'+f.type.toUpperCase()+'</td><td>'+f.wo+'</td><td>'+f.date+'</td><td>'+f.serials.map(s=>hl(s,q)).join(" ")+'</td><td>'+(f.indexed?'<span class="pill p-g">indexed</span>':'<span class="pill p-y">pending</span>')+'</td></tr>').join("")||'<tr><td colspan="6" class="mut">No file matches “'+q+'”.</td></tr>';
+ $("#scount").textContent=q?m.length+" match"+(m.length===1?"":"es"):"";
+ $("#scope").textContent=(role==="staff"&&q)?"Staff search runs across all libraries (SerialNumbers column).":"Search filters on the SerialNumbers metadata column, so pure numeric serials inside Excel cells are found reliably.";}
+function render(){renderLibs();renderFiles()}
+roleSel.onchange=()=>{role=roleSel.value;if(role!=="staff")cur=role;render()};
+$("#libq").oninput=renderLibs;$("#sq").oninput=renderFiles;
+render();
+
+/* flow */
+const samples=[
+ {label:"Sample Excel · inspection list",name:"Inspection_WO-24871.xlsx",kind:"xlsx",text:"Inspection Report\nClient\tNorthgate Facilities\nWork Order\tWO-24871\nInspection Date\t2026-12-15\nItem\tAsset\tSerial Number\tResult\n1\tFire door FD-A\t3041882\tPass\n2\tFire door FD-B\t3041883\tPass\n3\tExtinguisher 6kg\t3041901\tFail\n4\tEmergency light EL-2\t3041915\tPass\n5\tShutter S-04\t3041920\tPass"},
+ {label:"Sample PDF · certificate",name:"Report_WO-24902.pdf",kind:"pdf",text:"INSPECTION CERTIFICATE\nWork Order: WO-24902\nInspection Date: 12/12/2026\nCompany: Riverside Housing Co.\n\nUnits inspected:\n  Lift controller ........ S/N 3042011\n  Lift controller ........ S/N 3042012\n  Door operator .......... S/N 3042030\n\nNext inspection due: 12/12/2027  Certificate no. 88213"},
+ {label:"Sample Excel · numeric-only cells",name:"Inspection_WO-24910.xlsx",kind:"xlsx",text:"Asset register (serials stored as numbers)\nWork Order\tWO-24910\nInspection Date\t2026-12-16\nSerial\tLocation\n3030777\tBlock C\n3042104\tBlock C\n3042105\tBlock D"},
+];
+$("#samples").innerHTML=samples.map((s,i)=>'<button class="alt" data-s="'+i+'">'+s.label+'</button>').join("");
+let pending=null;
+function setPending(p){pending=p;$("#prev").textContent=p.name+"\n\n"+p.text;$("#run").disabled=false;document.querySelectorAll("#steps span").forEach(s=>s.classList.remove("on"))}
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>setPending({...samples[b.dataset.s]}));
+async function readFile(f){const ext=f.name.split(".").pop().toLowerCase();
+ if(ext==="xlsx"||ext==="xls"){const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});let out=[];wb.SheetNames.forEach(n=>{out.push("# "+n);XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true}).forEach(r=>out.push(r.map(c=>c==null?"":(typeof c==="number"?String(c):String(c))).join("\t")))});return{kind:"xlsx",text:out.join("\n")}}
+ if(ext==="csv"||ext==="txt"){return{kind:ext==="csv"?"xlsx":"pdf",text:await f.text()}}
+ if(ext==="pdf"){if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t="";for(let i=1;i<=doc.numPages;i++){const c=await(await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(" ")+"\n"}return{kind:"pdf",text:t.trim()||"(no text layer: scanned PDF, OCR needed)"}}return{kind:"pdf",text:"(PDF reader not loaded)"}}
+ return{kind:"other",text:"Unsupported type"}}
+async function handle(f){try{const r=await readFile(f);setPending({name:f.name,...r})}catch(e){$("#prev").textContent="Could not read file: "+e.message}}
+$("#fi").onchange=e=>e.target.files[0]&&handle(e.target.files[0]);
+const dz=$("#drop");dz.ondragover=e=>{e.preventDefault()};dz.ondrop=e=>{e.preventDefault();e.dataTransfer.files[0]&&handle(e.dataTransfer.files[0])};
+function extract(text){const m=text.match(/\b\d{6,10}\b/g)||[];return[...new Set(m)].filter(s=>!/^20\d{6}$/.test(s))}
+const runs=[];
+$("#run").onclick=async()=>{if(!pending)return;const p=pending;const lib=$("#target").value;const st=document.querySelectorAll("#steps span");$("#run").disabled=true;
+ const log=[];const ts=()=>new Date().toLocaleTimeString();
+ const step=async(i,msg)=>{st.forEach((s,j)=>s.classList.toggle("on",j<=i));log.push(ts()+"  "+msg);$("#log").textContent=log.join("\n");await new Promise(r=>setTimeout(r,550))};
+ await step(0,"Trigger: file created → "+lib+"/"+p.name);
+ await step(1,p.kind==="xlsx"?"Run script (Office Script): read used range → JSON values":"Get file content → extract PDF text layer");
+ const serials=extract(p.text);
+ await step(2,"Compose: regex \b\\d{6,10}\\b → "+serials.length+" serial(s): "+(serials.join(", ")||"none"));
+ const wo=(p.text.match(/WO-\d+/)||["WO-"+(24900+runs.length)])[0];
+ let dm=p.text.match(/\d{4}-\d{2}-\d{2}/)||p.text.match(/\d{2}\/\d{2}\/\d{4}/);let date=dm?dm[0]:new Date().toISOString().slice(0,10);
+ if(date.includes("/")){const [d,m,y]=date.split("/");date=y+"-"+m+"-"+d}
+ await step(3,"Update file properties: SerialNumbers = \""+serials.join("; ")+"\", WorkOrder = "+wo+", InspectionDate = "+date+" (file content unchanged)");
+ const L=libs[lib];const ex=L.files.find(f=>f.name===p.name);
+ if(ex){ex.serials=[...new Set([...ex.serials,...serials])];ex.indexed=true}else L.files.unshift({name:p.name,type:p.kind==="xlsx"?"xlsx":"pdf",wo,date,serials,indexed:true});
+ runs.push(1);
+ await step(4,"Succeeded. "+p.name+" is now searchable by serial in "+lib+".");
+ if(role==="staff"||role===lib){cur=lib;$("#sq").value=serials[0]||"";}
+ render();$("#run").disabled=false;};
+</script></body></html>

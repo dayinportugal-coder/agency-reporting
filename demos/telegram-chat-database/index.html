@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Telegram chat database · Real-time ingestion dashboard · Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+
+.tg{background:#dbe7f0;border-radius:14px;padding:10px;height:420px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.tm{background:#fff;border-radius:10px;padding:6px 9px;max-width:88%;font-size:13px;box-shadow:0 1px 1px #0001;animation:in .3s}.tm .u{font-weight:700;font-size:12px;color:#2b7bb9}.tm .g{font-size:10.5px;color:#64748b}.tm .f{display:inline-block;background:#eef2ff;border-radius:6px;padding:1px 6px;font-size:12px;margin-top:3px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:p 1.4s infinite}.dot.off{background:#94a3b8;animation:none}
+@keyframes p{70%{box-shadow:0 0 0 8px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.filters div{flex:1 1 150px}
+.sql{background:#0b1220;color:#d1fae5;border-radius:10px;padding:12px;font-size:12px;overflow:auto;white-space:pre}
+.sql .k{color:#7dd3fc}.sql .c{color:#94a3b8}
+tr.new td{animation:hl 1.6s}@keyframes hl{from{background:#fef3c7}to{background:transparent}}
+.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+</style></head><body>
+<header class="top"><div><b>Telegram Chat Database</b> <small>· bot ingestion · Postgres / Supabase · messages, users, groups, members, files & media</small></div><span class="badge">DEMO · SAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>Every new Telegram message, member and file lands in an online database within a second</h1>
+<p>Live simulation of the proposed setup: a Telegram bot receives updates (webhook), a small service writes messages, users, chats, memberships and attachments to Postgres (e.g. Supabase, accessible from anywhere), and this dashboard reads the tables with full-text search, filters and export. Press play and watch rows arrive.</p>
+<div class="flow"><span>① Telegram Bot API update</span><span>② Webhook endpoint</span><span>③ Upsert user & chat</span><span>④ Insert message</span><span>⑤ Store file metadata (+ optional copy to storage)</span><span>⑥ Full-text index</span><span>⑦ Dashboard / export</span></div></div></section>
+<main>
+<div class="kpis" id="kpis" style="margin-bottom:16px"></div>
+<div class="grid" style="grid-template-columns:340px 1fr">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Telegram stream</h2><span class="live"><span class="dot off" id="dot"></span><span id="st">paused</span></span></div>
+<div style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"><button id="play">▶ Start live feed</button><button class="alt" id="one">+ 1 message</button><button class="alt" id="speed">Speed: 1×</button></div>
+<div class="tg" id="feed"></div>
+<h3>Last update payload (Bot API)</h3><pre id="payload" style="max-height:200px">// waiting</pre></div>
+<div class="card"><h2>Database · messages</h2>
+<div class="filters"><div><label>Full-text search</label><input id="q" placeholder="e.g. invoice delivery"></div>
+<div><label>Group</label><select id="fg"></select></div><div><label>User</label><select id="fu"></select></div>
+<div><label>Attachment</label><select id="fa"><option value="">All messages</option><option value="any">With any file/media</option><option value="photo">Photo</option><option value="document">Document</option><option value="voice">Voice</option><option value="video">Video</option><option value="none">Text only</option></select></div></div>
+<p class="small mut" id="cnt"></p>
+<div style="overflow:auto;max-height:420px"><table id="msgs"><thead><tr><th>ID</th><th>Time</th><th>Group</th><th>User</th><th>Message</th><th>Attachment</th></tr></thead><tbody></tbody></table></div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button id="excsv">⬇ Export filtered CSV</button><button class="alt" id="exjson">⬇ Export JSON</button></div></div>
+</div>
+<div class="card"><div class="tabs"><button class="on" data-t="schema">SQL schema</button><button data-t="chats">Groups & members</button><button data-t="files">Files & media</button><button data-t="users">Users</button><button data-t="arch">Architecture</button></div>
+<div id="v-schema"><div class="sql"><span class="k">create table</span> tg_users (
+  user_id      <span class="k">bigint primary key</span>,          <span class="c">-- Telegram user id</span>
+  username     <span class="k">text</span>, first_name <span class="k">text</span>, last_name <span class="k">text</span>,
+  is_bot       <span class="k">boolean default false</span>, language_code <span class="k">text</span>,
+  first_seen   <span class="k">timestamptz default now()</span>, last_seen <span class="k">timestamptz</span>);
+
+<span class="k">create table</span> tg_chats (
+  chat_id      <span class="k">bigint primary key</span>,
+  type         <span class="k">text check</span> (type <span class="k">in</span> ('private','group','supergroup','channel')),
+  title        <span class="k">text</span>, username <span class="k">text</span>, created_at <span class="k">timestamptz default now()</span>);
+
+<span class="k">create table</span> tg_chat_members (
+  chat_id <span class="k">bigint references</span> tg_chats, user_id <span class="k">bigint references</span> tg_users,
+  status  <span class="k">text</span>, joined_at <span class="k">timestamptz</span>, left_at <span class="k">timestamptz</span>,
+  <span class="k">primary key</span> (chat_id, user_id));
+
+<span class="k">create table</span> tg_messages (
+  chat_id     <span class="k">bigint references</span> tg_chats,
+  message_id  <span class="k">bigint</span>,
+  user_id     <span class="k">bigint references</span> tg_users,
+  sent_at     <span class="k">timestamptz not null</span>,
+  text        <span class="k">text</span>, reply_to <span class="k">bigint</span>, edited_at <span class="k">timestamptz</span>,
+  raw         <span class="k">jsonb</span>,                          <span class="c">-- full update, nothing lost</span>
+  tsv         <span class="k">tsvector generated always as</span> (to_tsvector('simple', coalesce(text,''))) <span class="k">stored</span>,
+  <span class="k">primary key</span> (chat_id, message_id));          <span class="c">-- idempotent: retries never duplicate</span>
+<span class="k">create index</span> tg_messages_tsv <span class="k">on</span> tg_messages <span class="k">using gin</span> (tsv);
+<span class="k">create index</span> tg_messages_time <span class="k">on</span> tg_messages (sent_at <span class="k">desc</span>);
+
+<span class="k">create table</span> tg_files (
+  file_uid    <span class="k">text primary key</span>,               <span class="c">-- Telegram file_unique_id</span>
+  chat_id <span class="k">bigint</span>, message_id <span class="k">bigint</span>,
+  kind        <span class="k">text</span>,                           <span class="c">-- photo, document, voice, video…</span>
+  file_name   <span class="k">text</span>, mime_type <span class="k">text</span>, size_bytes <span class="k">bigint</span>,
+  storage_path <span class="k">text</span>,                          <span class="c">-- optional copy in Supabase Storage</span>
+  <span class="k">foreign key</span> (chat_id, message_id) <span class="k">references</span> tg_messages);</div></div>
+<div id="v-chats" hidden><table id="chats"><thead><tr><th>Chat ID</th><th>Group</th><th>Type</th><th class="n">Members</th><th class="n">Messages</th><th>Members</th></tr></thead><tbody></tbody></table></div>
+<div id="v-files" hidden><table id="files"><thead><tr><th>file_unique_id</th><th>Kind</th><th>Name</th><th>MIME</th><th class="n">Size</th><th>Message</th><th>Storage</th></tr></thead><tbody></tbody></table></div>
+<div id="v-users" hidden><table id="users"><thead><tr><th>User ID</th><th>Username</th><th>Name</th><th class="n">Messages</th><th>Last seen</th></tr></thead><tbody></tbody></table></div>
+<div id="v-arch" hidden><ol class="small" style="padding-left:18px">
+<li><b>Bot</b> created with BotFather; added to the groups (privacy mode disabled so it sees all group messages).</li>
+<li><b>Webhook</b> on a small HTTPS service (e.g. Python + FastAPI, or a Supabase Edge Function). Telegram pushes each update instantly.</li>
+<li><b>Writes</b>: upsert user and chat, insert message with <code>on conflict do nothing</code>, record membership changes (new/left members), store file metadata and optionally download the file to storage.</li>
+<li><b>Edits</b> update the row and keep <code>edited_at</code>; the raw JSON is kept for anything not modelled.</li>
+<li><b>Access from anywhere</b>: Supabase dashboard / SQL editor, or read-only views; row-level security so only you can read.</li>
+<li><b>Reliability</b>: Telegram retries failed deliveries; idempotent keys prevent duplicates; a daily backup export.</li></ol></div>
+</div>
+</main>
+<footer>Demo built by Pedro Carvalho · Day in Portugal. All groups, users, messages and files are invented sample data generated in the browser. Nothing connects to Telegram or to a real database.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const CHATS=[{id:-1001000001,title:"Ops Team (sample)",type:"supergroup"},{id:-1001000002,title:"Sales Desk (sample)",type:"supergroup"},{id:-1001000003,title:"Support Line (sample)",type:"group"},{id:500100004,title:"Private · bot (sample)",type:"private"}];
+const USERS=[{id:70001,u:"ana_ops",n:"Ana"},{id:70002,u:"marco_sales",n:"Marco"},{id:70003,u:"lena_support",n:"Lena"},{id:70004,u:"rui_admin",n:"Rui"},{id:70005,u:"sofia_k",n:"Sofia"}];
+const TEXTS=["Morning all, stock count is done.","Can someone send the invoice for order 4471?","Delivery scheduled for tomorrow 9am.","Customer asked about the warranty period.","Uploading the weekly report now.","Payment received, thanks!","Reminder: team meeting at 15:00.","The shipment arrived damaged, see photo.","Updated price list attached.","Please check the tracking number.","Voice note with today's summary.","New lead from the website form.","Quote approved by the client.","Warehouse closed on Friday."];
+const FILES=[["photo","IMG_{n}.jpg","image/jpeg"],["document","report_week_{n}.pdf","application/pdf"],["document","orders_{n}.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],["voice","voice_{n}.ogg","audio/ogg"],["video","clip_{n}.mp4","video/mp4"]];
+const msgs=[],files=[];let mid=1000,running=false,timer=null,speed=1,newKey=null;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function fmtT(d){return d.toISOString().replace("T"," ").slice(0,19)}
+function addMsg(date,seed){const chat=pick(CHATS),user=pick(USERS);mid++;
+ const m={chat_id:chat.id,message_id:mid,user_id:user.id,sent_at:date,text:pick(TEXTS),file:null};
+ if(Math.random()<0.35){const f=pick(FILES);const uid="AgAC"+Math.random().toString(36).slice(2,10);m.file={uid,kind:f[0],name:f[1].replace("{n}",mid),mime:f[2],size:Math.round(20+Math.random()*8000),chat_id:chat.id,message_id:mid};if(f[0]!=="document"&&Math.random()<.5)m.text="";files.push(m.file)}
+ msgs.push(m);return m}
+let t=Date.now()-6*3600e3;for(let i=0;i<28;i++){t+=Math.random()*700e3;addMsg(new Date(t))}
+const chatName=id=>CHATS.find(c=>c.id===id).title, userName=id=>{const u=USERS.find(x=>x.id===id);return "@"+u.u};
+function opts(){$("#fg").innerHTML='<option value="">All groups</option>'+CHATS.map(c=>'<option value="'+c.id+'">'+c.title+'</option>').join("");
+ $("#fu").innerHTML='<option value="">All users</option>'+USERS.map(u=>'<option value="'+u.id+'">@'+u.u+'</option>').join("")}
+opts();
+function filtered(){const q=$("#q").value.trim().toLowerCase(),g=$("#fg").value,u=$("#fu").value,a=$("#fa").value;
+ const terms=q.split(/\s+/).filter(Boolean);
+ return msgs.filter(m=>(!g||m.chat_id==g)&&(!u||m.user_id==u)&&(!a||(a==="any"?m.file:a==="none"?!m.file:m.file&&m.file.kind===a))&&terms.every(t=>((m.text||"")+" "+(m.file?m.file.name:"")).toLowerCase().includes(t))).sort((x,y)=>y.sent_at-x.sent_at)}
+function hl(s,q){s=(s||"").replace(/</g,"&lt;");const terms=q.trim().split(/\s+/).filter(Boolean);terms.forEach(t=>{s=s.replace(new RegExp("("+t.replace(/[.*+?^$()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")});return s}
+function render(){const f=filtered(),q=$("#q").value;
+ $("#msgs tbody").innerHTML=f.map(m=>'<tr class="'+(m.chat_id+"-"+m.message_id===newKey?"new":"")+'"><td>'+m.message_id+'</td><td class="small">'+fmtT(m.sent_at)+'</td><td>'+chatName(m.chat_id)+'</td><td>'+userName(m.user_id)+'</td><td>'+(hl(m.text,q)||'<span class="mut">—</span>')+'</td><td>'+(m.file?'<span class="pill p-b">'+m.file.kind+'</span> <span class="small">'+hl(m.file.name,q)+'</span>':'')+'</td></tr>').join("")||'<tr><td colspan="6" class="mut">No messages match.</td></tr>';
+ $("#cnt").textContent=f.length+" of "+msgs.length+" messages"+(q?" · full-text query: "+q.split(/\s+/).map(t=>"'"+t+"'").join(" & "):"");
+ const today=msgs.filter(m=>Date.now()-m.sent_at<864e5).length;
+ $("#kpis").innerHTML=[["Messages stored",msgs.length],["Groups / chats",CHATS.length],["Users",USERS.length],["Files & media",files.length]].map(k=>'<div class="kpi"><span class="mut small">'+k[0]+'</span><b>'+k[1]+'</b></div>').join("");
+ $("#chats tbody").innerHTML=CHATS.map(c=>{const mem=[...new Set(msgs.filter(m=>m.chat_id===c.id).map(m=>m.user_id))];return '<tr><td>'+c.id+'</td><td>'+c.title+'</td><td>'+c.type+'</td><td class="n">'+mem.length+'</td><td class="n">'+msgs.filter(m=>m.chat_id===c.id).length+'</td><td class="small">'+mem.map(userName).join(", ")+'</td></tr>'}).join("");
+ $("#files tbody").innerHTML=files.slice().reverse().map(x=>'<tr><td>'+x.uid+'</td><td>'+x.kind+'</td><td>'+x.name+'</td><td class="small">'+x.mime+'</td><td class="n">'+(x.size>1024?(x.size/1024).toFixed(1)+" MB":x.size+" KB")+'</td><td>'+x.message_id+'</td><td class="small">storage/'+x.kind+'/'+x.name+'</td></tr>').join("");
+ $("#users tbody").innerHTML=USERS.map(u=>{const um=msgs.filter(m=>m.user_id===u.id);const last=um.length?fmtT(new Date(Math.max(...um.map(m=>m.sent_at)))):"—";return '<tr><td>'+u.id+'</td><td>@'+u.u+'</td><td>'+u.n+'</td><td class="n">'+um.length+'</td><td class="small">'+last+'</td></tr>'}).join("");
+}
+function incoming(){const m=addMsg(new Date());newKey=m.chat_id+"-"+m.message_id;
+ const feed=$("#feed");feed.insertAdjacentHTML("beforeend",'<div class="tm"><span class="g">'+chatName(m.chat_id)+' · '+fmtT(m.sent_at).slice(11)+'</span><br><span class="u">'+userName(m.user_id)+'</span> '+(m.text||"")+(m.file?'<br><span class="f">📎 '+m.file.kind+': '+m.file.name+'</span>':'')+'</div>');feed.scrollTop=feed.scrollHeight;
+ const upd={update_id:800000+msgs.length,message:{message_id:m.message_id,date:Math.floor(m.sent_at/1000),chat:{id:m.chat_id,title:chatName(m.chat_id)},from:{id:m.user_id,username:userName(m.user_id).slice(1)},text:m.text||undefined}};
+ if(m.file)upd.message[m.file.kind==="document"?"document":m.file.kind]={file_unique_id:m.file.uid,file_name:m.file.name,mime_type:m.file.mime};
+ $("#payload").textContent=JSON.stringify(upd,null,1)+"\n\n-- SQL executed\ninsert into tg_messages (chat_id,message_id,user_id,sent_at,text,raw)\nvalues ("+m.chat_id+", "+m.message_id+", "+m.user_id+", '"+fmtT(m.sent_at)+"', …)\non conflict do nothing;"+(m.file?"\ninsert into tg_files … ;":"");
+ render();setTimeout(()=>{newKey=null},1700)}
+function loop(){clearTimeout(timer);if(!running)return;timer=setTimeout(()=>{incoming();loop()},(1200+Math.random()*1800)/speed)}
+$("#play").onclick=()=>{running=!running;$("#play").textContent=running?"⏸ Pause":"▶ Start live feed";$("#dot").classList.toggle("off",!running);$("#st").textContent=running?"live":"paused";loop()};
+$("#one").onclick=incoming;
+$("#speed").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("#speed").textContent="Speed: "+speed+"×"};
+["#q","#fg","#fu","#fa"].forEach(s=>$(s).oninput=render);
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));["schema","chats","files","users","arch"].forEach(t=>$("#v-"+t).hidden=t!==b.dataset.t)});
+function dl(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
+$("#excsv").onclick=()=>{const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const rows=[["chat_id","message_id","group","user_id","username","sent_at","text","file_kind","file_name"]];filtered().forEach(m=>rows.push([m.chat_id,m.message_id,chatName(m.chat_id),m.user_id,userName(m.user_id),fmtT(m.sent_at),m.text,m.file?.kind,m.file?.name]));dl("telegram_messages_SAMPLE.csv",rows.map(r=>r.map(esc).join(",")).join("\n"),"text/csv")};
+$("#exjson").onclick=()=>dl("telegram_messages_SAMPLE.json",JSON.stringify(filtered().map(m=>({...m,sent_at:fmtT(m.sent_at)})),null,1),"application/json");
+msgs.slice(-6).forEach(m=>{$("#feed").insertAdjacentHTML("beforeend",'<div class="tm"><span class="g">'+chatName(m.chat_id)+' · '+fmtT(m.sent_at).slice(11)+'</span><br><span class="u">'+userName(m.user_id)+'</span> '+(m.text||"")+(m.file?'<br><span class="f">📎 '+m.file.kind+': '+m.file.name+'</span>':'')+'</div>')});
+render();
+</script></body></html>
