@@ -1,0 +1,94 @@
+// backend/imageApi.jsw - secure server-side calls to the external image API
+import { webMethod, Permissions } from 'wix-web-module';
+import { fetch } from 'wix-fetch';
+import { getSecret } from 'wix-secrets-backend';
+import { mediaManager } from 'wix-media-backend';
+
+// Adapt these to your image API
+const API_URL = 'https://api.example-image-service.com/v1/process';
+const API_TIMEOUT_MS = 25000;
+const MAX_RETRIES = 2;
+
+export const processImage = webMethod(Permissions.Anyone, async (base64, mimeType, option) => {
+    const started = Date.now();
+    try {
+        // 1) Store the upload in Wix Media so the API can fetch it by URL (smaller request than base64)
+        const buffer = Buffer.from(base64, 'base64');
+        const uploaded = await mediaManager.upload('/visitor-uploads', buffer, 'upload-' + Date.now() + '.jpg', {
+            mediaOptions: { mimeType: mimeType || 'image/jpeg', mediaType: 'image' }
+        });
+        const inputUrl = await mediaManager.getFileUrl(uploaded.fileUrl);
+        return await runApi(inputUrl, option, started);
+    } catch (err) {
+        console.error('processImage failed', err);
+        return { ok: false, error: 'upload_failed' };
+    }
+});
+
+export const processMediaFile = webMethod(Permissions.Anyone, async (mediaUrl, option) => {
+    const started = Date.now();
+    try {
+        const inputUrl = mediaUrl.startsWith('wix:image://') ? await mediaManager.getFileUrl(mediaUrl) : mediaUrl;
+        return await runApi(inputUrl, option, started);
+    } catch (err) {
+        console.error('processMediaFile failed', err);
+        return { ok: false, error: 'media_failed' };
+    }
+});
+
+async function runApi(inputUrl, option, started) {
+    const apiKey = await getSecret('IMAGE_API_KEY');
+    let lastError = null;
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+        try {
+            const res = await withTimeout(fetch(API_URL, {
+                method: 'post',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+                body: JSON.stringify({ image_url: inputUrl, operation: option, output_format: 'jpeg' })
+            }), API_TIMEOUT_MS);
+            if (res.status >= 500 || res.status === 429) { lastError = 'api_' + res.status; await sleep(800 * (attempt + 1)); continue; }
+            if (!res.ok) return { ok: false, error: 'api_' + res.status };
+            const data = await res.json();
+
+            // Synchronous API: result URL returned directly
+            if (data.result_url) return await saveResult(data.result_url, started);
+            // Asynchronous API: poll job status with backoff
+            if (data.job_id) return await pollJob(data.job_id, apiKey, started);
+            return { ok: false, error: 'unexpected_response' };
+        } catch (err) {
+            lastError = err.message;
+            await sleep(800 * (attempt + 1));
+        }
+    }
+    return { ok: false, error: lastError || 'api_failed' };
+}
+
+async function pollJob(jobId, apiKey, started) {
+    let wait = 700;
+    for (let i = 0; i < 15; i++) {
+        await sleep(wait);
+        wait = Math.min(2500, Math.round(wait * 1.4));
+        const res = await fetch(API_URL + '/jobs/' + jobId, { headers: { 'Authorization': 'Bearer ' + apiKey } });
+        if (!res.ok) continue;
+        const job = await res.json();
+        if (job.status === 'done') return await saveResult(job.result_url, started);
+        if (job.status === 'failed') return { ok: false, error: 'job_failed' };
+    }
+    return { ok: false, error: 'timeout' };
+}
+
+// Copy the result into Wix Media so the download link stays valid
+async function saveResult(resultUrl, started) {
+    const res = await fetch(resultUrl);
+    const buffer = await res.buffer();
+    const saved = await mediaManager.upload('/processed', buffer, 'processed-' + Date.now() + '.jpg', {
+        mediaOptions: { mimeType: 'image/jpeg', mediaType: 'image' }
+    });
+    const url = await mediaManager.getDownloadUrl(saved.fileUrl).catch(() => mediaManager.getFileUrl(saved.fileUrl));
+    return { ok: true, url, ms: Date.now() - started };
+}
+
+function withTimeout(promise, ms) {
+    return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
+}
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }

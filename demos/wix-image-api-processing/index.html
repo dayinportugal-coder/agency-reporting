@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Wix Image API Processing · Upload-to-Result Flow Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+.drop{border:2px dashed #94a3b8;border-radius:14px;padding:22px;text-align:center;background:#f8fafc;transition:.2s}.drop.over{border-color:var(--acc);background:#ecfdf5}
+.cmp{position:relative;width:100%;aspect-ratio:4/3;background:#0f172a;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cmp canvas{max-width:100%;max-height:100%;display:block}
+.cmp .before{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cmp input[type=range]{position:absolute;bottom:10px;left:5%;width:90%}
+.lbl{position:absolute;top:8px;background:#0009;color:#fff;font-size:11px;padding:2px 8px;border-radius:6px}.lbl.l{left:8px}.lbl.r{right:8px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}.steps div{flex:1 1 110px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-size:12.5px}.steps div.on{border-color:var(--acc);background:#ecfdf5}.steps div b{display:block}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opt{border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;text-align:center;font-size:12.5px;background:#fff}.opt.on{border-color:var(--acc);box-shadow:0 0 0 3px #0f766e33}
+.dl a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;margin:3px 3px 0 0}
+code{background:#f1f5f9;padding:1px 4px;border-radius:4px;font-size:12px}
+.lat td.n{font-variant-numeric:tabular-nums}
+</style></head><body>
+<header class="top"><div><b>Wix Image API Processing</b> · <small>Velo · upload → external image API → download</small></div><span class="badge">Interactive demo · simulated API · sample images</span></header>
+<section class="hero"><div class="in"><h1>Visitor uploads a photo, the image API processes it, the result is ready to download</h1>
+<p>A smooth upload-to-result flow scripted in Wix/Velo: client-side resize before upload, secure backend call to the external API (keys in Secrets Manager), progress states, result preview and download. The webmaster can also start from a photo uploaded to Wix Media from Google Drive.</p>
+<div class="flow"><span>Upload (visitor or Drive → Wix Media)</span><span>Resize in browser</span><span>Backend web module</span><span>External image API</span><span>Result preview</span><span>Download</span></div></div></section>
+<main>
+<div class="note"><b>Simulation:</b> in this demo the "external image API" is <b>simulated in your browser</b> with local canvas processing, so you can try the flow without any API key. Photos you choose are processed locally and never uploaded. Sample photos are generated placeholders. Latency figures are illustrative.</div>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h2>1 · Upload</h2>
+<div class="tabs" id="src"><button data-s="visitor" class="on">Visitor upload</button><button data-s="drive">Webmaster: from Google Drive</button></div>
+<div id="visitorPane"><div class="drop" id="drop"><b>Drop a photo here</b><br><span class="small mut">or</span><br><input type="file" id="file" accept="image/*" style="margin-top:6px"><br><button id="sample" class="alt" style="margin-top:8px">Use a sample photo</button></div></div>
+<div id="drivePane" style="display:none"><p class="small mut">The webmaster uploads photos from Google Drive to the Wix Media Manager (Drive → download → Media Manager upload, or Drive sync folder). The page lists media files from a chosen folder; selecting one runs the same processing flow.</p>
+<div id="media" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></div>
+<h3>Processing option</h3>
+<div class="opts" id="opts"></div>
+<h3>Low-latency settings</h3>
+<label>Resize before upload (longest side, px): <b id="rsv">1600</b></label><input type="range" id="rs" min="600" max="4000" step="100" value="1600">
+<label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="webp" checked style="width:auto"> Convert to WebP/JPEG before upload (smaller payload)</label>
+<label>Simulated API response time</label><select id="api"><option value="fast">Fast API (~0.8 s)</option><option value="normal" selected>Normal API (~1.8 s)</option><option value="slow">Slow API (~4 s)</option><option value="async">Async API with job polling</option><option value="fail">API error (retry handling)</option></select>
+<button id="go" style="margin-top:12px" disabled>Process image</button> <button id="reset" class="alt" style="margin-top:12px">Reset</button>
+</div>
+
+<div class="card"><h2>2 · Result</h2>
+<div class="steps" id="steps"></div>
+<div class="cmp" style="margin-top:10px"><canvas id="after"></canvas><div class="before" id="beforeWrap"><canvas id="before"></canvas></div><span class="lbl l">Before</span><span class="lbl r">After</span><input type="range" id="split" min="0" max="100" value="50"></div>
+<p class="small mut" id="status">Upload a photo to start.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a id="dl" download="processed-image.jpg" style="display:none"><button>⬇ Download processed image</button></a></div>
+<h3>Timing breakdown (measured in this browser + simulated API)</h3>
+<table class="lat" id="lat"><thead><tr><th>Step</th><th class="n">Time</th></tr></thead><tbody><tr><td class="mut" colspan="2">—</td></tr></tbody></table></div>
+</div>
+
+<div class="grid g2">
+<div class="card"><h2>3 · How latency is kept low</h2>
+<ul class="tl">
+<li class="ok"><b>Resize and compress in the browser</b>A 6 MB phone photo becomes ~300–700 KB before upload, cutting upload time on mobile connections.</li>
+<li class="ok"><b>Backend web module calls the API</b><code>wix-fetch</code> from <code>backend/*.jsw</code> keeps the API key in Secrets Manager and avoids CORS issues.</li>
+<li class="ok"><b>Send by URL when possible</b>Upload once to Wix Media and pass the public media URL to the API instead of re-sending base64 (≈33% larger).</li>
+<li class="ok"><b>Immediate feedback</b>Local preview shown instantly, progress states per step, result preloaded before display.</li>
+<li class="ok"><b>Async APIs</b>If the API returns a job ID, poll with backoff (or use its webhook) and keep the UI responsive.</li>
+<li class="ok"><b>Errors and retries</b>Timeouts and 5xx retried once or twice; clear message and retry button for the visitor.</li></ul></div>
+<div class="card"><h2>4 · Sample Velo code (download)</h2>
+<p class="small mut">Frontend page code and backend web module for the flow above. The API endpoint and response field are placeholders to adapt to your image API.</p>
+<div class="dl"><a href="velo/page-code.js" download>⬇ page-code.js (frontend)</a><a href="velo/imageApi.jsw" download>⬇ imageApi.jsw (backend)</a><a href="velo/http-functions.js" download>⬇ http-functions.js (API webhook, optional)</a><a href="velo/README-velo-setup.md" download>⬇ README-velo-setup.md</a></div>
+<h3>Backend excerpt</h3><pre id="codeprev">loading…</pre></div>
+</div>
+</main>
+<footer>Demo prepared by Pedro Carvalho · Simulated API and sample images · Delivery, walkthroughs and communication in writing.</footer>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const OPTS = [["enhance", "Auto enhance", "Colour, contrast and sharpness"], ["bw", "Black & white", "Classic monochrome"], ["sketch", "Pencil sketch", "Line-art look"], ["vintage", "Vintage", "Warm faded tones"], ["removebg", "Remove background", "Simplified subject mask (simulation)"], ["upscale", "Upscale 2×", "Larger output"]];
+let opt = "enhance";
+$("#opts").innerHTML = OPTS.map(o => '<div class="opt' + (o[0] === opt ? " on" : "") + '" data-o="' + o[0] + '"><b>' + o[1] + '</b><span class="mut">' + o[2] + '</span></div>').join("");
+$$(".opt").forEach(e => e.onclick = () => { opt = e.dataset.o; $$(".opt").forEach(x => x.classList.toggle("on", x === e)); });
+const STEPS = [["sel", "Selected"], ["prep", "Resize"], ["up", "Upload"], ["api", "Image API"], ["res", "Result"]];
+$("#steps").innerHTML = STEPS.map(s => '<div id="st-' + s[0] + '"><b>' + s[1] + '</b><span class="mut" id="ss-' + s[0] + '">·</span></div>').join("");
+const setStep = (k, t, on = true) => { $("#st-" + k).classList.toggle("on", on); $("#ss-" + k).textContent = t; };
+$$("#src button").forEach(b => b.onclick = () => { $$("#src button").forEach(x => x.classList.toggle("on", x === b)); $("#visitorPane").style.display = b.dataset.s === "visitor" ? "" : "none"; $("#drivePane").style.display = b.dataset.s === "drive" ? "" : "none"; });
+$("#rs").oninput = () => $("#rsv").textContent = $("#rs").value;
+
+let img = null, origBytes = 0, origName = "photo.jpg";
+function sampleImage(seed) {
+  const c = document.createElement("canvas"); c.width = 2400; c.height = 1800; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, 1800); const pal = [["#7dd3fc", "#fef3c7", "#16a34a"], ["#fca5a5", "#fde68a", "#7c3aed"], ["#a5b4fc", "#fbcfe8", "#0f766e"]][seed % 3];
+  g.addColorStop(0, pal[0]); g.addColorStop(0.6, pal[1]); g.addColorStop(1, pal[2]); x.fillStyle = g; x.fillRect(0, 0, 2400, 1800);
+  x.fillStyle = "#fde68a"; x.beginPath(); x.arc(1850, 380, 170, 0, 7); x.fill();
+  x.fillStyle = "rgba(15,23,42,.55)"; x.beginPath(); x.moveTo(0, 1300); x.lineTo(700, 700); x.lineTo(1300, 1250); x.lineTo(1800, 850); x.lineTo(2400, 1300); x.lineTo(2400, 1800); x.lineTo(0, 1800); x.fill();
+  x.fillStyle = "#fff"; x.font = "bold 90px Arial"; x.fillText("Sample photo " + (seed + 1), 90, 1650);
+  return c;
+}
+function loadCanvas(c, bytes, name) { img = c; origBytes = bytes; origName = name; $("#go").disabled = false; draw(before, c); clearAfter(); setStep("sel", c.width + "×" + c.height + " · " + kb(bytes)); $("#status").textContent = "Photo ready. Choose an option and press Process image."; }
+const before = $("#before"), after = $("#after");
+function draw(cv, src) { cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); }
+function clearAfter() { after.width = before.width || 800; after.height = before.height || 600; const x = after.getContext("2d"); x.fillStyle = "#0f172a"; x.fillRect(0, 0, after.width, after.height); $("#dl").style.display = "none"; }
+const kb = b => b > 1048576 ? (b / 1048576).toFixed(2) + " MB" : Math.round(b / 1024) + " KB";
+function fromFile(f) { if (!f) return; const u = URL.createObjectURL(f); const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); loadCanvas(c, f.size, f.name); URL.revokeObjectURL(u); }; im.src = u; }
+$("#file").onchange = e => fromFile(e.target.files[0]);
+$("#sample").onclick = () => sampleImage(0).toBlob(b => loadCanvas(sampleImage(0), b.size, "sample-photo-1.jpg"), "image/jpeg", 0.92);
+const drop = $("#drop");
+["dragover", "dragenter"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => fromFile(e.dataTransfer.files[0]));
+// Drive media library (sample)
+[1, 2, 3].forEach(i => { const c = sampleImage(i); c.style.width = "100%"; c.style.borderRadius = "8px"; c.style.cursor = "pointer"; c.title = "drive-photo-" + i + ".jpg"; c.onclick = () => c.toBlob(b => loadCanvas(c, b.size, "drive-photo-" + i + ".jpg"), "image/jpeg", 0.92); const w = document.createElement("div"); w.appendChild(c); w.insertAdjacentHTML("beforeend", '<div class="small mut">drive-photo-' + i + '.jpg</div>'); $("#media").appendChild(w); });
+
+$("#split").oninput = () => $("#beforeWrap").style.clipPath = "inset(0 " + (100 - $("#split").value) + "% 0 0)";
+$("#split").oninput();
+
+function process(src, o) {
+  const scale = o === "upscale" ? 2 : 1;
+  const c = document.createElement("canvas"); c.width = Math.min(4096, src.width * scale); c.height = Math.min(4096, Math.round(src.height * c.width / src.width));
+  const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+  if (o === "bw") x.filter = "grayscale(1) contrast(1.15)";
+  if (o === "enhance") x.filter = "contrast(1.12) saturate(1.25) brightness(1.04)";
+  if (o === "vintage") x.filter = "sepia(.55) contrast(.95) saturate(1.1) brightness(1.05)";
+  x.drawImage(src, 0, 0, c.width, c.height); x.filter = "none";
+  if (o === "enhance" || o === "upscale") sharpen(c, o === "upscale" ? 0.6 : 0.35);
+  if (o === "sketch") sketch(c);
+  if (o === "removebg") mask(c);
+  return c;
+}
+function sharpen(c, amt) { const x = c.getContext("2d"), w = c.width, h = c.height; const a = x.getImageData(0, 0, w, h), d = a.data, s = new Uint8ClampedArray(d);
+  for (let y = 1; y < h - 1; y++) for (let p = (y * w + 1) * 4, end = (y * w + w - 1) * 4; p < end; p += 4) for (let k = 0; k < 3; k++) { const i = p + k; d[i] = s[i] + amt * (4 * s[i] - s[i - 4] - s[i + 4] - s[i - w * 4] - s[i + w * 4]); }
+  x.putImageData(a, 0, 0); }
+function sketch(c) { const x = c.getContext("2d"), w = c.width, h = c.height; const a = x.getImageData(0, 0, w, h), d = a.data; const g = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) g[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) { const i = y * w + xx; const gx = (g[i + 1] ?? g[i]) - (g[i - 1] ?? g[i]), gy = (g[i + w] ?? g[i]) - (g[i - w] ?? g[i]); const e = Math.min(255, Math.hypot(gx, gy) * 2.2); const v = 255 - e; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
+  x.putImageData(a, 0, 0); }
+function mask(c) { // simple centre-weighted ellipse mask as a stand-in for an AI background-removal API
+  const x = c.getContext("2d"), w = c.width, h = c.height; const a = x.getImageData(0, 0, w, h), d = a.data;
+  for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) { const nx = (xx - w / 2) / (w * 0.36), ny = (y - h * 0.55) / (h * 0.48); const r = nx * nx + ny * ny; const i = (y * w + xx) * 4; if (r > 1) { const chk = ((xx >> 4) + (y >> 4)) % 2 ? 235 : 210; d[i] = d[i + 1] = d[i + 2] = chk; } }
+  x.putImageData(a, 0, 0); }
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const blobOf = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+$("#go").onclick = async () => {
+  if (!img) return; $("#go").disabled = true; $("#dl").style.display = "none"; clearAfter();
+  STEPS.forEach(s => setStep(s[0], "·", false)); setStep("sel", img.width + "×" + img.height + " · " + kb(origBytes));
+  const lat = [];
+  // resize
+  let t = performance.now();
+  const max = +$("#rs").value, f = Math.min(1, max / Math.max(img.width, img.height));
+  const rc = document.createElement("canvas"); rc.width = Math.round(img.width * f); rc.height = Math.round(img.height * f); rc.getContext("2d").drawImage(img, 0, 0, rc.width, rc.height);
+  const type = $("#webp").checked ? "image/webp" : "image/jpeg";
+  const blob = await blobOf(rc, type, 0.86);
+  lat.push(["Resize to " + rc.width + "×" + rc.height + " (" + kb(origBytes) + " → " + kb(blob.size) + ")", performance.now() - t]);
+  setStep("prep", kb(blob.size)); await sleep(150);
+  // upload (estimate from size at ~8 Mbps uplink, measured locally as blob creation)
+  t = performance.now(); await sleep(Math.min(1500, blob.size / 1000000 * 1000)); const upMs = blob.size * 8 / 8e6 * 1000; lat.push(["Upload to backend (estimated at 8 Mbps)", upMs]);
+  setStep("up", "uploaded");
+  // API simulated
+  const mode = $("#api").value; t = performance.now(); setStep("api", "processing…");
+  $("#status").textContent = "Processing with the image API (simulated)…";
+  if (mode === "fail") { await sleep(1200); setStep("api", "error 503 → retry"); $("#status").textContent = "API returned 503. Retrying once after 1.5 s…"; await sleep(1500); await sleep(1200); }
+  else if (mode === "async") { await sleep(500); setStep("api", "job queued"); for (let i = 1; i <= 3; i++) { await sleep(600); setStep("api", "poll #" + i + (i < 3 ? ": running" : ": done")); } }
+  else await sleep({ fast: 800, normal: 1800, slow: 4000 }[mode]);
+  const out = process(rc, opt);
+  lat.push(["Image API processing (simulated" + (mode === "fail" ? ", incl. 1 retry" : "") + ")", performance.now() - t]);
+  setStep("api", "done");
+  t = performance.now(); draw(after, out); await sleep(30);
+  const outBlob = await blobOf(out, opt === "removebg" ? "image/png" : "image/jpeg", 0.9);
+  lat.push(["Result received and displayed (" + kb(outBlob.size) + ")", performance.now() - t]);
+  setStep("res", "ready");
+  $("#dl").href = URL.createObjectURL(outBlob); $("#dl").download = origName.replace(/\.[^.]+$/, "") + "-" + opt + (opt === "removebg" ? ".png" : ".jpg"); $("#dl").style.display = "";
+  const total = lat.reduce((a, r) => a + r[1], 0);
+  $("#lat tbody").innerHTML = lat.map(r => "<tr><td>" + r[0] + "</td><td class=n>" + Math.round(r[1]) + " ms</td></tr>").join("") + '<tr><td><b>Total upload → result</b></td><td class=n><b>' + (total / 1000).toFixed(2) + ' s</b></td></tr>';
+  $("#status").textContent = "Result ready. Drag the slider to compare before and after, then download.";
+  $("#go").disabled = false;
+};
+$("#reset").onclick = () => location.reload();
+fetch("velo/imageApi.jsw").then(r => r.text()).then(t => $("#codeprev").textContent = t.split("\n").slice(0, 40).join("\n")).catch(() => $("#codeprev").textContent = "See download.");
+</script></body></html>

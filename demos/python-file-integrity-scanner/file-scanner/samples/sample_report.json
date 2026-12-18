@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-12-18T09:21:25+00:00",
+  "root": "/home/user/data",
+  "summary": {
+    "total_files": 11,
+    "total_size_bytes": 1110229,
+    "duplicate_groups": 3,
+    "duplicate_files": 8,
+    "wasted_bytes": 600138,
+    "files_with_errors": 1,
+    "files_missing_since_last_scan": 0
+  },
+  "last_scan": {
+    "id": 2,
+    "root": "/home/user/data",
+    "started_at": "2026-12-18T09:21:25+00:00",
+    "finished_at": "2026-12-18T09:21:25+00:00",
+    "files_seen": 12,
+    "files_hashed": 0,
+    "files_reused": 11,
+    "files_new": 0,
+    "files_changed": 0,
+    "files_missing": 0,
+    "errors": 1
+  },
+  "duplicate_groups": [
+    {
+      "sha256": "5d0bd0b75661eaed8b4daed99e08aa76b11b823a5b200f8cbe441b247781df72",
+      "size_bytes": 300000,
+      "copies": 3,
+      "wasted_bytes": 600000,
+      "files": [
+        {
+          "path": "/home/user/data/backups/2025/reception_desk.jpg",
+          "rel_path": "backups/2025/reception_desk.jpg",
+          "size": 300000,
+          "mtime": 1797585648.9998002,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        },
+        {
+          "path": "/home/user/data/photos/reception_desk.jpg",
+          "rel_path": "photos/reception_desk.jpg",
+          "size": 300000,
+          "mtime": 1797585648.9958003,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        },
+        {
+          "path": "/home/user/data/photos/reception_desk_edited.jpg",
+          "rel_path": "photos/reception_desk_edited.jpg",
+          "size": 300000,
+          "mtime": 1797585648.9998002,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        }
+      ]
+    },
+    {
+      "sha256": "de505a3af23b26fafa8b80ffbc96f44412a63155594148d341d3fd8add4b6ffe",
+      "size_bytes": 53,
+      "copies": 3,
+      "wasted_bytes": 106,
+      "files": [
+        {
+          "path": "/home/user/data/backups/2025/stock_report.txt",
+          "rel_path": "backups/2025/stock_report.txt",
+          "size": 53,
+          "mtime": 1797585648.9918003,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        },
+        {
+          "path": "/home/user/data/documents/stock_report (copy).txt",
+          "rel_path": "documents/stock_report (copy).txt",
+          "size": 53,
+          "mtime": 1797585648.9958003,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        },
+        {
+          "path": "/home/user/data/documents/stock_report.txt",
+          "rel_path": "documents/stock_report.txt",
+          "size": 53,
+          "mtime": 1797585648.9878004,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        }
+      ]
+    },
+    {
+      "sha256": "2cb7751fd53dc4ec148b0c7a72aee8feda5c595d5e529ad57512d31909eff862",
+      "size_bytes": 32,
+      "copies": 2,
+      "wasted_bytes": 32,
+      "files": [
+        {
+          "path": "/home/user/data/backups/2025/invoice_0112.txt",
+          "rel_path": "backups/2025/invoice_0112.txt",
+          "size": 32,
+          "mtime": 1797585648.9958003,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        },
+        {
+          "path": "/home/user/data/documents/invoice_0112.txt",
+          "rel_path": "documents/invoice_0112.txt",
+          "size": 32,
+          "mtime": 1797585648.9958003,
+          "last_scanned_at": "2026-12-18T09:21:25+00:00"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "path": "/home/user/data/documents/private_notes.txt",
+      "error": "PermissionError: Permission denied",
+      "last_scanned_at": "2026-12-18T09:21:25+00:00"
+    }
+  ],
+  "note": "Read-only report. The scanner never deletes or modifies scanned files."
+}

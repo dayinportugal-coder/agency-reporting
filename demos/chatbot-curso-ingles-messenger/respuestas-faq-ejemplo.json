@@ -1,0 +1,115 @@
+{
+  "nota": "Datos de ejemplo. Palabras clave y respuestas para configurar en ManyChat.",
+  "enlace_hotmart": "[ENLACE DE PAGO HOTMART - EJEMPLO]",
+  "intenciones": [
+    {
+      "intencion": "precio",
+      "palabras_clave": [
+        "precio",
+        "cuesta",
+        "costo",
+        "pago",
+        "meses"
+      ],
+      "respuesta": "El precio de ejemplo es de $997 MXN, con opción de pago en meses con tarjeta a través de Hotmart.",
+      "siguiente": "oferta"
+    },
+    {
+      "intencion": "nivel",
+      "palabras_clave": [
+        "nivel",
+        "principiante",
+        "desde cero",
+        "básico"
+      ],
+      "respuesta": "Puedes empezar desde cero y avanzar hasta un nivel intermedio."
+    },
+    {
+      "intencion": "duracion",
+      "palabras_clave": [
+        "dura",
+        "duración",
+        "cuánto tiempo"
+      ],
+      "respuesta": "Son 30 días de práctica guiada con lecciones cortas (ejemplo)."
+    },
+    {
+      "intencion": "modalidad",
+      "palabras_clave": [
+        "en vivo",
+        "grabadas",
+        "horario"
+      ],
+      "respuesta": "Lecciones grabadas y sesiones de práctica en grupo (ejemplo)."
+    },
+    {
+      "intencion": "contenido",
+      "palabras_clave": [
+        "incluye",
+        "contenido",
+        "temario"
+      ],
+      "respuesta": "Lecciones en video, conversación, vocabulario para trabajo y viajes, pruebas y comunidad (ejemplo)."
+    },
+    {
+      "intencion": "certificado",
+      "palabras_clave": [
+        "certificado",
+        "diploma"
+      ],
+      "respuesta": "Certificado digital al completar los módulos y la evaluación final (ejemplo)."
+    },
+    {
+      "intencion": "garantia",
+      "palabras_clave": [
+        "garantía",
+        "reembolso",
+        "devolución"
+      ],
+      "respuesta": "7 días de garantía desde la compra a través de Hotmart (ejemplo)."
+    },
+    {
+      "intencion": "acceso",
+      "palabras_clave": [
+        "acceso",
+        "plataforma",
+        "celular",
+        "app"
+      ],
+      "respuesta": "Tras el pago recibes un correo de Hotmart con tu acceso; entras desde celular o computadora."
+    },
+    {
+      "intencion": "profesor",
+      "palabras_clave": [
+        "profesor",
+        "quién enseña"
+      ],
+      "respuesta": "Profesores con experiencia enseñando a hispanohablantes (ejemplo)."
+    },
+    {
+      "intencion": "objecion_tiempo",
+      "palabras_clave": [
+        "no tengo tiempo",
+        "ocupado"
+      ],
+      "respuesta": "Lecciones de 10 a 15 minutos, en tu propio horario (ejemplo)."
+    },
+    {
+      "intencion": "objecion_pensar",
+      "palabras_clave": [
+        "lo voy a pensar",
+        "más tarde"
+      ],
+      "respuesta": "Claro, te envío el temario; tienes 7 días de garantía (ejemplo)."
+    },
+    {
+      "intencion": "humano",
+      "palabras_clave": [
+        "asesor",
+        "persona"
+      ],
+      "respuesta": "Paso tu conversación a una persona del equipo, que te responderá por escrito.",
+      "siguiente": "atencion_humana"
+    }
+  ]
+}

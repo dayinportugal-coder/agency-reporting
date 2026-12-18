@@ -1,0 +1,384 @@
+{
+  "name": "Lead intake, AI scoring, Gmail reply, owner alert, Sheets logging (sample)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: website form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalise fields from different business forms into one lead schema\nconst b = $json.body || $json;\nconst business = b.business || 'agency';\nreturn [{ json: {\n  lead_id: 'L-' + Date.now(),\n  business,\n  name: (b.name || b.full_name || '').trim(),\n  email: (b.email || '').trim().toLowerCase(),\n  company: (b.company || '').trim(),\n  message: (b.message || b.enquiry || '').trim(),\n  value_signal: b.value_signal || 'mid',\n  urgent: Boolean(b.urgent),\n  source: b.source || 'website_form',\n  received_at: new Date().toISOString()\n} }];"
+      },
+      "name": "Normalise JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Validate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "LEADS_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "invalid"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "name": "Log invalid lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "LEADS_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "leads"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $json.email }}"
+            }
+          ]
+        }
+      },
+      "name": "Find existing lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        300
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', response_format: { type: 'json_object' }, messages: [ { role: 'system', content: 'Score this business lead 0-100 and classify hot/warm/cold. Return JSON {score, class, reasons, reply_draft}. Reply in the lead language, polite, no invented prices.' }, { role: 'user', content: JSON.stringify($('Normalise JSON').item.json) } ] }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "name": "AI score + reply draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validate AI JSON; fall back to rules if the API failed or returned invalid JSON\nconst lead = $('Normalise JSON').item.json;\nlet ai = null;\ntry { ai = JSON.parse($json.choices[0].message.content); } catch (e) { ai = null; }\nlet fallback = false;\nif (!ai || typeof ai.score !== 'number') {\n  fallback = true;\n  let s = 10 + ({ high: 30, mid: 15, low: 0 }[lead.value_signal] || 0) + (lead.urgent ? 12 : 0) + (lead.company ? 10 : 0) + (lead.message.length > 80 ? 8 : 0);\n  ai = { score: Math.min(100, s), reasons: ['rule-based fallback'], reply_draft: `Hello ${lead.name},\\n\\nThank you for your enquiry. We will reply shortly.` };\n}\nconst cls = ai.score >= 70 ? 'hot' : ai.score >= 40 ? 'warm' : 'cold';\nreturn [{ json: { ...lead, score: ai.score, class: cls, reasons: ai.reasons, reply_draft: ai.reply_draft, ai_fallback: fallback, status: 'new' } }];"
+      },
+      "name": "Validate AI output / fallback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Your enquiry – thank you, {{ $json.name }}",
+        "message": "={{ $json.reply_draft }}",
+        "options": {}
+      },
+      "name": "Gmail: personalised reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {},
+          "conditions": [
+            {
+              "leftValue": "={{ $json.class }}",
+              "rightValue": "hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Hot lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ { agency: 'agency-owner@example.com', medical: 'sales@example.com', lab: 'lab@example.com', hotel: 'reservations@example.com' }[$json.business] }}",
+        "subject": "=Hot lead {{ $json.lead_id }} ({{ $json.business }}) score {{ $json.score }}",
+        "message": "=New hot lead: {{ $json.name }} {{ $json.company }}\\n{{ $json.message }}\\nReasons: {{ $json.reasons.join(', ') }}",
+        "options": {}
+      },
+      "name": "Owner alert (email)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1760,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "LEADS_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "business": "={{ $json.business }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "company": "={{ $json.company }}",
+            "score": "={{ $json.score }}",
+            "class": "={{ $json.class }}",
+            "status": "replied",
+            "ai_fallback": "={{ $json.ai_fallback }}",
+            "received_at": "={{ $json.received_at }}"
+          }
+        }
+      },
+      "name": "Google Sheets: log lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1980,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3
+    }
+  ],
+  "connections": {
+    "Webhook: website form": {
+      "main": [
+        [
+          {
+            "node": "Normalise JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise JSON": {
+      "main": [
+        [
+          {
+            "node": "Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate": {
+      "main": [
+        [
+          {
+            "node": "Find existing lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log invalid lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find existing lead": {
+      "main": [
+        [
+          {
+            "node": "AI score + reply draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI score + reply draft": {
+      "main": [
+        [
+          {
+            "node": "Validate AI output / fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate AI output / fallback": {
+      "main": [
+        [
+          {
+            "node": "Gmail: personalised reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail: personalised reply": {
+      "main": [
+        [
+          {
+            "node": "Hot lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot lead?": {
+      "main": [
+        [
+          {
+            "node": "Owner alert (email)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: log lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner alert (email)": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: log lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "ERROR_WORKFLOW_ID"
+  },
+  "meta": {
+    "note": "Sample workflow structure for discussion. Credentials, sheet IDs and owner addresses are placeholders. Companion workflows: hotel booking confirmation + follow-ups (Wait nodes), monthly SEO/ads client summary (Schedule Trigger)."
+  }
+}

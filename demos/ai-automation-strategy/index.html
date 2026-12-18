@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>AI Automation Strategy & Roadmap · Interactive Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+.opp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}.opp h4{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.dept{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.dept input{padding:0}
+.sys{display:flex;gap:8px;flex-wrap:wrap}.sys div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#f8fafc;font-weight:700;font-size:13px}
+.phase{border-top:4px solid var(--acc);border-radius:10px;background:#f8fafc;padding:10px;flex:1 1 200px}.phase b{display:block}.phase ul{margin:6px 0 0 16px;padding:0;font-size:12.5px}
+.dl a,.dl button{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;margin:3px 3px 0 0}
+.mod{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fcfdfd}.mod b{display:block}
+.chatbox{border:1px solid var(--line);border-radius:12px;padding:10px;background:#f8fafc;min-height:120px;white-space:pre-line;font-size:13px}
+</style></head><body>
+<header class="top"><div><b>AI Automation Strategy & Roadmap</b> · <small>Outlook · Zoho · Monday.com · Dropbox · Make / Zapier / n8n · OpenAI API</small></div><span class="badge">Interactive demo · sample data · simulated behaviour</span></header>
+<section class="hero"><div class="in"><h1>Assess operations, rank AI and automation opportunities, and deliver a roadmap your team can run</h1>
+<p>An interactive sample of the assessment I would deliver: map departments and handoffs, score opportunities by impact and effort, define one source of truth across Outlook, Zoho, Monday.com and Dropbox, design the workflows, and hand over with training and written support.</p>
+<div class="flow"><span>Operations review</span><span>Opportunity map</span><span>AI strategy</span><span>Roadmap</span><span>Integrations & workflows</span><span>Team training</span><span>Handover & support</span></div></div></section>
+<main>
+<div class="note"><b>Sample data and simulation:</b> departments, hours, costs and scores on this page are illustrative sample figures for a fictional company, not measurements of your business. AI classification and drafting are simulated in the browser. Your roadmap would be based on the real processes you share in writing.</div>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h2>1 · Operations review (sample)</h2>
+<p class="small mut">Set the weekly hours each department spends on repetitive work. The opportunity ranking and estimates update automatically.</p>
+<div id="depts"></div>
+<h3>Systems in use</h3>
+<div class="sys"><div>📧 Outlook (email, calendar)</div><div>📇 Zoho (CRM)</div><div>📋 Monday.com (projects / boards)</div><div>📁 Dropbox (documents)</div><div>🤖 AI tools (drafting, summaries)</div></div>
+<h3>Current pain points observed in similar setups</h3>
+<ul class="small" style="margin:0 0 0 18px;padding:0"><li>The same client exists in Zoho, Monday.com and Outlook with different details.</li><li>Enquiries are copied by hand from email into the CRM and a board.</li><li>Documents arrive by email and are saved manually into Dropbox folders.</li><li>Follow-ups depend on someone remembering them.</li></ul></div>
+
+<div class="card"><h2>2 · Ranked automation opportunities</h2>
+<div id="opps"></div>
+<div class="dl"><button id="dlroad">⬇ Download roadmap (.md)</button><button id="dlcsv" class="alt">⬇ Opportunity matrix (.csv)</button></div></div>
+</div>
+
+<div class="card"><h2>3 · Target architecture: one source of truth</h2>
+<div class="grid g2"><div>
+<svg viewBox="0 0 560 300" style="width:100%;height:auto;background:#fbfdff;border:1px solid var(--line);border-radius:12px">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
+<g font-family="Inter,Arial" font-size="12">
+<rect x="10" y="20" width="120" height="44" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/><text x="70" y="46" text-anchor="middle">Outlook inbox</text>
+<rect x="10" y="120" width="120" height="44" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/><text x="70" y="146" text-anchor="middle">Web forms</text>
+<rect x="10" y="220" width="120" height="44" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/><text x="70" y="246" text-anchor="middle">Dropbox uploads</text>
+<rect x="210" y="105" width="150" height="80" rx="10" fill="#10243e"/><text x="285" y="138" text-anchor="middle" fill="#fff" font-weight="700">Automation layer</text><text x="285" y="156" text-anchor="middle" fill="#cbd5e1">Make / n8n / Zapier</text>
+<rect x="215" y="15" width="140" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d"/><text x="285" y="34" text-anchor="middle">OpenAI API</text><text x="285" y="50" text-anchor="middle" font-size="10">classify · extract · draft</text>
+<rect x="430" y="20" width="120" height="44" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="490" y="40" text-anchor="middle" font-weight="700">Zoho CRM</text><text x="490" y="55" text-anchor="middle" font-size="10">source of truth</text>
+<rect x="430" y="120" width="120" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="490" y="146" text-anchor="middle">Monday.com boards</text>
+<rect x="430" y="220" width="120" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="490" y="246" text-anchor="middle">Dropbox folders</text>
+<rect x="215" y="225" width="140" height="44" rx="8" fill="#fee2e2" stroke="#fca5a5"/><text x="285" y="244" text-anchor="middle">Human approval</text><text x="285" y="259" text-anchor="middle" font-size="10">drafts & exceptions</text>
+<line x1="130" y1="42" x2="208" y2="125" stroke="#64748b" marker-end="url(#a)"/><line x1="130" y1="142" x2="208" y2="145" stroke="#64748b" marker-end="url(#a)"/><line x1="130" y1="242" x2="208" y2="170" stroke="#64748b" marker-end="url(#a)"/>
+<line x1="285" y1="105" x2="285" y2="61" stroke="#64748b" marker-end="url(#a)"/>
+<line x1="360" y1="125" x2="428" y2="50" stroke="#64748b" marker-end="url(#a)"/><line x1="360" y1="145" x2="428" y2="142" stroke="#64748b" marker-end="url(#a)"/><line x1="360" y1="170" x2="428" y2="235" stroke="#64748b" marker-end="url(#a)"/>
+<line x1="285" y1="185" x2="285" y2="223" stroke="#64748b" marker-end="url(#a)"/>
+</g></svg></div>
+<div><h3>Design principles</h3><ul class="small" style="margin:0 0 0 18px;padding:0">
+<li><b>Zoho CRM owns the client record.</b> Monday.com items and Dropbox folders are linked by the Zoho record ID, so updates flow from one place.</li>
+<li><b>AI triages and drafts; people approve</b> anything that is sent to a client or changes a record's status.</li>
+<li><b>Tool choice per workflow:</b> Make or Zapier for quick, low-volume flows the team can edit; n8n when logic, volume, cost per operation or data control matter.</li>
+<li><b>Idempotent syncs:</b> each record carries an external ID, so re-runs update instead of duplicating.</li>
+<li><b>Error handling:</b> retries with backoff, an error log board, and a daily written digest of failures.</li>
+<li><b>Accounts stay in your name;</b> I work as a collaborator with the minimum access needed.</li></ul></div></div></div>
+
+<div class="grid g2">
+<div class="card"><h2>4 · Workflow example: Outlook enquiry → Zoho → Monday.com → Dropbox</h2>
+<label>Sample incoming email</label><select id="mail"></select>
+<button id="run" style="margin-top:8px">▶ Run workflow (simulated)</button>
+<ul class="tl" id="steps" style="margin-top:10px"><li class="wait"><b>Ready</b><span class="t">Press run</span></li></ul></div>
+<div class="card"><h2>5 · AI output (simulated)</h2>
+<div class="chatbox" id="aiout">—</div>
+<h3>Draft reply for approval</h3><div class="chatbox" id="draft">—</div>
+<p class="small mut">A person reviews the draft in Outlook Drafts (or an approval item) before anything is sent.</p></div>
+</div>
+
+<div class="card"><h2>6 · Roadmap (sample, 7-day first phase + next phases)</h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<div class="phase"><b>Days 1–3 · Audit & strategy</b><ul><li>Written questionnaire and review of departments, handoffs and tools</li><li>Process map and source-of-truth decision</li><li>Ranked opportunity matrix (impact, effort, risk)</li><li>AI strategy and roadmap document</li></ul></div>
+<div class="phase"><b>Days 4–7 · First workflows</b><ul><li>Top 1–2 workflows built and tested with sample data</li><li>Error handling, logging and approval step</li><li>Written walkthrough and one-page handover per workflow</li></ul></div>
+<div class="phase"><b>Weeks 2–4 · Roll-out</b><ul><li>Remaining priority workflows</li><li>Team training sessions delivered as recorded videos + written guides</li><li>KPI tracking: hours saved, response time, data quality</li></ul></div>
+<div class="phase"><b>Ongoing · Support</b><ul><li>Written support for adjustments and new workflows</li><li>Monthly review of failures and improvements</li></ul></div></div></div>
+
+<div class="grid g2">
+<div class="card"><h2>7 · Team training & handover</h2>
+<table><thead><tr><th>Module</th><th>Audience</th><th>Format</th></tr></thead><tbody>
+<tr><td>How the automations work and where to see runs</td><td>All users</td><td>Recorded video + 2-page guide</td></tr>
+<tr><td>Approving AI drafts and handling exceptions</td><td>Sales / account team</td><td>Step-by-step written guide</td></tr>
+<tr><td>Editing Make / Zapier / n8n scenarios safely</td><td>Process owner</td><td>Recorded walkthrough + checklist</td></tr>
+<tr><td>Error log, retries and when to escalate</td><td>Process owner</td><td>Runbook</td></tr></tbody></table>
+<p class="small mut">Training and support are delivered in writing (recorded videos without calls, guides and written Q&A).</p></div>
+<div class="card"><h2>8 · Portfolio: recent interactive demos</h2>
+<ul style="margin:0 0 0 18px;padding:0">
+<li><a href="../ai-interview-architecture/">AI interview platform: architecture & prototype explorer</a></li>
+<li><a href="../whatsapp-tutoring-automation/">WhatsApp tutoring automation (n8n workflow JSON, Sheets → Supabase map)</a></li>
+<li><a href="../ai-assistant-stability-kit/">AI assistant stability kit (timeouts, retries, pools, voice reconnects)</a></li>
+<li><a href="../ai-lead-automation-reporting/">AI lead automation & reporting (n8n scoring, Gmail replies, alerts, Sheets)</a></li>
+<li><a href="../crm-whatsapp-brevo/">CRM automation with WhatsApp and Brevo</a></li>
+<li><a href="../ai-ops-agent-pipeline/">AI operations agent pipeline</a></li></ul>
+<p class="small mut">These are portfolio demos built with sample data to show approach and quality.</p></div>
+</div>
+</main>
+<footer>Demo prepared by Pedro Carvalho · Sample data, simulated behaviour · Delivery, training and communication in writing.</footer>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const DEPTS = [["Sales", 9], ["Operations", 12], ["Finance / admin", 6], ["Customer support", 8], ["Management reporting", 4]];
+$("#depts").innerHTML = DEPTS.map((d, i) => '<div class="dept"><span>' + d[0] + '</span><input type="range" min="0" max="30" value="' + d[1] + '" data-i="' + i + '"><b id="dv' + i + '">' + d[1] + ' h</b></div>').join("");
+const OPPS = [
+ { t: "Email enquiry intake → Zoho CRM + Monday.com item", d: "Outlook", dept: [0, 3], tool: "Make or n8n + OpenAI API", impact: 0.45, effort: 2, ai: "Classify intent, extract contact/company, draft reply" },
+ { t: "Client record sync: Zoho ↔ Monday.com (no duplicates)", d: "Zoho / Monday.com", dept: [0, 1], tool: "n8n or Make", impact: 0.3, effort: 3, ai: "Fuzzy match suggestions for possible duplicates" },
+ { t: "Email attachments → Dropbox client folders + link in CRM", d: "Dropbox", dept: [1, 2], tool: "Make / Zapier", impact: 0.35, effort: 2, ai: "Name and file documents by type" },
+ { t: "Follow-up reminders and status nudges", d: "Monday.com / Outlook", dept: [0, 1], tool: "Monday.com automations + Outlook", impact: 0.25, effort: 1, ai: "Draft follow-up text" },
+ { t: "Weekly management report from Zoho + Monday.com", d: "Reporting", dept: [4], tool: "n8n + OpenAI API", impact: 0.6, effort: 2, ai: "Summarise KPIs and highlight risks" },
+ { t: "Invoice / admin document extraction", d: "Finance", dept: [2], tool: "OpenAI API + Dropbox", impact: 0.4, effort: 3, ai: "Extract supplier, amount, due date for review" },
+ { t: "Support inbox triage and suggested answers", d: "Support", dept: [3], tool: "Outlook + OpenAI API", impact: 0.35, effort: 3, ai: "Categorise, prioritise, draft answer" }];
+const hours = DEPTS.map(d => d[1]);
+let ranked = [];
+function render() {
+  ranked = OPPS.map(o => { const h = o.dept.reduce((a, i) => a + hours[i], 0) * o.impact; const score = h / o.effort; return { ...o, saved: h, score }; }).sort((a, b) => b.score - a.score);
+  $("#opps").innerHTML = ranked.map((o, i) => '<div class="opp"><h4><span>' + (i + 1) + '. ' + o.t + '</span><span class="pill ' + (i < 2 ? "p-g" : i < 5 ? "p-y" : "p-s") + '">' + (i < 2 ? "Quick win" : i < 5 ? "Next" : "Later") + '</span></h4><div class="small mut">' + o.d + ' · ' + o.tool + '</div><div class="small">AI role: ' + o.ai + '</div><div class="small">Estimated time saved: <b>' + o.saved.toFixed(1) + ' h/week</b> · effort ' + ["", "low", "medium", "higher"][o.effort] + '</div><div class="bar2" style="margin-top:5px"><i style="width:' + Math.min(100, o.score / Math.max(0.1, ranked[0].score) * 100) + '%"></i></div></div>').join("");
+}
+$$("#depts input").forEach(r => r.oninput = () => { hours[+r.dataset.i] = +r.value; $("#dv" + r.dataset.i).textContent = r.value + " h"; render(); });
+render();
+function dl(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+$("#dlcsv").onclick = () => dl("opportunity_matrix_sample.csv", "rank,opportunity,systems,tool,ai_role,est_hours_saved_week,effort\n" + ranked.map((o, i) => [i + 1, '"' + o.t + '"', '"' + o.d + '"', '"' + o.tool + '"', '"' + o.ai + '"', o.saved.toFixed(1), o.effort].join(",")).join("\n"), "text/csv");
+$("#dlroad").onclick = () => dl("ai_automation_roadmap_sample.md", "# AI automation strategy & roadmap (sample)\n\n## Ranked opportunities\n" + ranked.map((o, i) => (i + 1) + ". " + o.t + " — " + o.tool + " — ~" + o.saved.toFixed(1) + " h/week").join("\n") + "\n\n## Phases\n- Days 1–3: audit, source of truth, opportunity matrix, AI strategy and roadmap\n- Days 4–7: top 1–2 workflows built, tested, documented\n- Weeks 2–4: remaining workflows, training (recorded + written)\n- Ongoing: written support and monthly review\n\nSample data for illustration.\n", "text/markdown");
+
+const MAILS = [
+ { s: "Quote request – 3 offices", from: "Maria Sample <maria@sampleclient.example>", body: "Hello, we are opening 3 new offices and would like a quote for your services. Could you send details this week? Thanks, Maria, Sample Facilities Ltd." },
+ { s: "Invoice attached – October", from: "Accounts <ap@samplesupplier.example>", body: "Please find attached our invoice INV-2041 for October. Payment due in 30 days." },
+ { s: "Question about my order", from: "John Sample <john@example.com>", body: "Hi, my order #5521 was supposed to arrive on Monday and I have not received it. Can you check?" },
+ { s: "Partnership proposal", from: "Leo Sample <leo@samplepartner.example>", body: "We would like to discuss a partnership for next year. Are you available for a written proposal exchange?" }];
+$("#mail").innerHTML = MAILS.map((m, i) => '<option value="' + i + '">' + m.s + '</option>').join("");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function classify(m) {
+  const t = (m.s + " " + m.body).toLowerCase();
+  if (/invoice/.test(t)) return { cat: "Finance · supplier invoice", owner: "Finance / admin", pr: "normal", folder: "/Suppliers/Sample Supplier/Invoices", board: "Admin – Documents" };
+  if (/quote|proposal/.test(t) && /partnership/.test(t)) return { cat: "Partnership", owner: "Management", pr: "normal", folder: "/Partners/Sample Partner", board: "Partnerships" };
+  if (/quote/.test(t)) return { cat: "Sales · new opportunity", owner: "Sales", pr: "high", folder: "/Clients/Sample Facilities Ltd/Quotes", board: "Sales pipeline" };
+  return { cat: "Support · order status", owner: "Customer support", pr: "high", folder: "/Clients/John Sample/Support", board: "Support tickets" };
+}
+$("#run").onclick = async () => {
+  const m = MAILS[+$("#mail").value], c = classify(m);
+  const steps = [
+    ["Outlook trigger", "New email in shared inbox: \"" + m.s + "\" from " + m.from],
+    ["Normalise", "Extract sender, subject, body and attachments into JSON"],
+    ["OpenAI API (simulated)", "Classify: " + c.cat + " · priority " + c.pr + " · owner " + c.owner],
+    ["Zoho CRM", "Find contact by email → update; if new → create. Record ID stored as external key"],
+    ["Monday.com", "Create or update item on \"" + c.board + "\" linked to the Zoho record ID"],
+    ["Dropbox", "Save attachments to " + c.folder + " and add the link to Zoho"],
+    ["Outlook drafts", "Draft reply created for human approval (nothing sent automatically)"],
+    ["Log", "Run logged; on error → retry with backoff → error log board + daily digest"]];
+  $("#steps").innerHTML = "";
+  for (const s of steps) { $("#steps").insertAdjacentHTML("beforeend", '<li class="ok"><b>' + s[0] + '</b>' + s[1] + '</li>'); await sleep(350); }
+  $("#aiout").textContent = JSON.stringify({ category: c.cat, priority: c.pr, owner: c.owner, contact: m.from, company_detected: (m.from.match(/@([^.]+)/) || [])[1] || null, dropbox_folder: c.folder, monday_board: c.board, confidence: 0.91 }, null, 2);
+  const drafts = { "Sales · new opportunity": "Hello Maria,\n\nThank you for your enquiry about your 3 new offices. I will prepare a quote and send it this week. Could you confirm the expected start date and the services you need at each location?\n\nKind regards", "Finance · supplier invoice": "Hello,\n\nThank you, we have received invoice INV-2041 and forwarded it to our accounts team for processing.\n\nKind regards", "Support · order status": "Hello John,\n\nThank you for letting us know. I am checking the status of order #5521 and will update you shortly.\n\nKind regards", "Partnership": "Hello Leo,\n\nThank you for your partnership proposal. Please share more details in writing and we will review and reply.\n\nKind regards" };
+  $("#draft").textContent = "To: " + m.from + "\nSubject: RE: " + m.s + "\n\n" + (drafts[c.cat] || "");
+};
+</script></body></html>

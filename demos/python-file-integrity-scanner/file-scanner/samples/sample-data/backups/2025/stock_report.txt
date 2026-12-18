@@ -1,0 +1,4 @@
+Quarterly stock report
+Item,Qty
+Gloves,120
+Masks,400

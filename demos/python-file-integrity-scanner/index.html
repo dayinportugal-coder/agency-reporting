@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Python File Integrity Scanner · Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.term{background:#0b1220;color:#d1fae5;border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;min-height:150px}
+.term .p{color:#7dd3fc}.grp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.grp h4{margin:0 0 6px;font-size:14px}
+.tree{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7}.tree .ex{color:#94a3b8;text-decoration:line-through}
+.dl{display:flex;gap:8px;flex-wrap:wrap}.dl a{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px}
+.dl a.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.drop{border:2px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;background:#f8fafc}
+#tests li{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>File Integrity Scanner</b> · <small>Python 3.11+ CLI · SQLite · SHA-256 · read-only</small></div><span class="badge">Interactive demo · sample data</span></header>
+<section class="hero"><div class="in"><h1>Scan folders, verify SHA-256 integrity, group duplicates — never delete anything</h1>
+<p>A working Python CLI that walks a directory tree, records path, size, modification time and SHA-256 in SQLite, keeps going when a file is unreadable, rescans incrementally without duplicate records, and writes JSON, CSV and TXT reports. The page shows real output produced by the CLI on sample data, and lets you hash your own files in the browser.</p>
+<div class="flow"><span>scan &lt;dir&gt; [--exclude]</span><span>SQLite (incremental)</span><span>SHA-256 groups</span><span>report --format json|csv|txt</span><span>duplicates</span><span>pytest: 13 passed</span></div></div></section>
+<main>
+<div class="note"><b>Sample data:</b> all files, hashes and reports shown here come from a sample folder (<span class="mono">/home/user/data</span>) created for this demo. The in-browser checker computes real SHA-256 hashes of files you choose, entirely in your browser; nothing is uploaded. The scanner is read-only: it never deletes or modifies scanned files, and it has no delete command.</div>
+
+<div class="card" style="margin-top:16px"><h2>1 · Terminal walkthrough (real CLI output, simulated typing)</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button data-cmd="scan" class="alt">scan /home/user/data --exclude logs</button>
+<button data-cmd="rescan" class="alt">rescan (incremental)</button>
+<button data-cmd="dups" class="alt">duplicates</button>
+<button data-cmd="json" class="alt">report --format json</button>
+<button data-cmd="csv" class="alt">report --format csv</button>
+<button data-cmd="txt" class="alt">report --format txt</button>
+<button data-cmd="test" class="alt">pytest -v</button>
+<button id="playall">▶ Play all</button></div>
+<div class="term" id="term"></div></div>
+
+<div class="grid g2">
+<div class="card"><h2>2 · Sample folder <span class="mono mut">/home/user/data</span></h2>
+<div class="tree" id="tree"></div>
+<p class="small mut">Excluded by config: folder <span class="mono">cache</span>, extensions <span class="mono">.tmp, .log</span>. Excluded on the command line: <span class="mono">--exclude logs</span>. <span class="mono">documents/private_notes.txt</span> has no read permission: it is recorded as an error and the scan continues.</p></div>
+<div class="card"><h2>3 · Scan summary</h2>
+<div class="kpis" id="kpis"></div>
+<h3>Scan history in SQLite (incremental)</h3>
+<table id="scans"><thead><tr><th>Scan</th><th>Files seen</th><th>Hashed</th><th>Hash reused</th><th>New</th><th>Errors</th></tr></thead><tbody></tbody></table>
+<p class="small mut">On the second scan every unchanged file (same size and mtime) reuses its stored SHA-256. Rows are keyed by <span class="mono">UNIQUE(root, rel_path)</span> and updated in place, so rescans never add duplicate records. Files that disappear are marked <span class="mono">missing</span>; their database rows are kept.</p></div>
+</div>
+
+<div class="card"><h2>4 · Files recorded in SQLite</h2>
+<table id="files"><thead><tr><th>Relative path</th><th class="n">Size</th><th>Modified (UTC)</th><th>SHA-256</th><th>Status</th><th>Last scanned</th></tr></thead><tbody></tbody></table></div>
+
+<div class="grid g2">
+<div class="card"><h2>5 · Duplicate groups (by SHA-256)</h2><div id="groups"></div>
+<p class="small mut">Wasted space = (copies − 1) × file size. The report only lists duplicates; deciding what to keep is left to you.</p></div>
+<div class="card"><h2>6 · Download sample reports and source code</h2>
+<div class="dl">
+<a class="pri" href="file-scanner.zip" download>⬇ file-scanner.zip (CLI, tests, README, samples)</a>
+<a href="sample_report.json" download>sample_report.json</a>
+<a href="sample_report.csv" download>sample_report.csv</a>
+<a href="sample_report.txt" download>sample_report.txt</a>
+<a href="sample_duplicates.txt" download>sample_duplicates.txt</a>
+<a href="file-scanner/README.md">README.md</a>
+<a href="file-scanner/filescanner.ini">filescanner.ini (example config)</a></div>
+<h3>Report preview</h3>
+<div class="tabs" id="rtabs"><button data-f="txt" class="on">TXT</button><button data-f="json">JSON</button><button data-f="csv">CSV</button></div>
+<pre id="rprev" style="max-height:340px"></pre></div>
+</div>
+
+<div class="card"><h2>7 · Try it: duplicate and integrity check in your browser</h2>
+<p class="small mut">Choose files from your computer. The browser computes a real SHA-256 for each one (Web Crypto API) and groups identical files, the same rule the Python CLI uses. Read-only: files are only read.</p>
+<div class="drop"><input type="file" id="upl" multiple> <button id="tamper" class="alt" disabled>Simulate: compare with a saved baseline</button></div>
+<div id="ures" style="margin-top:10px"></div></div>
+
+<div class="grid g2">
+<div class="card"><h2>8 · Test results (pytest)</h2><ul id="tests" style="padding-left:18px;margin:0"></ul>
+<p class="small mut">13 passed on Python 3.13 / Linux, including the permission tests (run as a non-root user).</p></div>
+<div class="card"><h2>9 · Implementation plan (4 days)</h2>
+<ul class="tl">
+<li class="ok"><b>Day 1 · Plan and core scanner</b>Written implementation plan; CLI skeleton, config loading, recursive scan with exclusions, metadata and chunked SHA-256, error handling.</li>
+<li class="ok"><b>Day 2 · SQLite and incremental rescans</b>Schema with UNIQUE(root, rel_path), upsert on rescan, hash reuse when size and mtime match, missing-file marking, last-scanned tracking.</li>
+<li class="ok"><b>Day 3 · Duplicates, reports, tests</b>Duplicate grouping, JSON/CSV/TXT reports, logging levels, pytest suite for all required scenarios.</li>
+<li class="ok"><b>Day 4 · Packaging and demo</b>README, example config, sample reports, clean-environment install check, recorded demo of the commands (video file or written walkthrough) before acceptance.</li>
+</ul></div>
+</div>
+</main>
+<footer>Demo prepared by Pedro Carvalho · Sample data only · Read-only scanner: no file is ever deleted or modified · Communication and walkthroughs in writing.</footer>
+<script>
+const DATA = {"files":[{"rel_path":"backups/2025/invoice_0112.txt","name":"invoice_0112.txt","size":32,"mtime":1797585648.9958003,"sha256":"2cb7751fd53dc4ec148b0c7a72aee8feda5c595d5e529ad57512d31909eff862","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"backups/2025/reception_desk.jpg","name":"reception_desk.jpg","size":300000,"mtime":1797585648.9998002,"sha256":"5d0bd0b75661eaed8b4daed99e08aa76b11b823a5b200f8cbe441b247781df72","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"backups/2025/stock_report.txt","name":"stock_report.txt","size":53,"mtime":1797585648.9918003,"sha256":"de505a3af23b26fafa8b80ffbc96f44412a63155594148d341d3fd8add4b6ffe","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"documents/contract.pdf","name":"contract.pdf","size":90000,"mtime":1797585649.0038002,"sha256":"10f2fbcabd4160bf634b2b10fcd066160aa155008c71e295361de53d270148d6","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"documents/invoice_0112.txt","name":"invoice_0112.txt","size":32,"mtime":1797585648.9958003,"sha256":"2cb7751fd53dc4ec148b0c7a72aee8feda5c595d5e529ad57512d31909eff862","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"documents/meeting_notes.md","name":"meeting_notes.md","size":6,"mtime":1797585649.0038002,"sha256":"444e0fffbd825e9610ff5b199485707a0c895339ae80c15cc8a8aee41b106fda","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"documents/private_notes.txt","name":"private_notes.txt","size":null,"mtime":null,"sha256":null,"status":"error","error":"PermissionError: Permission denied","first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"documents/stock_report (copy).txt","name":"stock_report (copy).txt","size":53,"mtime":1797585648.9958003,"sha256":"de505a3af23b26fafa8b80ffbc96f44412a63155594148d341d3fd8add4b6ffe","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"documents/stock_report.txt","name":"stock_report.txt","size":53,"mtime":1797585648.9878004,"sha256":"de505a3af23b26fafa8b80ffbc96f44412a63155594148d341d3fd8add4b6ffe","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"photos/lab_room.jpg","name":"lab_room.jpg","size":120000,"mtime":1797585648.9998002,"sha256":"5f3f4385ef23d2ce51f16b51ac5185d8704f84f52454e792761ea3b382ff078b","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"photos/reception_desk.jpg","name":"reception_desk.jpg","size":300000,"mtime":1797585648.9958003,"sha256":"5d0bd0b75661eaed8b4daed99e08aa76b11b823a5b200f8cbe441b247781df72","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"},{"rel_path":"photos/reception_desk_edited.jpg","name":"reception_desk_edited.jpg","size":300000,"mtime":1797585648.9998002,"sha256":"5d0bd0b75661eaed8b4daed99e08aa76b11b823a5b200f8cbe441b247781df72","status":"ok","error":null,"first_seen_at":"2026-12-18T09:21:25+00:00","last_scanned_at":"2026-12-18T09:21:25+00:00"}],"scans":[{"id":1,"root":"/home/user/data","started_at":"2026-12-18T09:21:25+00:00","finished_at":"2026-12-18T09:21:25+00:00","files_seen":12,"files_hashed":11,"files_reused":0,"files_new":11,"files_changed":0,"files_missing":0,"errors":1},{"id":2,"root":"/home/user/data","started_at":"2026-12-18T09:21:25+00:00","finished_at":"2026-12-18T09:21:25+00:00","files_seen":12,"files_hashed":0,"files_reused":11,"files_new":0,"files_changed":0,"files_missing":0,"errors":1}],"report":{"generated_at":"2026-12-18T09:21:25+00:00","root":"/home/user/data","summary":{"total_files":11,"total_size_bytes":1110229,"duplicate_groups":3,"duplicate_files":8,"wasted_bytes":600138,"files_with_errors":1,"files_missing_since_last_scan":0},"last_scan":{"id":2,"root":"/home/user/data","started_at":"2026-12-18T09:21:25+00:00","finished_at":"2026-12-18T09:21:25+00:00","files_seen":12,"files_hashed":0,"files_reused":11,"files_new":0,"files_changed":0,"files_missing":0,"errors":1},"duplicate_groups":[{"sha256":"5d0bd0b75661eaed8b4daed99e08aa76b11b823a5b200f8cbe441b247781df72","size_bytes":300000,"copies":3,"wasted_bytes":600000,"files":[{"path":"/home/user/data/backups/2025/reception_desk.jpg","rel_path":"backups/2025/reception_desk.jpg","size":300000,"mtime":1797585648.9998002,"last_scanned_at":"2026-12-18T09:21:25+00:00"},{"path":"/home/user/data/photos/reception_desk.jpg","rel_path":"photos/reception_desk.jpg","size":300000,"mtime":1797585648.9958003,"last_scanned_at":"2026-12-18T09:21:25+00:00"},{"path":"/home/user/data/photos/reception_desk_edited.jpg","rel_path":"photos/reception_desk_edited.jpg","size":300000,"mtime":1797585648.9998002,"last_scanned_at":"2026-12-18T09:21:25+00:00"}]},{"sha256":"de505a3af23b26fafa8b80ffbc96f44412a63155594148d341d3fd8add4b6ffe","size_bytes":53,"copies":3,"wasted_bytes":106,"files":[{"path":"/home/user/data/backups/2025/stock_report.txt","rel_path":"backups/2025/stock_report.txt","size":53,"mtime":1797585648.9918003,"last_scanned_at":"2026-12-18T09:21:25+00:00"},{"path":"/home/user/data/documents/stock_report (copy).txt","rel_path":"documents/stock_report (copy).txt","size":53,"mtime":1797585648.9958003,"last_scanned_at":"2026-12-18T09:21:25+00:00"},{"path":"/home/user/data/documents/stock_report.txt","rel_path":"documents/stock_report.txt","size":53,"mtime":1797585648.9878004,"last_scanned_at":"2026-12-18T09:21:25+00:00"}]},{"sha256":"2cb7751fd53dc4ec148b0c7a72aee8feda5c595d5e529ad57512d31909eff862","size_bytes":32,"copies":2,"wasted_bytes":32,"files":[{"path":"/home/user/data/backups/2025/invoice_0112.txt","rel_path":"backups/2025/invoice_0112.txt","size":32,"mtime":1797585648.9958003,"last_scanned_at":"2026-12-18T09:21:25+00:00"},{"path":"/home/user/data/documents/invoice_0112.txt","rel_path":"documents/invoice_0112.txt","size":32,"mtime":1797585648.9958003,"last_scanned_at":"2026-12-18T09:21:25+00:00"}]}],"errors":[{"path":"/home/user/data/documents/private_notes.txt","error":"PermissionError: Permission denied","last_scanned_at":"2026-12-18T09:21:25+00:00"}],"note":"Read-only report. The scanner never deletes or modifies scanned files."}};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const hs = n => { if (n == null) return "-"; const u = ["B","KB","MB","GB"]; let v = n, i = 0; while (v >= 1024 && i < 3) { v /= 1024; i++; } return i ? v.toFixed(2) + " " + u[i] : v + " B"; };
+const dt = t => t ? new Date(t * 1000).toISOString().replace("T", " ").slice(0, 19) : "-";
+
+// tree
+const treeLines = [
+ ["documents/", ""], ["  contract.pdf", ""], ["  invoice_0112.txt", "dup"], ["  meeting_notes.md", ""], ["  private_notes.txt", "err"],
+ ["  stock_report (copy).txt", "dup"], ["  stock_report.txt", "dup"],
+ ["photos/", ""], ["  lab_room.jpg", ""], ["  reception_desk.jpg", "dup"], ["  reception_desk_edited.jpg", "dup"],
+ ["backups/", ""], ["  2025/", ""], ["    invoice_0112.txt", "dup"], ["    reception_desk.jpg", "dup"], ["    stock_report.txt", "dup"],
+ ["cache/", "ex"], ["  index.txt", "ex"], ["  thumb_001.tmp", "ex"], ["logs/", "ex"], ["  app.log", "ex"]];
+$("#tree").innerHTML = "/home/user/data/<br>" + treeLines.map(([l, k]) => {
+  const t = l.replace(/ /g, "&nbsp;");
+  if (k === "ex") return '<span class="ex">' + t + '</span> <span class="pill p-s">excluded</span>';
+  if (k === "err") return t + ' <span class="pill p-r">permission denied</span>';
+  if (k === "dup") return t + ' <span class="pill p-y">duplicate</span>';
+  return t; }).join("<br>");
+
+const S = DATA.report.summary;
+$("#kpis").innerHTML = [["Total files scanned", S.total_files], ["Total storage size", hs(S.total_size_bytes)], ["Duplicate groups", S.duplicate_groups], ["Wasted storage", hs(S.wasted_bytes)],
+ ["Files in duplicate groups", S.duplicate_files], ["Read errors (scan continued)", S.files_with_errors], ["Missing since rescan", S.files_missing_since_last_scan], ["Database rows", DATA.files.length]]
+ .map(([k, v]) => '<div class="kpi"><span class="small mut">' + k + '</span><b>' + v + '</b></div>').join("");
+$("#kpis").style.gridTemplateColumns = "repeat(4,1fr)";
+$("#scans tbody").innerHTML = DATA.scans.map(s => '<tr><td>#' + s.id + (s.id === 1 ? " first scan" : " rescan") + '</td><td>' + s.files_seen + '</td><td>' + s.files_hashed + '</td><td>' + s.files_reused + '</td><td>' + s.files_new + '</td><td>' + s.errors + '</td></tr>').join("");
+const dupHash = new Set(DATA.report.duplicate_groups.map(g => g.sha256));
+$("#files tbody").innerHTML = DATA.files.map(f => '<tr><td class="mono">' + f.rel_path + '</td><td class="n">' + hs(f.size) + '</td><td class="mono">' + dt(f.mtime) + '</td><td class="mono">' + (f.sha256 ? f.sha256.slice(0, 16) + "…" : "—") + '</td><td>' +
+ (f.status === "error" ? '<span class="pill p-r">error</span>' : dupHash.has(f.sha256) ? '<span class="pill p-y">ok · duplicate</span>' : '<span class="pill p-g">ok</span>') + '</td><td class="mono">' + f.last_scanned_at.replace("T", " ").slice(0, 19) + '</td></tr>').join("");
+$("#groups").innerHTML = DATA.report.duplicate_groups.map((g, i) => '<div class="grp"><h4>Group ' + (i + 1) + ' · ' + g.copies + ' copies · ' + hs(g.size_bytes) + ' each · wasted ' + hs(g.wasted_bytes) + '</h4><div class="mono mut">SHA-256 ' + g.sha256 + '</div>' + g.files.map(f => '<div class="mono">- ' + f.path + '</div>').join("") + '</div>').join("");
+
+const TESTS = ["test_normal_scan_records_metadata", "test_exclusions_from_config_and_cli", "test_duplicate_detection_groups_by_sha256", "test_empty_directory", "test_inaccessible_file_does_not_stop_scan", "test_inaccessible_directory_does_not_stop_scan", "test_large_file_chunked_hash", "test_incremental_rescan_reuses_hashes_and_detects_changes", "test_missing_file_is_marked_not_removed", "test_database_consistency_no_duplicate_records", "test_reports_in_all_formats", "test_scanner_never_modifies_or_deletes_files", "test_invalid_directory_returns_error"];
+$("#tests").innerHTML = TESTS.map(t => '<li><span class="pill p-g">PASSED</span> tests/test_scanner.py::' + t + '</li>').join("");
+
+let reports = {};
+async function loadReports() {
+  for (const f of ["txt", "json", "csv"]) { try { reports[f] = await (await fetch("sample_report." + f)).text(); } catch (e) { reports[f] = "(report file)"; } }
+  try { reports.dups = await (await fetch("sample_duplicates.txt")).text(); } catch (e) { reports.dups = ""; }
+  showRep("txt");
+}
+function showRep(f) { $("#rprev").textContent = reports[f] || ""; $$("#rtabs button").forEach(b => b.classList.toggle("on", b.dataset.f === f)); }
+$$("#rtabs button").forEach(b => b.onclick = () => showRep(b.dataset.f));
+
+const scanOut = n => n === 1
+ ? "Scan #1 of /home/user/data\n  files seen: 12 | hashed: 11 | unchanged (hash reused): 0\n  new: 11 | changed: 0 | missing since last scan: 0\n  excluded entries: 2 | errors (skipped, scan continued): 1\n    ! /home/user/data/documents/private_notes.txt\n  No files were modified or deleted."
+ : "Scan #2 of /home/user/data\n  files seen: 12 | hashed: 0 | unchanged (hash reused): 11\n  new: 0 | changed: 0 | missing since last scan: 0\n  excluded entries: 2 | errors (skipped, scan continued): 1\n    ! /home/user/data/documents/private_notes.txt\n  No files were modified or deleted.";
+function cmdText(k) {
+  const P = '<span class="p">$ python3 -m filescanner ';
+  if (k === "scan") return P + 'scan /home/user/data --exclude logs</span>\n' + scanOut(1);
+  if (k === "rescan") return P + 'scan /home/user/data --exclude logs</span>\n' + scanOut(2);
+  if (k === "dups") return P + 'duplicates</span>\n' + esc(reports.dups || "");
+  if (k === "test") return '<span class="p">$ python3 -m pytest -v</span>\n' + TESTS.map(t => "tests/test_scanner.py::" + t + " PASSED").join("\n") + "\n\n============================== 13 passed ==============================";
+  return P + 'report --format ' + k + '</span>\n' + esc(reports[k] || "");
+}
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+let termLog = [];
+function runCmd(k) { termLog.push(cmdText(k)); if (termLog.length > 4) termLog.shift(); $("#term").innerHTML = termLog.join("\n\n"); $("#term").scrollTop = 1e6; }
+$$("[data-cmd]").forEach(b => b.onclick = () => runCmd(b.dataset.cmd));
+$("#playall").onclick = async () => { termLog = []; for (const k of ["scan", "rescan", "dups", "txt", "json", "test"]) { runCmd(k); await new Promise(r => setTimeout(r, 900)); } };
+loadReports().then(() => { runCmd("scan"); });
+
+// browser checker
+let chosen = [];
+$("#upl").onchange = async e => {
+  chosen = [...e.target.files];
+  if (!chosen.length) return;
+  $("#ures").textContent = "Hashing…";
+  const rows = [];
+  for (const f of chosen) {
+    const buf = await f.arrayBuffer();
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join("");
+    rows.push({ name: f.webkitRelativePath || f.name, size: f.size, sha: h, mtime: f.lastModified });
+  }
+  const by = {}; rows.forEach(r => (by[r.sha] = by[r.sha] || []).push(r));
+  const groups = Object.values(by).filter(g => g.length > 1);
+  baseline = rows.map(r => ({ ...r }));
+  $("#tamper").disabled = false;
+  $("#ures").innerHTML = '<div class="kpis"><div class="kpi"><span class="small mut">Files read</span><b>' + rows.length + '</b></div><div class="kpi"><span class="small mut">Duplicate groups</span><b>' + groups.length + '</b></div><div class="kpi"><span class="small mut">Wasted space</span><b>' + hs(groups.reduce((a, g) => a + (g.length - 1) * g[0].size, 0)) + '</b></div><div class="kpi"><span class="small mut">Uploaded</span><b>0</b></div></div>' +
+    '<table><thead><tr><th>File</th><th class="n">Size</th><th>SHA-256</th><th>Group</th></tr></thead><tbody>' + rows.map(r => '<tr><td class="mono">' + esc(r.name) + '</td><td class="n">' + hs(r.size) + '</td><td class="mono">' + r.sha.slice(0, 24) + '…</td><td>' + (by[r.sha].length > 1 ? '<span class="pill p-y">' + by[r.sha].length + ' identical</span>' : '<span class="pill p-g">unique</span>') + '</td></tr>').join("") + '</tbody></table><div id="base"></div>';
+};
+let baseline = [];
+$("#tamper").onclick = async () => {
+  // Re-reads the same files and compares with the hashes saved a moment ago (integrity check).
+  const out = [];
+  for (let i = 0; i < chosen.length; i++) {
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", await chosen[i].arrayBuffer()))].map(b => b.toString(16).padStart(2, "0")).join("");
+    out.push({ name: chosen[i].name, same: h === baseline[i].sha });
+  }
+  $("#base").innerHTML = '<h3>Integrity check against baseline</h3>' + out.map(o => '<div class="mono">' + esc(o.name) + ' · ' + (o.same ? '<span class="pill p-g">unchanged</span>' : '<span class="pill p-r">changed</span>') + '</div>').join("");
+};
+</script></body></html>

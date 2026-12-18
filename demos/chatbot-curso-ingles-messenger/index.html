@@ -1,0 +1,141 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Chatbot de ventas en Messenger · Curso de Inglés · Demo por Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+.msgr{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 40px #10243e22;display:flex;flex-direction:column;height:640px;overflow:hidden}
+.mh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.mh .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#00c6ff,#0078ff,#a033ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.mm{flex:1;overflow-y:auto;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.b{align-self:flex-start;background:#f0f0f0;color:#050505;border-radius:18px;padding:8px 12px;max-width:80%;font-size:14px;white-space:pre-line}
+.u{align-self:flex-end;background:linear-gradient(135deg,#00c6ff,#0084ff);color:#fff;border-radius:18px;padding:8px 12px;max-width:80%;font-size:14px;white-space:pre-line}
+.qr{display:flex;gap:6px;flex-wrap:wrap;align-self:flex-start;max-width:90%}.qr button{background:#fff;border:1px solid #0084ff;color:#0084ff;border-radius:18px;padding:6px 12px;font-size:13px}
+.cardoffer{align-self:flex-start;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:82%;width:290px}.cardoffer .hd{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:14px}.cardoffer .bd{padding:10px 12px;font-size:13px}.cardoffer button,.cardoffer a{display:block;width:100%;text-align:center;margin-top:6px;border-radius:8px;padding:8px;font-weight:700;text-decoration:none}
+.cardoffer .buy{background:#f97316;color:#fff;border:0}.cardoffer .sec{background:#f1f5f9;color:var(--ink);border:0;cursor:pointer}
+.inp{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.inp input{flex:1;border-radius:18px;background:#f0f2f5;border:0}.inp button{border-radius:18px}
+.mm>*{flex-shrink:0}.sys{align-self:center;font-size:11px;color:#65676b;background:#f0f2f5;border-radius:10px;padding:2px 8px}
+.faq button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);color:var(--ink);margin-bottom:6px;font-weight:600}
+pre{max-height:380px}
+</style></head><body>
+<header class="top"><div><b>Chatbot de ventas · Curso de Inglés para mexicanos</b> · <small>ManyChat · Facebook Messenger · Hotmart</small></div><span class="badge">Demo interactiva · datos de ejemplo · respuestas simuladas</span></header>
+<section class="hero"><div class="in"><h1>Responde muchas preguntas en español y, después de unas cuantas, presenta y vende el curso</h1>
+<p>Simulador de la conversación en Messenger: bienvenida, preguntas frecuentes sobre el curso, nivel, precio, acceso y garantía, detección de objeciones, y paso a la oferta con el enlace de pago de Hotmart. Incluye el esquema del flujo para construirlo en ManyChat.</p>
+<div class="flow"><span>Bienvenida</span><span>Preguntas frecuentes</span><span>Calificación (nivel / objetivo)</span><span>Oferta del curso</span><span>Checkout Hotmart</span><span>Seguimiento</span><span>Atención humana</span></div></div></section>
+<main>
+<div class="note"><b>Datos de ejemplo y simulación:</b> el nombre del curso, precios, contenidos, garantía y testimonios son <b>ejemplos</b> para mostrar el flujo; se sustituyen por la información real del curso. Las respuestas del bot están simuladas en tu navegador con reglas de palabras clave (en ManyChat se configuran con palabras clave, botones y, si se desea, IA). El enlace de Hotmart es un <b>marcador de ejemplo</b> y no lleva a ningún pago.</div>
+
+<div class="grid" style="grid-template-columns:1fr 400px;margin-top:16px" id="layout">
+<div>
+<div class="card"><h2>Preguntas para probar</h2>
+<p class="small mut">Pulsa una pregunta o escribe la tuya en el chat. Después de 3 preguntas, el bot presenta la oferta (o antes si la persona pregunta por el precio o cómo comprar).</p>
+<div class="faq" id="faq"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="restart" class="alt">↺ Reiniciar conversación</button><button id="offerNow" class="alt">Ir directo a la oferta</button></div></div>
+<div class="card"><h2>Lógica del flujo</h2>
+<ul class="tl">
+<li class="ok"><b>Bienvenida y permiso</b>Saludo, nombre de la persona y menú de botones. Etiquetas en ManyChat para segmentar.</li>
+<li class="ok"><b>Preguntas frecuentes</b>Más de 20 intenciones: contenido, nivel, duración, horarios, precio, formas de pago, meses sin intereses, acceso, certificado, garantía, profesor, clases en vivo o grabadas, app, soporte, factura.</li>
+<li class="ok"><b>Calificación</b>Pregunta nivel y objetivo para personalizar la recomendación.</li>
+<li class="ok"><b>Paso a la venta</b>Tras 3 preguntas (configurable) o ante intención de compra, muestra la tarjeta de oferta con beneficios y enlace de Hotmart.</li>
+<li class="ok"><b>Objeciones</b>Precio, tiempo, "lo voy a pensar", nivel insuficiente: respuestas y prueba social de ejemplo.</li>
+<li class="ok"><b>Seguimiento</b>Si no compra, recordatorio dentro de la ventana de 24 h de Messenger; después, solo con mensajes permitidos (etiqueta de mensaje / suscripción).</li>
+<li class="ok"><b>Atención humana</b>Palabra "asesor" o pregunta no reconocida dos veces → conversación marcada para respuesta manual por escrito.</li></ul></div>
+<div class="card"><h2>Esquema del flujo y textos (descarga)</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="flujo-manychat-esquema.md" download><button>⬇ flujo-manychat-esquema.md</button></a><a href="respuestas-faq-ejemplo.json" download><button class="alt">⬇ respuestas-faq-ejemplo.json</button></a></div>
+<pre id="outline" style="margin-top:10px">cargando…</pre></div>
+</div>
+
+<div><div class="msgr">
+<div class="mh"><div class="av">EN</div><div><b>Curso de Inglés Online</b><small class="mut" style="display:block;font-size:12px">Normalmente responde al instante · Messenger</small></div></div>
+<div class="mm" id="chat"></div>
+<div class="inp"><input id="txt" placeholder="Escribe un mensaje…"><button id="send">Enviar</button></div>
+</div>
+<p class="small mut" style="margin-top:8px">Simulación visual de Messenger. Estado: <span id="state">inicio</span> · preguntas respondidas: <span id="qc">0</span></p></div>
+</div>
+</main>
+<footer>Demo preparada por Pedro Carvalho · Datos de ejemplo, comportamiento simulado · Entrega y comunicación por escrito.</footer>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const HOTMART = "[ENLACE DE PAGO HOTMART - EJEMPLO]";
+const FAQ = [
+ { k: ["precio", "cuesta", "costo", "coste", "vale", "pago", "pagar", "meses", "tarjeta", "comprar", "inscrib"], buy: true, q: "¿Cuánto cuesta el curso?", a: "El precio de ejemplo es de $997 MXN, con opción de pago en meses con tarjeta a través de Hotmart (datos de ejemplo). ¿Quieres que te muestre lo que incluye?" },
+ { k: ["nivel", "principiante", "cero", "basico", "básico", "intermedio", "avanzado", "no se nada", "no sé nada"], q: "¿Desde qué nivel puedo empezar?", a: "El curso está pensado para empezar desde cero y avanzar hasta un nivel intermedio. Si ya tienes algo de base, haces una prueba de nivel y comienzas en el módulo adecuado." },
+ { k: ["duracion", "duración", "cuanto tiempo", "cuánto tiempo", "semanas", "meses dura", "tarda"], q: "¿Cuánto dura el curso?", a: "Son 30 días de práctica guiada con lecciones cortas (ejemplo). Puedes avanzar a tu ritmo y repetir las lecciones cuando quieras." },
+ { k: ["horario", "hora", "vivo", "en vivo", "grabada", "grabadas", "cuando", "cuándo"], q: "¿Las clases son en vivo o grabadas?", a: "Las lecciones son grabadas para que las veas cuando puedas, y hay sesiones de práctica en grupo en horarios fijos (ejemplo). Todo queda grabado." },
+ { k: ["incluye", "contenido", "temario", "aprendo", "aprender", "que voy", "qué voy", "modulos", "módulos"], q: "¿Qué incluye el curso?", a: "Incluye (ejemplo): lecciones en video, ejercicios de conversación, vocabulario para trabajo y viajes, audios descargables, pruebas por módulo y acceso a la comunidad de alumnos." },
+ { k: ["certificado", "diploma", "constancia"], q: "¿Dan certificado?", a: "Sí, al completar los módulos y la evaluación final recibes un certificado digital de finalización (ejemplo)." },
+ { k: ["garantia", "garantía", "devolucion", "devolución", "reembolso", "no me gusta"], q: "¿Tiene garantía?", a: "Sí, tienes 7 días de garantía desde la compra a través de Hotmart (ejemplo). Si no te convence, pides el reembolso desde tu cuenta de Hotmart." },
+ { k: ["acceso", "accedo", "plataforma", "donde veo", "dónde veo", "celular", "telefono", "teléfono", "app", "computadora"], q: "¿Cómo accedo al curso?", a: "Después del pago recibes un correo de Hotmart con tu usuario y contraseña. Puedes entrar desde el celular o la computadora, sin instalar nada." },
+ { k: ["profesor", "maestra", "maestro", "quien enseña", "quién enseña", "nativo", "quien da", "quién da"], q: "¿Quién da las clases?", a: "Las clases las imparten profesores con experiencia enseñando inglés a hispanohablantes, con explicaciones claras en español cuando hace falta (ejemplo)." },
+ { k: ["hablar", "conversacion", "conversación", "pronuncia", "pronunciar", "practico", "practicar"], q: "¿Voy a poder hablar y pronunciar mejor?", a: "Sí, cada módulo tiene ejercicios de conversación y pronunciación con repetición guiada y diálogos prácticos para situaciones reales." },
+ { k: ["factura", "facturar", "recibo", "iva"], q: "¿Puedo pedir factura?", a: "Hotmart envía el comprobante de compra a tu correo. Para cualquier dato adicional de facturación, lo revisa el equipo por escrito." },
+ { k: ["soporte", "ayuda", "duda", "problema", "no puedo entrar"], q: "¿Hay soporte si tengo dudas?", a: "Sí, tienes soporte por escrito para dudas del contenido y de acceso. Escríbenos por aquí y te respondemos." },
+ { k: ["ninos", "niños", "hijo", "hija", "edad", "adultos"], q: "¿Es para adultos o niños?", a: "Este curso está diseñado para adultos y jóvenes a partir de 15 años (ejemplo)." },
+ { k: ["trabajo", "negocio", "oficina", "entrevista", "viajar", "viaje"], q: "¿Me sirve para el trabajo o para viajar?", a: "Sí, hay módulos de inglés para el trabajo (entrevistas, correos, reuniones) y para viajes, con frases útiles y práctica." },
+ { k: ["tiempo", "ocupado", "ocupada", "no tengo tiempo"], obj: true, q: "No tengo mucho tiempo, ¿puedo seguirlo?", a: "Sí, las lecciones son cortas, de 10 a 15 minutos (ejemplo), y tú eliges el horario. Con 15 minutos al día avanzas de forma constante." },
+ { k: ["pensar", "luego", "despues", "después", "mas tarde", "más tarde"], obj: true, q: "Lo voy a pensar", a: "Claro, tómate tu tiempo. Si te ayuda, puedo enviarte el temario completo y las preguntas más comunes. Recuerda que tienes 7 días de garantía (ejemplo)." },
+ { k: ["caro"], obj: true, q: "Me parece caro", a: "Entiendo. Comparado con clases particulares, el curso da acceso completo por un solo pago (ejemplo), con garantía de 7 días para que lo pruebes sin riesgo." },
+ { k: ["hola", "buenas", "buenos dias", "buenos días", "informacion", "información", "info", "interesa"], greet: true, q: "Hola, quiero información", a: "¡Hola! Con gusto te doy información sobre el curso de inglés. ¿Qué te gustaría saber primero?" }];
+const FAQ_BUTTONS = ["¿Qué incluye el curso?", "¿Desde qué nivel puedo empezar?", "¿Cuánto dura el curso?", "¿Las clases son en vivo o grabadas?", "¿Dan certificado?", "¿Tiene garantía?", "¿Cómo accedo al curso?", "¿Quién da las clases?", "¿Me sirve para el trabajo o para viajar?", "No tengo mucho tiempo, ¿puedo seguirlo?", "¿Cuánto cuesta el curso?"];
+$("#faq").innerHTML = FAQ_BUTTONS.map(q => '<button data-q="' + q + '">' + q + '</button>').join("");
+const chat = $("#chat");
+let count = 0, offered = false, unknown = 0, stage = "inicio", name = "";
+const scroll = () => chat.scrollTop = chat.scrollHeight;
+function sys(t) { chat.insertAdjacentHTML("beforeend", '<div class="sys">' + t + '</div>'); scroll(); }
+function bot(t, buttons) { chat.insertAdjacentHTML("beforeend", '<div class="b">' + t + '</div>'); if (buttons && buttons.length) chat.insertAdjacentHTML("beforeend", '<div class="qr">' + buttons.map(b => '<button data-q="' + b.replace(/"/g, "&quot;") + '">' + b + '</button>').join("") + '</div>'); bind(); scroll(); }
+function user(t) { chat.insertAdjacentHTML("beforeend", '<div class="u">' + t.replace(/</g, "&lt;") + '</div>'); scroll(); }
+function bind() { $$("#chat [data-q]").forEach(b => b.onclick = () => { if (b.dataset.q !== "__buy") handle(b.dataset.q); }); }
+function setState(s) { stage = s; $("#state").textContent = s; $("#qc").textContent = count; }
+function start() { chat.innerHTML = ""; count = 0; offered = false; unknown = 0; name = ""; setState("inicio"); sys("Hoy"); bot("¡Hola! 👋 Gracias por escribir a <b>Curso de Inglés Online</b>.\nEstoy aquí para resolver tus dudas sobre el curso.\n\n¿Cómo te llamas?"); setState("esperando nombre"); }
+function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function offer() {
+  if (offered) { bot("Aquí tienes de nuevo la oferta 👇"); }
+  offered = true; setState("oferta");
+  chat.insertAdjacentHTML("beforeend", '<div class="cardoffer"><div class="hd"><b>Curso de Inglés Online</b><br><span style="font-size:12px;opacity:.85">30 días · desde cero · a tu ritmo (ejemplo)</span></div><div class="bd">✅ Lecciones en video y ejercicios de conversación<br>✅ Módulos para trabajo y viajes<br>✅ Certificado digital<br>✅ 7 días de garantía<br><b style="font-size:16px">$997 MXN (precio de ejemplo)</b><button class="buy" data-q="__buy">Comprar en Hotmart</button><button class="sec" data-q="Tengo otra duda">Tengo otra duda</button><div class="mut" style="font-size:11px;margin-top:6px">Botón de ejemplo: en ManyChat apunta a tu enlace de pago de Hotmart.</div></div></div>');
+  bind(); scroll();
+  setTimeout(() => bot("¿Te gustaría empezar hoy? Si tienes cualquier duda antes de comprar, pregúntame.", ["¿Tiene garantía?", "¿Cómo accedo al curso?", "Lo voy a pensar"]), 400);
+}
+function handle(raw) {
+  const t = raw.trim(); if (!t) return; user(t);
+  if (t === "__buy") return;
+  const n = norm(t);
+  if (stage === "esperando nombre") { name = t.split(" ")[0].replace(/[<>]/g, ""); setState("preguntas"); setTimeout(() => bot("¡Mucho gusto, " + name + "! 😊 ¿Qué te gustaría saber del curso?", FAQ_BUTTONS.slice(0, 4)), 350); return; }
+  setTimeout(() => {
+    if (/asesor|humano|persona real/.test(n)) { bot("Claro, paso tu conversación a una persona del equipo, que te responderá por escrito por aquí lo antes posible."); setState("atención humana"); return; }
+    if (t === "__offer" ) { offer(); return; }
+    if (/comprar|inscrib|link|enlace|como pago|cómo pago/.test(n)) { count++; offer(); return; }
+    const f = FAQ.find(f => f.k.some(k => n.includes(norm(k))));
+    if (!f) { unknown++; if (unknown >= 2) { bot("Gracias por tu mensaje. Para darte una respuesta exacta, lo paso a una persona del equipo, que te contestará por escrito por aquí."); setState("atención humana"); return; } bot("Buena pregunta. ¿Te refieres a alguno de estos temas?", FAQ_BUTTONS.slice(0, 5)); return; }
+    unknown = 0;
+    if (f.greet) { bot(f.a, FAQ_BUTTONS.slice(0, 4)); return; }
+    count++;
+    if (f.buy) { bot(f.a); setTimeout(offer, 600); $("#qc").textContent = count; return; }
+    bot(f.a); $("#qc").textContent = count;
+    if (offered) { setTimeout(() => bot("¿Quieres que te deje el enlace para inscribirte?", ["Quiero comprar", "Tengo otra duda"]), 500); return; }
+    if (count === 2) { setTimeout(() => bot("Por cierto, ¿cuál es tu nivel actual de inglés?", ["Desde cero", "Básico", "Intermedio"]), 500); return; }
+    if (count >= 3) { setTimeout(() => { bot((name ? name + ", " : "") + "por lo que me cuentas, el curso encaja muy bien contigo. Te dejo la oferta 👇"); offer(); }, 600); return; }
+    setTimeout(() => bot("¿Tienes alguna otra duda?", FAQ_BUTTONS.slice(1, 4)), 500);
+  }, 350);
+}
+$("#chat").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b && b.dataset.q === "__buy") { user("Comprar en Hotmart"); setTimeout(() => { bot("¡Perfecto! Aquí está tu enlace de pago seguro en Hotmart 👇\n\n🔗 " + HOTMART + "\n\nDespués del pago recibes un correo con tu acceso al curso. (Enlace de ejemplo: en el bot real se coloca tu enlace de Hotmart.)"); sys("Evento de ejemplo: etiqueta 'clic_checkout' en ManyChat"); setState("checkout"); setTimeout(() => bot("Si el pago se completa, te damos la bienvenida al curso. Si tuviste algún problema con el pago, escríbeme y te ayudo.", ["Tuve un problema con el pago"]), 700); }, 350); } });
+$$("#faq button").forEach(b => b.onclick = () => { if (stage === "esperando nombre") { user("(nombre omitido)"); name = ""; setState("preguntas"); } handle(b.dataset.q); });
+$("#send").onclick = () => { const v = $("#txt").value; $("#txt").value = ""; handle(v); };
+$("#txt").onkeydown = e => { if (e.key === "Enter") $("#send").click(); };
+$("#restart").onclick = start;
+$("#offerNow").onclick = () => { if (stage === "esperando nombre") { setState("preguntas"); } offer(); };
+start();
+fetch("flujo-manychat-esquema.md").then(r => r.text()).then(t => $("#outline").textContent = t).catch(() => {});
+</script></body></html>
