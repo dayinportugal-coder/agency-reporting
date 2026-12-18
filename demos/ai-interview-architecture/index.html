@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>AI Interview Platform · Architecture & Prototype Explorer · Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+.tabs.main button{font-size:14px;padding:10px 14px}
+.node{cursor:pointer;transition:.15s}.node:hover rect{stroke-width:3}
+.node rect{rx:10}
+.dim{opacity:.18}
+.hl rect{stroke:#f59e0b!important;stroke-width:3.5!important}
+.lane{font-size:12px;font-weight:700;fill:#64748b}
+svg text{font-family:Inter,system-ui,sans-serif}
+.tbl{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:13px;font-weight:600}
+.tbl.on{background:var(--ink);color:#fff}
+.tbls{display:flex;flex-wrap:wrap;gap:6px}
+.ep{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.verb{display:inline-block;width:52px;font-weight:800;font-size:11px}
+.v-GET{color:#0369a1}.v-POST{color:#15803d}.v-PATCH{color:#b45309}.v-DELETE{color:#b91c1c}
+tr.row{cursor:pointer}tr.row:hover{background:#f8fafc}
+.slider{display:flex;align-items:center;gap:10px}.slider input[type=range]{flex:1;padding:0}
+.score{font-size:34px;font-weight:800}
+.crit{display:grid;grid-template-columns:170px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar3{display:flex;height:22px;border-radius:6px;overflow:hidden;font-size:11px;color:#fff;font-weight:700}
+.bar3 span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.q{border-left:3px solid var(--acc);padding:6px 10px;margin:6px 0;background:#f8fafc;border-radius:0 8px 8px 0;font-size:13.5px}
+.jstep{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.jstep i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cost td.n{font-weight:600}
+</style></head><body>
+<header class="top"><div><b>AI Interview Management Platform</b> <small>· architecture design · RBAC · PostgreSQL schema · API · AI prep &amp; assessment rubrics · stack &amp; cost</small></div><span class="badge">DEMO · SAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>Architecture &amp; Prototype Explorer</h1><p>A clickable preview of the architecture pack for your in-house AI interview platform: system and data-flow diagrams by role, the PostgreSQL schema with its API endpoints, a working simulation of AI interview preparation and structured rubric scoring, and a recommended stack with monthly running costs.</p>
+<div class="flow"><span>Scheduling</span><span>AI interview preparation</span><span>Structured assessments</span><span>Feedback</span><span>Candidate calibration</span><span>Analytics</span></div></div></section>
+<main>
+<div class="tabs main" id="mtabs">
+ <button data-t="arch" class="on">1 · Architecture &amp; data flow</button>
+ <button data-t="db">2 · Schema &amp; API explorer</button>
+ <button data-t="ai">3 · AI prep &amp; rubric scorer</button>
+ <button data-t="stack">4 · Stack &amp; cost</button>
+</div>
+
+<!-- ARCH -->
+<section id="s-arch">
+<div class="card">
+ <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">System architecture &amp; data flow</h2>
+ <div class="tabs" style="margin:0" id="roles"><button data-r="all" class="on">All roles</button><button data-r="cand">Candidate</button><button data-r="int">Interviewer</button><button data-r="admin">Admin / HR</button><button data-r="ai">AI &amp; async jobs</button></div></div>
+ <p class="small mut" id="roleDesc">Click a role to highlight only the components and data flows it uses. Click any component for its responsibilities, data touched and security notes.</p>
+ <div style="overflow:auto"><svg id="svg" viewBox="0 0 1100 560" style="width:100%;min-width:820px;height:auto"></svg></div>
+</div>
+<div class="grid g2">
+ <div class="card"><h2 id="compTitle">Component details</h2><div id="compBody"><p class="mut">Select a component in the diagram.</p></div></div>
+ <div class="card"><h2>Role-based access (RBAC)</h2>
+  <table id="rbac"><thead><tr><th>Resource / action</th><th>Candidate</th><th>Interviewer</th><th>Hiring manager</th><th>Admin / HR</th></tr></thead><tbody></tbody></table>
+  <p class="small mut">Enforced twice: API checks the role + scope from the JWT claims, and PostgreSQL row-level security limits rows (e.g. an interviewer only sees interviews assigned to them; a candidate only their own application).</p>
+ </div>
+</div>
+<div class="card"><h2>User journeys</h2><div class="tabs" id="jtabs"></div><div id="journey" class="grid g2"></div></div>
+</section>
+
+<!-- DB -->
+<section id="s-db" hidden>
+<div class="grid" style="grid-template-columns:300px 1fr">
+ <div class="card"><h2>PostgreSQL tables</h2><div class="tbls" id="tbls"></div>
+  <h3>Relationships of selected table</h3><div id="rels" class="small"></div>
+  <h3>Download</h3><button id="dlsql">⬇ schema.sql</button>
+ </div>
+ <div class="card"><h2 id="tblTitle">Table</h2><div id="tblDesc" class="small mut"></div><table id="cols"></table>
+  <h3>API endpoints using this table</h3><table id="eps"></table>
+  <h3>Example request / response</h3><pre id="ex">// click an endpoint</pre>
+ </div>
+</div>
+<div class="card"><h2>Full API catalogue (REST, /api/v1)</h2><table id="allapi"></table></div>
+</section>
+
+<!-- AI -->
+<section id="s-ai" hidden>
+<div class="grid g2">
+ <div class="card"><h2>AI interview preparation (candidate view)</h2>
+  <label>Target role</label><select id="role"></select>
+  <label>Seniority</label><select id="sen"><option>Junior</option><option selected>Mid-level</option><option>Senior</option></select>
+  <label>Candidate CV summary (sample)</label><textarea id="cv" rows="4" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea>
+  <div style="margin-top:10px"><button id="gen">Generate preparation plan</button></div>
+  <div id="prep" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>Structured assessment rubric (interviewer view)</h2>
+  <p class="small mut">Score each competency from 1 (strong no) to 5 (strong yes) using the behavioural anchors. Weights come from the role's scorecard.</p>
+  <div id="rubric"></div>
+  <label>Interviewer recommendation</label><select id="rec"><option>Strong hire</option><option selected>Hire</option><option>No hire</option><option>Strong no hire</option></select>
+  <div style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div><div class="small mut">Weighted score</div><div class="score" id="wscore">–</div></div><div id="calib"></div></div>
+ </div>
+</div>
+<div class="card"><h2>Calibration across interviewers (sample panel)</h2>
+ <p class="small mut">Calibration compares each interviewer's scores for the same candidate against the panel median to surface outliers before the hiring decision.</p>
+ <table id="caltbl"></table><div id="calnote" class="note" style="margin-top:10px"></div></div>
+</section>
+
+<!-- STACK -->
+<section id="s-stack" hidden>
+<div class="grid g2">
+ <div class="card"><h2>Recommended technology stack</h2><table id="stack"></table>
+  <h3>Security &amp; scalability</h3><ul class="small" id="sec"></ul></div>
+ <div class="card"><h2>Monthly running-cost estimate</h2>
+  <label>Interviews per month: <b id="ivn"></b></label><div class="slider"><input type="range" id="iv" min="50" max="5000" step="50" value="400"></div>
+  <label>Deployment</label><select id="dep"><option value="managed">Managed cloud (EU or India region)</option><option value="self">Self-hosted on company servers / VMs</option></select>
+  <label>AI model tier</label><select id="tier"><option value="mini">Cost-optimised model</option><option value="full">Frontier model</option></select>
+  <table class="cost" id="cost" style="margin-top:10px"></table>
+  <p class="small mut">Indicative list prices in USD for planning only; excludes salaries, video-meeting licences already owned, and taxes. Final figures depend on the provider chosen in the architecture document.</p>
+ </div>
+</div>
+<div class="card"><h2>Documentation deliverables (5 days)</h2><div class="seq" id="deliv"></div></div>
+</section>
+</main>
+<footer>Demo built by Pedro Carvalho · Day in Portugal. Architecture, schema, endpoints, costs and AI outputs shown here are a proposal prepared for this brief and illustrative sample data; AI preparation and scoring are simulated in the browser and no real model or database is called.</footer>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$("#mtabs button").forEach(b=>b.onclick=()=>{$$("#mtabs button").forEach(x=>x.classList.toggle("on",x===b));["arch","db","ai","stack"].forEach(t=>$("#s-"+t).hidden=t!==b.dataset.t)});
+
+/* ---------- Architecture diagram ---------- */
+const C={
+ web:{x:40,y:40,w:200,h:60,t:"Web app (React)",s:"Candidate · Interviewer · Admin",c:"#e0f2fe",roles:["cand","int","admin"],d:"Single React SPA with role-based routes. Candidate portal (prep, schedule, consent), interviewer workspace (scorecard, notes), admin console (jobs, panels, calibration, analytics).",data:"none (stateless client)",sec:"Tokens in memory / httpOnly refresh cookie; no PII in localStorage."},
+ idp:{x:300,y:40,w:190,h:60,t:"Identity provider",s:"SSO · OIDC · MFA for staff",c:"#fef3c7",roles:["cand","int","admin"],d:"Staff sign in with company SSO (OIDC). Candidates use magic-link or one-time code sent by email, so no passwords to manage.",data:"users, roles, sessions",sec:"MFA for interviewers and admins; short-lived access tokens (15 min)."},
+ gw:{x:300,y:160,w:190,h:60,t:"API gateway",s:"AuthN · rate limits · audit",c:"#f1f5f9",roles:["cand","int","admin"],d:"Terminates TLS, validates JWTs, applies rate limits and writes an audit log of every access to candidate data.",data:"audit_log",sec:"WAF, request size limits, correlation IDs for tracing."},
+ api:{x:540,y:160,w:210,h:60,t:"Core API (FastAPI / NestJS)",s:"Scheduling · assessments · feedback",c:"#dcfce7",roles:["cand","int","admin"],d:"Domain services: jobs & applications, interview scheduling, scorecards, feedback, calibration and analytics queries. Stateless, horizontally scalable.",data:"all core tables",sec:"RBAC checks per endpoint + PostgreSQL row-level security."},
+ sched:{x:800,y:40,w:250,h:60,t:"Calendar & video",s:"Google / Microsoft 365 · Meet / Teams",c:"#ede9fe",roles:["cand","int","admin"],d:"Free/busy lookup for panel availability, creates calendar events with video links, handles reschedules and cancellations via webhooks.",data:"interviews, calendar event ids",sec:"OAuth delegated scopes limited to calendar; tokens encrypted at rest."},
+ notify:{x:800,y:160,w:250,h:60,t:"Email / notifications",s:"Invites · reminders · feedback nudges",c:"#ede9fe",roles:["cand","int"],d:"Sends interview invitations, reminders 24 h and 1 h before, and nudges interviewers who have not submitted feedback within 24 h.",data:"notifications",sec:"Templates avoid sensitive assessment details in email bodies."},
+ ai:{x:540,y:300,w:210,h:60,t:"AI orchestration service",s:"Prep plans · question sets · summaries",c:"#ffe4e6",roles:["cand","int","ai"],d:"Builds prompts from the job description, competency model and CV; calls the LLM with a strict JSON schema; validates output; stores prompts, model version and outputs for audit.",data:"ai_runs, prep_plans, question_sets",sec:"PII minimised/pseudonymised before sending; no training on your data; human review before AI text reaches candidates."},
+ llm:{x:800,y:300,w:250,h:60,t:"LLM provider",s:"OpenAI / Azure OpenAI / Claude",c:"#ede9fe",roles:["ai"],d:"Generates preparation plans, tailored question banks and feedback summaries. Chosen with data-processing terms and regional hosting.",data:"none stored by us",sec:"Zero-retention API tier; regional endpoint for data residency."},
+ queue:{x:300,y:300,w:190,h:60,t:"Job queue & workers",s:"Redis + Celery / BullMQ",c:"#ffe4e6",roles:["ai","admin"],d:"Runs slow tasks asynchronously: AI generation, PDF report export, reminder scheduling, analytics refresh. Retries with backoff and dead-letter queue.",data:"job state",sec:"Idempotent jobs keyed by entity id."},
+ db:{x:540,y:440,w:210,h:70,t:"PostgreSQL",s:"Core data · RLS · audit",c:"#dbeafe",roles:["cand","int","admin","ai"],d:"Relational source of truth: candidates, jobs, interviews, scorecards, feedback, calibration sessions. Row-level security per role.",data:"see Schema tab",sec:"Encryption at rest, point-in-time recovery, retention policy for candidate data (e.g. GDPR deletion)."},
+ store:{x:800,y:440,w:250,h:70,t:"Object storage",s:"CVs · recordings · PDF reports",c:"#dbeafe",roles:["cand","admin","ai"],d:"Stores CVs, optional interview recordings/transcripts (with consent) and generated reports.",data:"files referenced by documents table",sec:"Private buckets, signed URLs with short expiry, consent flag required for recordings."},
+ bi:{x:40,y:440,w:200,h:70,t:"Analytics",s:"Funnel · time-to-hire · interviewer stats",c:"#dbeafe",roles:["admin"],d:"Materialised views for hiring funnel, pass rates per stage, interviewer calibration drift and time-to-feedback; optional BI tool on a read replica.",data:"analytics views",sec:"Aggregated views; candidate identifiers hidden for reporting roles."},
+ ats:{x:40,y:160,w:200,h:60,t:"ATS / HRIS (optional)",s:"Sync jobs & candidates",c:"#ede9fe",roles:["admin"],d:"Optional integration to import requisitions and candidates and export hiring decisions.",data:"external ids on jobs, candidates",sec:"Scoped API keys in secrets manager."}
+};
+const E=[
+ ["web","idp","login",["cand","int","admin"]],["web","gw","HTTPS /api",["cand","int","admin"]],["gw","api","",["cand","int","admin"]],
+ ["api","sched","availability, events",["cand","int","admin"]],["api","notify","send",["cand","int"]],["api","queue","enqueue AI / export",["ai","admin","cand"]],
+ ["queue","ai","run job",["ai","cand","int"]],["ai","llm","JSON-schema call",["ai","cand","int"]],["ai","db","store outputs",["ai"]],
+ ["api","db","SQL + RLS",["cand","int","admin"]],["api","store","signed URLs",["cand","admin"]],["db","bi","materialised views",["admin"]],["ats","api","sync",["admin"]]
+];
+const svg=$("#svg");
+function cx(n){return n.x+n.w/2} function cy(n){return n.y+n.h/2}
+function draw(){
+ let s='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#64748b"/></marker></defs>';
+ s+='<text x="40" y="26" class="lane">Clients &amp; identity</text><text x="800" y="26" class="lane">Third-party integrations</text>';
+ E.forEach(([a,b,l,roles],i)=>{const A=C[a],B=C[b];let x1=cx(A),y1=cy(A),x2=cx(B),y2=cy(B);
+  // trim to box edges roughly
+  const dx=x2-x1,dy=y2-y1;const L=Math.hypot(dx,dy);const k1=Math.min(A.w/2/Math.abs(dx||1e-3),A.h/2/Math.abs(dy||1e-3));const k2=Math.min(B.w/2/Math.abs(dx||1e-3),B.h/2/Math.abs(dy||1e-3));
+  x1+=dx*k1;y1+=dy*k1;x2-=dx*k2;y2-=dy*k2;
+  s+=`<g class="edge" data-roles="${roles.join(" ")}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="1.8" marker-end="url(#ar)"/>${l?`<text x="${(x1+x2)/2+4}" y="${(y1+y2)/2-4}" font-size="11" fill="#475569">${l}</text>`:""}</g>`;});
+ for(const [k,n] of Object.entries(C)) s+=`<g class="node" data-k="${k}" data-roles="${n.roles.join(" ")}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="${n.c}" stroke="#334155" stroke-width="1.4"/><text x="${cx(n)}" y="${cy(n)-3}" text-anchor="middle" font-size="14" font-weight="700" fill="#10243e">${n.t}</text><text x="${cx(n)}" y="${cy(n)+15}" text-anchor="middle" font-size="11.5" fill="#475569">${n.s}</text></g>`;
+ svg.innerHTML=s;
+ $$("#svg .node").forEach(g=>g.onclick=()=>showComp(g.dataset.k));
+}
+const roleText={all:"Click a role to highlight only the components and data flows it uses. Click any component for its responsibilities, data touched and security notes.",
+ cand:"Candidate: signs in with a one-time email link, views the schedule, completes AI-guided preparation, uploads CV, gives consent. Sees only their own application and preparation content.",
+ int:"Interviewer: sees assigned interviews, candidate summary, structured question set and scorecard; submits scores and feedback. Cannot see other interviewers' scores until submitted (reduces anchoring).",
+ admin:"Admin / HR: manages jobs, panels, scheduling rules, calibration sessions, analytics, retention and access. Full audit trail.",
+ ai:"AI & async jobs: generation of prep plans, question sets, feedback summaries and PDF reports runs in background workers through the AI orchestration service, never blocking the user."};
+function setRole(r){$$("#roles button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));$("#roleDesc").textContent=roleText[r];
+ $$("#svg .node, #svg .edge").forEach(g=>{const on=r==="all"||g.dataset.roles.split(" ").includes(r);g.classList.toggle("dim",!on)});}
+$$("#roles button").forEach(b=>b.onclick=()=>setRole(b.dataset.r));
+function showComp(k){const n=C[k];$$("#svg .node").forEach(g=>g.classList.toggle("hl",g.dataset.k===k));
+ $("#compTitle").textContent=n.t;$("#compBody").innerHTML=`<p>${n.d}</p><table><tr><th>Data touched</th><td>${n.data}</td></tr><tr><th>Security</th><td>${n.sec}</td></tr><tr><th>Used by</th><td>${n.roles.map(r=>({cand:"Candidate",int:"Interviewer",admin:"Admin / HR",ai:"AI workers"}[r])).join(", ")}</td></tr></table>`;}
+draw();setRole("all");showComp("api");
+
+const RB=[["View own application & schedule","✓","assigned","✓","✓"],["AI preparation plan","own","–","–","✓"],["View candidate CV","own","assigned","✓","✓"],["Submit scorecard & feedback","–","assigned","✓","✓"],["See other interviewers' scores","–","after submit","✓","✓"],["Run calibration session","–","–","✓","✓"],["Analytics dashboards","–","own stats","team","✓"],["Manage users, roles, retention","–","–","–","✓"]];
+$("#rbac tBodies")||($("#rbac tbody").innerHTML=RB.map(r=>"<tr>"+r.map((c,i)=>`<td>${i?`<span class="pill ${c==="✓"?"p-g":c==="–"?"p-s":"p-b"}">${c}</span>`:c}</td>`).join("")+"</tr>").join(""));
+
+const J={
+ "Candidate":[["Apply / be invited","HR creates the application; candidate receives a magic-link invite."],["Consent & CV","Candidate confirms data-processing consent and uploads CV to object storage."],["Schedule","Candidate picks a slot from panel availability; calendar event + video link created."],["AI preparation","Background job builds a prep plan and practice questions from the job's competency model."],["Interview","Structured interview conducted by the panel."],["Outcome","Decision communicated by HR; candidate data follows the retention policy."]],
+ "Interviewer":[["Assignment","Receives interview assignment with candidate summary and question set."],["Prepare","Reviews structured questions and rubric anchors."],["Score","Scores each competency 1–5 with evidence notes; submits recommendation."],["Feedback SLA","Reminder if feedback is not submitted within 24 h."],["Calibration","Joins calibration session; sees panel scores and discusses outliers."]],
+ "Admin / HR":[["Configure job","Defines stages, competency model, rubric weights and panel."],["Schedule","Auto-suggests slots from availability; handles reschedules."],["Monitor","Tracks feedback completion and SLA breaches."],["Calibrate","Runs calibration, flags outlier interviewers."],["Analytics","Funnel, pass rates, time-to-hire, interviewer consistency."],["Govern","Manages roles, audit logs, retention and deletion requests."]]
+};
+$("#jtabs").innerHTML=Object.keys(J).map((k,i)=>`<button data-j="${k}" class="${i?"":"on"}">${k}</button>`).join("");
+function journey(k){$$("#jtabs button").forEach(b=>b.classList.toggle("on",b.dataset.j===k));$("#journey").innerHTML=`<div>${J[k].map((s,i)=>`<div class="jstep"><i>${i+1}</i><div><b>${s[0]}</b><br><span class="small mut">${s[1]}</span></div></div>`).join("")}</div><div><h3>Data flow for this journey</h3><pre>${k==="Candidate"?"Candidate ─▶ Web app ─▶ API gateway ─▶ Core API\n   ├─▶ PostgreSQL (application, consent, schedule)\n   ├─▶ Calendar API (slot booking)\n   ├─▶ Job queue ─▶ AI service ─▶ LLM (prep plan, JSON schema)\n   └─▶ Notifications (invite, reminders)":k==="Interviewer"?"Interviewer ─▶ Web app ─▶ API gateway ─▶ Core API\n   ├─▶ PostgreSQL (assigned interviews, RLS)\n   ├─▶ scorecards + feedback (versioned)\n   └─▶ Notifications (feedback reminders)":"Admin ─▶ Web app ─▶ API gateway ─▶ Core API\n   ├─▶ PostgreSQL (jobs, panels, calibration)\n   ├─▶ Analytics views (read replica)\n   ├─▶ ATS/HRIS sync (optional)\n   └─▶ Audit log"}</pre></div>`}
+$$("#jtabs button").forEach(b=>b.onclick=()=>journey(b.dataset.j));journey("Candidate");
+
+/* ---------- Schema & API ---------- */
+const T={
+ users:{d:"All people who sign in: staff and candidates.",cols:[["id","uuid PK",""],["email","citext UNIQUE","login identifier"],["full_name","text",""],["role","enum","candidate | interviewer | hiring_manager | admin"],["sso_subject","text","OIDC subject for staff"],["is_active","boolean","default true"],["created_at","timestamptz",""]],fk:[]},
+ jobs:{d:"Open positions with their competency model.",cols:[["id","uuid PK",""],["title","text",""],["department","text",""],["seniority","enum","junior | mid | senior | lead"],["competency_model","jsonb","competencies + rubric weights"],["hiring_manager_id","uuid FK → users",""],["status","enum","draft | open | closed"],["external_ats_id","text","optional ATS sync"]],fk:["hiring_manager_id → users.id"]},
+ candidates:{d:"Candidate profile and consent.",cols:[["id","uuid PK",""],["user_id","uuid FK → users","nullable until invite accepted"],["full_name","text",""],["email","citext",""],["cv_document_id","uuid FK → documents",""],["consent_at","timestamptz","data-processing consent"],["retention_until","date","auto-deletion date"]],fk:["user_id → users.id","cv_document_id → documents.id"]},
+ applications:{d:"A candidate applying to a job; drives the pipeline stage.",cols:[["id","uuid PK",""],["candidate_id","uuid FK → candidates",""],["job_id","uuid FK → jobs",""],["stage","enum","applied | screening | interview | calibration | offer | rejected"],["source","text",""],["created_at","timestamptz",""]],fk:["candidate_id → candidates.id","job_id → jobs.id"]},
+ interviews:{d:"Scheduled interview rounds.",cols:[["id","uuid PK",""],["application_id","uuid FK → applications",""],["round","smallint","1..n"],["type","enum","screening | technical | behavioural | panel"],["starts_at","timestamptz",""],["ends_at","timestamptz",""],["calendar_event_id","text",""],["video_url","text",""],["status","enum","scheduled | completed | cancelled | no_show"]],fk:["application_id → applications.id"]},
+ interview_panel:{d:"Interviewers assigned to an interview.",cols:[["interview_id","uuid FK → interviews","PK part"],["interviewer_id","uuid FK → users","PK part"],["is_lead","boolean",""],["feedback_due_at","timestamptz","SLA"]],fk:["interview_id → interviews.id","interviewer_id → users.id"]},
+ prep_plans:{d:"AI-generated preparation plan per application.",cols:[["id","uuid PK",""],["application_id","uuid FK → applications",""],["ai_run_id","uuid FK → ai_runs",""],["content","jsonb","topics, questions, tips"],["visible_to_candidate","boolean","after review"],["created_at","timestamptz",""]],fk:["application_id → applications.id","ai_run_id → ai_runs.id"]},
+ question_sets:{d:"Structured question bank per job and round.",cols:[["id","uuid PK",""],["job_id","uuid FK → jobs",""],["round_type","enum",""],["questions","jsonb","question, competency, follow-ups"],["generated_by_ai","boolean",""],["approved_by","uuid FK → users",""]],fk:["job_id → jobs.id","approved_by → users.id"]},
+ rubrics:{d:"Scoring rubric with behavioural anchors.",cols:[["id","uuid PK",""],["job_id","uuid FK → jobs",""],["competency","text",""],["weight","numeric(4,2)","sums to 1 per job"],["anchors","jsonb","description for scores 1–5"]],fk:["job_id → jobs.id"]},
+ scorecards:{d:"One scorecard per interviewer per interview.",cols:[["id","uuid PK",""],["interview_id","uuid FK → interviews",""],["interviewer_id","uuid FK → users",""],["recommendation","enum","strong_hire | hire | no_hire | strong_no_hire"],["weighted_score","numeric(4,2)","computed"],["submitted_at","timestamptz","null = draft"],["UNIQUE","(interview_id, interviewer_id)",""]],fk:["interview_id → interviews.id","interviewer_id → users.id"]},
+ scores:{d:"Score per competency within a scorecard.",cols:[["scorecard_id","uuid FK → scorecards","PK part"],["rubric_id","uuid FK → rubrics","PK part"],["score","smallint","CHECK 1..5"],["evidence","text","interviewer notes"]],fk:["scorecard_id → scorecards.id","rubric_id → rubrics.id"]},
+ feedback:{d:"Narrative feedback and summaries.",cols:[["id","uuid PK",""],["interview_id","uuid FK → interviews",""],["author_id","uuid FK → users",""],["summary","text",""],["ai_summary_run_id","uuid FK → ai_runs","optional AI draft"],["created_at","timestamptz",""]],fk:["interview_id → interviews.id","author_id → users.id"]},
+ calibration_sessions:{d:"Panel calibration before decision.",cols:[["id","uuid PK",""],["job_id","uuid FK → jobs",""],["scheduled_at","timestamptz",""],["facilitator_id","uuid FK → users",""],["decisions","jsonb","per application outcome + notes"],["status","enum","planned | done"]],fk:["job_id → jobs.id","facilitator_id → users.id"]},
+ ai_runs:{d:"Audit of every AI call.",cols:[["id","uuid PK",""],["purpose","enum","prep_plan | questions | feedback_summary | report_wording"],["model","text",""],["prompt_hash","text",""],["input_tokens","int",""],["output_tokens","int",""],["latency_ms","int",""],["status","enum","ok | invalid_json | error"],["created_at","timestamptz",""]],fk:[]},
+ documents:{d:"Files in object storage.",cols:[["id","uuid PK",""],["owner_candidate_id","uuid FK → candidates",""],["kind","enum","cv | recording | transcript | report"],["storage_key","text",""],["consent_recording","boolean",""],["created_at","timestamptz",""]],fk:["owner_candidate_id → candidates.id"]},
+ notifications:{d:"Outbound messages and delivery status.",cols:[["id","uuid PK",""],["user_id","uuid FK → users",""],["channel","enum","email | in_app"],["template","text",""],["send_at","timestamptz",""],["status","enum","queued | sent | failed"]],fk:["user_id → users.id"]},
+ audit_log:{d:"Who accessed or changed candidate data.",cols:[["id","bigserial PK",""],["actor_id","uuid FK → users",""],["action","text",""],["entity","text",""],["entity_id","uuid",""],["ip","inet",""],["at","timestamptz",""]],fk:["actor_id → users.id"]}
+};
+const API=[
+ ["POST","/auth/magic-link","Send one-time sign-in link to candidate",["users","notifications"]],
+ ["GET","/me","Current user, role and scopes",["users"]],
+ ["GET","/jobs","List jobs (HR, hiring managers)",["jobs"]],
+ ["POST","/jobs","Create job with competency model",["jobs","rubrics"]],
+ ["GET","/jobs/{id}/rubrics","Rubric and weights for a job",["rubrics","jobs"]],
+ ["POST","/candidates","Create candidate, record consent",["candidates","users"]],
+ ["POST","/candidates/{id}/documents","Upload CV (signed upload URL)",["documents","candidates"]],
+ ["GET","/applications?job_id=","Pipeline by job and stage",["applications","candidates","jobs"]],
+ ["PATCH","/applications/{id}/stage","Move application to next stage",["applications","audit_log"]],
+ ["GET","/interviews?from=&to=","Calendar view of interviews",["interviews","interview_panel"]],
+ ["POST","/interviews","Schedule interview, create calendar event",["interviews","interview_panel","notifications"]],
+ ["PATCH","/interviews/{id}","Reschedule / cancel",["interviews","notifications"]],
+ ["POST","/applications/{id}/prep-plan","Queue AI preparation plan",["prep_plans","ai_runs"]],
+ ["GET","/applications/{id}/prep-plan","Candidate reads approved prep plan",["prep_plans"]],
+ ["POST","/jobs/{id}/question-sets:generate","AI question set draft for review",["question_sets","ai_runs"]],
+ ["GET","/interviews/{id}/scorecard","Interviewer's own scorecard",["scorecards","scores","rubrics"]],
+ ["PUT","/interviews/{id}/scorecard","Save draft scores",["scorecards","scores"]],
+ ["POST","/interviews/{id}/scorecard:submit","Submit scorecard, lock scores",["scorecards","audit_log"]],
+ ["POST","/interviews/{id}/feedback","Add narrative feedback",["feedback"]],
+ ["GET","/applications/{id}/calibration","Panel scores vs median",["scorecards","scores","calibration_sessions"]],
+ ["POST","/calibration-sessions","Create calibration session",["calibration_sessions"]],
+ ["GET","/analytics/funnel?job_id=","Funnel and pass rates",["applications","interviews"]],
+ ["GET","/analytics/interviewers","Feedback SLA and calibration drift",["scorecards","interview_panel"]],
+ ["GET","/audit-log?entity=","Audit trail (admin)",["audit_log"]],
+ ["DELETE","/candidates/{id}","GDPR erasure / retention",["candidates","documents","audit_log"]]
+];
+let curT="interviews";
+$("#tbls").innerHTML=Object.keys(T).map(k=>`<span class="tbl" data-k="${k}">${k}</span>`).join("");
+function showEx(i){const [v,p,d]=API[i];const body=v==="GET"||v==="DELETE"?"":`\nContent-Type: application/json\n\n`+(p.includes("scorecard")?JSON.stringify({scores:[{competency:"problem_solving",score:4,evidence:"Walked through trade-offs clearly"}],recommendation:"hire"},null,1):p.includes("interviews")&&v==="POST"?JSON.stringify({application_id:"a1f…",round:2,type:"technical",starts_at:"2027-01-12T10:00:00+05:30",panel:["u_31","u_44"]},null,1):JSON.stringify({example:"request body"},null,1));
+ $("#ex").textContent=`${v} /api/v1${p}\nAuthorization: Bearer <jwt>${body}\n\n← 200 OK\n`+JSON.stringify(p.includes("scorecard")?{id:"sc_91",weighted_score:3.85,submitted_at:null}:{id:"…",status:"ok"},null,1);}
+function selT(k){curT=k;const t=T[k];$$("#tbls .tbl").forEach(x=>x.classList.toggle("on",x.dataset.k===k));
+ $("#tblTitle").textContent="Table · "+k;$("#tblDesc").textContent=t.d;
+ $("#cols").innerHTML="<thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody>"+t.cols.map(c=>`<tr><td class="ep">${c[0]}</td><td class="ep">${c[1]}</td><td class="small">${c[2]}</td></tr>`).join("")+"</tbody>";
+ const rel=[...t.fk.map(f=>k+" . "+f),...Object.entries(T).filter(([o,v])=>o!==k&&v.fk.some(f=>f.includes("→ "+k))).map(([o,v])=>o+" references "+k)];
+ $("#rels").innerHTML=rel.length?rel.map(r=>"• <span class='ep'>"+r+"</span>").join("<br>"):"<span class='mut'>No foreign keys.</span>";
+ const eps=API.map((a,i)=>[...a,i]).filter(a=>a[3].includes(k));
+ $("#eps").innerHTML="<tbody>"+(eps.map(a=>`<tr class="row" data-i="${a[4]}"><td><span class="verb v-${a[0]}">${a[0]}</span><span class="ep">${a[1]}</span></td><td class="small">${a[2]}</td></tr>`).join("")||"<tr><td class='mut'>Internal table.</td></tr>")+"</tbody>";
+ $$("#eps tr.row").forEach(r=>r.onclick=()=>showEx(+r.dataset.i)); if(eps.length)showEx(eps[0][4]);}
+$$("#tbls .tbl").forEach(x=>x.onclick=()=>selT(x.dataset.k));selT(curT);
+$("#allapi").innerHTML="<thead><tr><th>Endpoint</th><th>Purpose</th><th>Tables</th></tr></thead><tbody>"+API.map((a,i)=>`<tr class="row" data-i="${i}"><td><span class="verb v-${a[0]}">${a[0]}</span><span class="ep">${a[1]}</span></td><td class="small">${a[2]}</td><td class="small ep">${a[3].join(", ")}</td></tr>`).join("")+"</tbody>";
+$$("#allapi tr.row").forEach(r=>r.onclick=()=>{const a=API[+r.dataset.i];selT(a[3][0]);showEx(+r.dataset.i);$("#s-db").scrollIntoView({behavior:"smooth"})});
+function dl(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
+$("#dlsql").onclick=()=>{let s="-- AI Interview Platform · proposed PostgreSQL schema (draft for architecture document)\ncreate extension if not exists citext;\n\n";for(const [k,t] of Object.entries(T)){s+=`create table ${k} (\n`+t.cols.map(c=>"  "+c[0].padEnd(22)+c[1].replace(/ PK| FK[^,]*/g,"").toLowerCase()+(c[2]?"  -- "+c[2]:"")).join(",\n")+"\n);\n";if(t.fk.length)s+="-- "+t.fk.join("; ")+"\n";s+="\n"}dl("ai_interview_platform_schema_DRAFT.sql",s,"text/sql")};
+
+/* ---------- AI prep & rubric ---------- */
+const ROLES={
+ "Backend Engineer":{cv:"5 years building REST APIs in Python and Node.js. Led migration of a monolith to services. PostgreSQL, Redis, Docker, some AWS. Mentored 2 juniors.",comp:[["System design",0.30],["Coding & problem solving",0.25],["Databases & data modelling",0.20],["Ownership & delivery",0.15],["Communication",0.10]],
+  q:["Design a URL shortener that handles 10k writes/s. What would you shard on?","How did you decide service boundaries during the monolith migration?","Write a query to find the top 3 customers by revenue per month.","Tell me about a production incident you owned end to end."]},
+ "Product Manager":{cv:"4 years as PM in a B2B SaaS company. Ran discovery interviews, prioritised roadmap with RICE, launched analytics module adopted by 60% of accounts.",comp:[["Product sense",0.30],["Prioritisation & strategy",0.25],["Data & metrics",0.20],["Stakeholder management",0.15],["Communication",0.10]],
+  q:["How would you improve onboarding for our HR product?","Tell me about a feature you decided NOT to build.","Which metric would you track for interview feedback quality, and why?","Describe a conflict with engineering and how you resolved it."]},
+ "Sales Executive":{cv:"3 years in B2B inside sales, SaaS. Consistently at 110% of quota. Uses CRM hygiene and consultative discovery. Experience with mid-market accounts in India.",comp:[["Discovery & needs analysis",0.30],["Pipeline discipline",0.20],["Negotiation & closing",0.25],["Resilience",0.15],["Communication",0.10]],
+  q:["Walk me through your discovery questions on a first call.","Tell me about a deal you lost and what you learned.","How do you prioritise your pipeline each week?", "Role-play: the prospect says 'your price is too high'."]}
+};
+$("#role").innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join("");
+function loadRole(){const r=$("#role").value;$("#cv").value=ROLES[r].cv;$("#prep").innerHTML="";renderRubric()}
+$("#role").onchange=loadRole;
+$("#gen").onclick=()=>{const r=$("#role").value,s=$("#sen").value,R=ROLES[r];
+ $("#prep").innerHTML=`<div class="small mut">Simulated AI output · JSON-schema validated · model tier: cost-optimised</div><h3>Focus areas for ${s} ${r}</h3>`+R.comp.slice(0,3).map(c=>`<div class="q"><b>${c[0]}</b> — prepare 2 STAR stories; expect depth matching ${s.toLowerCase()} level.</div>`).join("")+`<h3>Likely questions</h3>`+R.q.map(q=>`<div class="q">${q}</div>`).join("")+`<h3>Preparation checklist</h3><ul class="small"><li>Review the job description and map each competency to one experience.</li><li>Practise one system / case answer out loud (10 min).</li><li>Prepare 3 questions to ask the panel.</li><li>Test camera, microphone and link 15 min before.</li></ul><pre>{\n "role": "${r}",\n "seniority": "${s}",\n "competencies": ${JSON.stringify(R.comp.map(c=>c[0]))},\n "questions": ${R.q.length},\n "validated": true\n}</pre>`};
+const ANCH={1:"No evidence / major gaps",2:"Below expectations",3:"Meets expectations",4:"Above expectations",5:"Exceptional"};
+let scores=[];
+function renderRubric(){const R=ROLES[$("#role").value];scores=R.comp.map(()=>3);
+ $("#rubric").innerHTML=R.comp.map((c,i)=>`<div class="crit"><div><b>${c[0]}</b><br><span class="small mut">weight ${Math.round(c[1]*100)}%</span></div><input type="range" min="1" max="5" step="1" value="3" data-i="${i}"><b id="sv${i}" style="text-align:right">3</b></div><div class="small mut" id="an${i}" style="margin:-4px 0 6px 178px">${ANCH[3]}</div>`).join("");
+ $$("#rubric input").forEach(x=>x.oninput=()=>{const i=+x.dataset.i;scores[i]=+x.value;$("#sv"+i).textContent=x.value;$("#an"+i).textContent=ANCH[x.value];calc()});calc()}
+function calc(){const R=ROLES[$("#role").value];const w=R.comp.reduce((a,c,i)=>a+c[1]*scores[i],0);$("#wscore").textContent=w.toFixed(2)+" / 5";
+ const rec=$("#rec").value;const implied=w>=4.3?"Strong hire":w>=3.4?"Hire":w>=2.4?"No hire":"Strong no hire";
+ const mismatch=implied!==rec;
+ $("#calib").innerHTML=`<div class="small mut">Score implies</div><span class="pill ${implied.includes("hire")&&!implied.includes("no")?"p-g":"p-r"}">${implied}</span>${mismatch?`<div class="small" style="color:#b45309;margin-top:4px">⚠ Recommendation "${rec}" differs from the weighted score — flag for calibration.</div>`:'<div class="small mut" style="margin-top:4px">Consistent with recommendation.</div>'}`;
+ renderCal(w)}
+$("#rec").onchange=calc;
+const PANEL=[["Interviewer A",[4,4,3,4,4]],["Interviewer B",[3,4,4,3,4]],["Interviewer C",[2,2,3,2,3]]];
+function renderCal(mine){const R=ROLES[$("#role").value];
+ const rows=PANEL.map(([n,s])=>[n,s.map((v,i)=>Math.min(5,Math.max(1,v))),R.comp.reduce((a,c,i)=>a+c[1]*Math.min(5,Math.max(1,s[i])),0)]);
+ rows.push(["You (this scorecard)",scores,mine]);
+ const sorted=rows.map(r=>r[2]).slice().sort((a,b)=>a-b);const med=(sorted[1]+sorted[2])/2;
+ $("#caltbl").innerHTML="<thead><tr><th>Panel member</th>"+R.comp.map(c=>`<th>${c[0]}</th>`).join("")+"<th>Weighted</th><th>vs median</th></tr></thead><tbody>"+rows.map(r=>{const d=r[2]-med;return `<tr><td>${r[0]}</td>${r[1].map(v=>`<td>${v}</td>`).join("")}<td><b>${r[2].toFixed(2)}</b></td><td><span class="pill ${Math.abs(d)>=0.8?"p-r":Math.abs(d)>=0.4?"p-y":"p-g"}">${d>=0?"+":""}${d.toFixed(2)}</span></td></tr>`}).join("")+"</tbody>";
+ const out=rows.filter(r=>Math.abs(r[2]-med)>=0.8).map(r=>r[0]);
+ $("#calnote").textContent=out.length?"Outliers (|difference| ≥ 0.8): "+out.join(", ")+". Discuss evidence for each competency before the decision.":"No strong outliers in this panel.";}
+loadRole();
+
+/* ---------- Stack & cost ---------- */
+$("#stack").innerHTML="<thead><tr><th>Layer</th><th>Recommendation</th><th>Why</th></tr></thead><tbody>"+[
+ ["Frontend","React + TypeScript, component library","Role-based routes, fast iteration, large talent pool"],
+ ["Backend API","Python FastAPI (or Node.js NestJS)","Typed schemas, OpenAPI docs generated automatically, async I/O for AI calls"],
+ ["Database","PostgreSQL (managed)","Relational integrity for scheduling and scoring, JSONB for rubrics, row-level security"],
+ ["Async jobs","Redis + Celery / BullMQ","AI generation, reminders, PDF exports with retries"],
+ ["AI","LLM via JSON-schema / structured outputs","Predictable prep plans and summaries, validated before storage"],
+ ["Identity","OIDC SSO for staff, magic links for candidates","Enterprise security without candidate passwords"],
+ ["Integrations","Google Calendar / Microsoft Graph","Availability, events and video links"],
+ ["Storage","S3-compatible object storage","CVs, recordings (with consent), reports"],
+ ["Hosting","Containers on managed cloud (or company VMs)","Scales horizontally; fits in-house policy"],
+ ["Observability","OpenTelemetry + logs + audit log","Trace AI latency, failures and data access"]
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")+"</tbody>";
+$("#sec").innerHTML=["RBAC in the API plus PostgreSQL row-level security","Encryption in transit (TLS) and at rest; secrets in a secrets manager","Audit log of access to candidate data; retention and deletion workflow","PII minimisation before LLM calls; no training on company data","Stateless API scaled horizontally; read replica for analytics","Daily backups with point-in-time recovery; documented restore test"].map(x=>"<li>"+x+"</li>").join("");
+function cost(){const n=+$("#iv").value;$("#ivn").textContent=n.toLocaleString("en-IN");const dep=$("#dep").value,tier=$("#tier").value;
+ const aiPer=tier==="mini"?0.03:0.15;const aiCalls=n*4; // prep plan, question set, feedback summary, report
+ const rows=[];
+ if(dep==="managed"){rows.push(["App hosting (2 containers, autoscaling)",n>1500?180:60],["Managed PostgreSQL + backups",n>1500?190:55],["Redis (queue/cache)",15],["Object storage + bandwidth",Math.max(3,n*0.01)],["Email notifications",Math.max(0,n*3*0.0004*1000/1000)],["Monitoring / logs",n>1500?60:20]);}
+ else{rows.push(["Servers / VMs already owned (estimate of extra capacity)",n>1500?80:25],["PostgreSQL self-managed backups (storage)",8],["Redis (on VM)",0],["Object storage / NAS",5],["Email (existing relay)",2],["Monitoring (open source)",0]);}
+ rows.push([`AI usage (${aiCalls.toLocaleString("en-IN")} calls × $${aiPer.toFixed(2)})`,aiCalls*aiPer]);
+ const tot=rows.reduce((a,r)=>a+r[1],0);
+ $("#cost").innerHTML="<thead><tr><th>Item</th><th style='text-align:right'>USD / month</th></tr></thead><tbody>"+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1].toFixed(0)}</td></tr>`).join("")+`<tr><td><b>Total (indicative)</b></td><td class="n"><b>$${tot.toFixed(0)}</b></td></tr><tr><td class="small mut">Per interview</td><td class="n small">$${(tot/n).toFixed(2)}</td></tr></tbody>`;}
+["#iv","#dep","#tier"].forEach(s=>$(s).oninput=cost);cost();
+$("#deliv").innerHTML=[["Day 1","Workflow & journeys","End-to-end workflows and user journeys for candidate, interviewer and admin."],["Day 2","Architecture","High-level and low-level architecture, integration architecture, data-flow diagrams."],["Day 3","Data & API","Database architecture, ERD, schema draft and API catalogue."],["Day 4","AI, security, deployment","AI workflows, RBAC, security, scalability and deployment framework."],["Day 5","Stack & handover","Recommended stack, cost estimate, consolidated technical documentation and review notes."]].map(d=>`<div class="em"><div class="d">${d[0]}</div><b>${d[1]}</b><div class="small mut">${d[2]}</div></div>`).join("");
+</script></body></html>

@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Home Tutoring · WhatsApp Automation Test-Flow Simulator · Demo by Pedro Carvalho</title>
+<style>:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--wa:#25d366;--acc2:#f59e0b;--line:#e2e8f0;--red:#dc2626}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}.badge{background:var(--acc2);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:30px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:28px;margin:0 0 8px}.hero p{max-width:820px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}.grid{display:grid;gap:16px}.g3{grid-template-columns:330px 1fr 340px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g3,.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}label{display:block;font-size:12.5px;font-weight:600;margin:9px 0 3px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#fff}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13.5px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--acc2)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.phone{background:#e5ddd5;border-radius:18px;border:8px solid #1f2937;min-height:430px;display:flex;flex-direction:column;overflow:hidden}.phone .bar{background:#075e54;color:#fff;padding:9px 12px;font-weight:700;font-size:13px}.phone .msgs{padding:10px;flex:1;overflow:auto;max-height:470px}.m{background:#fff;border-radius:8px;padding:7px 9px;margin:6px 0;max-width:86%;font-size:13px;box-shadow:0 1px 1px #0001;white-space:pre-line}.m.me{background:#dcf8c6;margin-left:auto}.m .tag{font-size:10.5px;color:#64748b;display:block;margin-top:3px}.qb{display:flex;flex-direction:column;gap:4px;margin-top:6px}.qb button{background:#fff;color:#0b7dda;border:1px solid #dbe3ea;padding:6px;font-size:12.5px}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.bar2{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{font-size:22px;display:block}
+.seq{display:flex;gap:10px;flex-wrap:wrap}.em{flex:1 1 210px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdfd}.em .d{font-size:11.5px;font-weight:800;color:var(--acc);text-transform:uppercase}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+.tabs.main button{font-size:14px;padding:10px 14px}
+.composer{display:flex;gap:6px;padding:8px;background:#f0f0f0}.composer input{flex:1}.composer button{padding:7px 10px}
+.mig{display:grid;grid-template-columns:1fr 40px 1fr;gap:6px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.pdf{background:#fff;border:1px solid #cbd5e1;box-shadow:0 4px 18px #0002;padding:26px 28px;border-radius:4px;max-width:640px;margin:0 auto;font-size:13px}
+.pdf .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f766e;padding-bottom:8px;margin-bottom:12px}
+.pdf .logo{font-weight:800;color:#0f766e;font-size:18px}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.kgrid div{background:#f8fafc;border-radius:8px;padding:8px}.kgrid b{display:block;font-size:18px}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}@media(max-width:1000px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.col{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:120px}.col h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;color:var(--mut)}
+.lead{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:12.5px}
+.sc{font-weight:800}
+</style></head><body>
+<header class="top"><div><b>Managed Home Tutoring · WhatsApp Automation</b> <small>· n8n · WhatsApp Business Cloud API · Google Sheets → Supabase · parent reports · tutor scorecards · leads</small></div><span class="badge">DEMO · SAMPLE DATA</span></header>
+<section class="hero"><div class="in"><h1>Test-Flow Simulator &amp; Operations Dashboard</h1><p>A working prototype of the paid test flow: class reminder with <b>Start class</b> button, tap time saved, parent alert; plus the handling of a tutor with three open classes who sends a text. Also shows the Sheets → Supabase data model, the branded parent PDF summary and the tutor scorecard with the lead pipeline.</p>
+<div class="flow"><span>Scheduling &amp; reminders</span><span>Start / End class</span><span>Parent summaries</span><span>Weekly &amp; monthly reports</span><span>Tutor scorecards</span><span>Lead pipeline</span></div></div></section>
+<main>
+<div class="tabs main" id="mtabs">
+ <button data-t="flow" class="on">1 · WhatsApp test flow</button>
+ <button data-t="data">2 · Sheets → Supabase map</button>
+ <button data-t="pdf">3 · Parent PDF summary</button>
+ <button data-t="dash">4 · Scorecard &amp; lead pipeline</button>
+</div>
+
+<section id="s-flow">
+<div class="grid" style="grid-template-columns:360px 1fr 380px">
+ <div class="card"><h2>Tutor's WhatsApp</h2>
+  <div class="phone"><div class="bar">Home Guru Tutors · Business</div><div class="msgs" id="chat"></div>
+   <div class="composer"><input id="txt" placeholder="Tutor types a message…"><button id="send">Send</button></div></div>
+  <h3>Simulate</h3>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button id="remind">⏰ Send class reminder (T-30 min)</button><button class="alt" id="freetext">Tutor texts “started”</button><button class="alt" id="dup">Tutor taps Start twice</button><button class="alt" id="reset">Reset</button></div>
+  <label>Open classes for this tutor right now</label><select id="nopen"><option value="3" selected>3 open classes (Aarav, Diya, Kabir)</option><option value="1">1 open class (Aarav)</option></select>
+  <p class="small mut">Try: send the reminder, tap <b>Start class</b>; or send the reminder and type “started” instead of tapping.</p>
+ </div>
+ <div class="card"><h2>Parent's WhatsApp</h2>
+  <div class="phone"><div class="bar">Home Guru Tutors · Business</div><div class="msgs" id="parent"></div></div>
+  <h3>Class form after End class</h3><div id="formbox" class="small mut">Shown to the tutor after tapping End class.</div>
+ </div>
+ <div class="card"><h2>n8n execution log</h2><pre id="log" style="max-height:380px">// waiting for trigger</pre>
+  <h3>Class records (Sheet tab “class_events”)</h3><div style="max-height:220px;overflow:auto"><table id="sheet"></table></div>
+  <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button id="dln8n">⬇ n8n workflow JSON</button><button class="alt" id="dlcsv">⬇ Sheet CSV</button></div>
+ </div>
+</div>
+<div class="grid g2">
+ <div class="card"><h2>Your test question: tutor with three open classes sends a text</h2>
+  <ol class="small">
+   <li>Every button payload carries the <b>class_id</b> and action (e.g. <span class="pill p-s">start:CLS-1042</span>), so a tap is never ambiguous.</li>
+   <li>Free text is matched to the tutor's <b>conversation state</b>. If exactly one class is inside its window (15 min before start to 15 min after end) and no other class is open, it attaches there.</li>
+   <li>Otherwise the tutor receives an interactive list: “Which class do you mean?” with student name + time; each row carries its class_id. The text is kept as a note.</li>
+   <li>If the tutor does not pick within 10 min, a reminder is sent; if still nothing, the coordinator gets an alert.</li>
+   <li><b>Duplicate taps</b>: events are written with a unique key (class_id + event_type). A second Start returns “already started at 16:02” and does not create a new row.</li>
+   <li><b>24-hour window</b>: reminders outside the window use approved utility templates; replies inside the window can be free-form.</li>
+  </ol></div>
+ <div class="card"><h2>Test-flow workflow (n8n)</h2><div id="wf" class="seq"></div>
+  <p class="small mut">The downloadable JSON imports directly into n8n. WhatsApp Cloud API nodes use your Meta credentials; the Sheet node writes to the “class_events” tab.</p></div>
+</div>
+</section>
+
+<section id="s-data" hidden>
+<div class="grid g2">
+ <div class="card"><h2>Migration map: Google Sheets → Supabase (PostgreSQL)</h2>
+  <p class="small mut">Phase 1 keeps Google Sheets as the database, but every workflow reads and writes through one n8n data layer with the same column names as the future tables. Moving to Supabase then becomes a data copy plus switching the data-layer nodes.</p>
+  <div id="mig"></div></div>
+ <div class="card"><h2>Supabase schema (target)</h2><pre id="sql" style="max-height:520px"></pre><button id="dlsql" style="margin-top:8px">⬇ supabase_schema.sql</button>
+  <h3>Children's data protection</h3><ul class="small"><li>Row-level security: coordinators see their tutors; parents see only their children via a parent portal token.</li><li>Phone numbers stored, never in logs; exports restricted to admin role.</li><li>Daily backups (Supabase PITR on paid tier, or nightly export while on Sheets).</li><li>Retention rule for leads not converted after 12 months.</li></ul></div>
+</div>
+</section>
+
+<section id="s-pdf" hidden>
+<div class="grid" style="grid-template-columns:320px 1fr">
+ <div class="card"><h2>Report settings</h2>
+  <label>Student</label><select id="stu"></select>
+  <label>Period</label><select id="per"><option value="w">Weekly</option><option value="m" selected>Monthly</option></select>
+  <label><input type="checkbox" id="ai" style="width:auto"> AI-assisted wording of tutor comments (optional)</label>
+  <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap"><button id="dlpdf">🖨 Download / print PDF</button><button class="alt" id="sendpdf">Send on WhatsApp (simulate)</button></div>
+  <div id="pdfstate" class="small" style="margin-top:8px"></div>
+  <h3>At-risk rule</h3><p class="small mut">A report is held for coordinator review when attendance &lt; 80%, average parent rating &lt; 3.5, or test trend is negative. Held reports are not sent automatically.</p>
+ </div>
+ <div><div class="pdf" id="pdf"></div></div>
+</div>
+</section>
+
+<section id="s-dash" hidden>
+<div class="kpis" id="kpis"></div>
+<div class="card" style="margin-top:16px"><h2>Monthly tutor scorecard</h2>
+ <p class="small mut">Score = 25% punctuality + 20% lesson-plan coverage + 15% homework + 25% parent rating + 15% test gains. Tutors under 70 are flagged for coordinator review.</p>
+ <table id="score"></table></div>
+<div class="grid g2">
+ <div class="card"><h2>Flags for unusual patterns</h2><ul class="small" id="flags"></ul>
+  <h3>Weekly parent ratings · low-rating alert</h3><table id="ratings"></table></div>
+ <div class="card"><h2>Source-wise conversion</h2><table id="src"></table></div>
+</div>
+<div class="card"><h2>Lead pipeline</h2><p class="small mut">Leads from Google Ads forms, website and WhatsApp click-to-chat. Use the arrows to move a lead; converted leads create the student record for tutor matching.</p><div class="pipe" id="pipe"></div><div id="conv" class="small" style="margin-top:8px"></div></div>
+</section>
+</main>
+<footer>Demo built by Pedro Carvalho · Day in Portugal. All tutors, students, parents, classes, ratings and leads are invented sample data. WhatsApp, n8n and Google Sheets behaviour is simulated in the browser; nothing is sent to WhatsApp or stored in a real database.</footer>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$("#mtabs button").forEach(b=>b.onclick=()=>{$$("#mtabs button").forEach(x=>x.classList.toggle("on",x===b));["flow","data","pdf","dash"].forEach(t=>$("#s-"+t).hidden=t!==b.dataset.t)});
+function dl(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ---------- Flow simulator ---------- */
+const CLASSES=[{id:"CLS-1042",student:"Aarav",subject:"Maths · Class 8",time:"16:00–17:00",parent:"Parent of Aarav"},{id:"CLS-1043",student:"Diya",subject:"Science · Class 7",time:"17:15–18:15",parent:"Parent of Diya"},{id:"CLS-1044",student:"Kabir",subject:"Maths · Class 10",time:"18:30–19:30",parent:"Parent of Kabir"}];
+let clock=15*60+30, rows=[], state={}, tutorName="Tutor: Neha S.";
+const fmt=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function tick(d=1){clock+=d;return fmt(clock)}
+function log(s){const l=$("#log");if(l.textContent.startsWith("//"))l.textContent="";l.textContent+="["+fmt(clock)+"] "+s+"\n";l.scrollTop=l.scrollHeight}
+function msg(who,text,buttons,tag){const box=$(who==="t"?"#chat":"#parent");const d=document.createElement("div");d.className="m"+(who==="t"&&tag==="me"?" me":"")+(who==="p"&&tag==="me"?" me":"");
+ d.innerHTML=esc(text)+(tag&&tag!=="me"?'<span class="tag">'+esc(tag)+'</span>':'')+'<span class="tag">'+fmt(clock)+'</span>';
+ if(buttons){const q=document.createElement("div");q.className="qb";buttons.forEach(b=>{const x=document.createElement("button");x.textContent=b.label;x.onclick=()=>b.fn();q.appendChild(x)});d.appendChild(q)}
+ box.appendChild(d);box.scrollTop=box.scrollHeight}
+function openClasses(){return CLASSES.slice(0,+$("#nopen").value)}
+function sheet(){$("#sheet").innerHTML="<thead><tr><th>class_id</th><th>event</th><th>time</th><th>source</th></tr></thead><tbody>"+(rows.map(r=>`<tr><td>${r.id}</td><td>${r.ev}</td><td>${r.t}</td><td class="small">${r.src}</td></tr>`).join("")||"<tr><td colspan=4 class='mut'>No events yet</td></tr>")+"</tbody>"}
+function record(id,ev,src){if(rows.some(r=>r.id===id&&r.ev===ev)){log(`Idempotency check: ${id}+${ev} already exists → duplicate ignored`);return false}const t=tick();rows.push({id,ev,t,src});sheet();log(`Google Sheets → append class_events {${id}, ${ev}, ${t}, ${src}}`);return true}
+function startClass(id,src){const c=CLASSES.find(x=>x.id===id);if(!record(id,"start",src)){msg("t","Class "+c.student+" ("+id+") was already started at "+rows.find(r=>r.id===id&&r.ev==="start").t+". No change made.","","");return}
+ state[id]="started";msg("t","✅ "+c.student+" · "+id+" started at "+fmt(clock)+". Tap End class when finished.",[{label:"⏹ End class · "+c.student,fn:()=>endClass(id)}]);
+ log("WhatsApp Cloud API → parent alert (session message, template fallback)");setTimeout(()=>{msg("p","📚 "+c.student+"'s "+c.subject.split(" · ")[0]+" class ("+id+") started at "+fmt(clock)+" with "+tutorName.replace("Tutor: ","")+".","","");},300)}
+function endClass(id){const c=CLASSES.find(x=>x.id===id);if(!record(id,"end","button end:"+id)){msg("t","Class "+c.student+" already ended.");return}
+ state[id]="ended";msg("t","⏹ "+c.student+" · "+id+" ended at "+fmt(clock)+". Please fill the short class form.");
+ $("#formbox").innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:10px"><b>Class form · ${id} · ${c.student}</b><label>Topic (from lesson plan)</label><select id="topic">${(c.subject.startsWith("Science")?["Light: reflection","States of matter"]:["Linear equations – word problems","Fractions – revision"]).map(x=>"<option>"+x+"</option>").join("")}</select><label>Homework given</label><select id="hw"><option>Yes – exercise 4.2</option><option>No</option></select><label>Understanding</label><select id="und"><option>Good</option><option>Needs practice</option><option>Excellent</option></select><div style="margin-top:8px"><button id="submitform">Submit form</button></div></div>`;
+ $("#submitform").onclick=()=>{const t=tick();rows.push({id,ev:"form_submitted",t,src:"WhatsApp Flow / form"});sheet();log("Form saved for "+id+": topic, homework, understanding");
+  msg("t","Thanks! Form for "+c.student+" saved.");
+  msg("p","📝 Class summary · "+c.student+" · "+id+"\nTopic: "+$("#topic").value+"\nHomework: "+$("#hw").value+"\nUnderstanding: "+$("#und").value+"\nDuration: on schedule. Reply RATE to rate today's class.","","");
+  log("Parent summary sent; weekly rating request scheduled (Friday)");$("#formbox").innerHTML='<span class="pill p-g">Form submitted · parent summary sent</span>'};}
+function remind(){const c=CLASSES[0];log("Cron T-30 → lookup today's classes → build template class_reminder_tutor");
+ msg("t","⏰ Reminder: "+c.subject+" with "+c.student+" at "+c.time+" today.\nClass ID: "+c.id+"\nTap Start class when you begin.","", "utility template · class_reminder_tutor");
+ const oc=openClasses();msg("t","Your classes today: "+oc.map(x=>x.student+" "+x.time.split("–")[0]+" ("+x.id+")").join(", "),oc.map(x=>({label:"▶ Start class · "+x.student+" ("+x.id+")",fn:()=>startClass(x.id,"button start:"+x.id)})),"interactive · buttons carry class_id");
+ log("Tutor has "+oc.length+" open class(es) in schedule window");}
+function tutorText(t){msg("t",t,"","me");log("Webhook ← inbound text from tutor: “"+t+"”");
+ const oc=openClasses().filter(c=>state[c.id]!=="ended");
+ if(/start/i.test(t)){
+  if(oc.length===1){log("Conversation state: exactly 1 open class in window → attach text to "+oc[0].id);msg("t","Got it — marking "+oc[0].student+"'s class ("+oc[0].id+") as started.");startClass(oc[0].id,"text matched to single open class");return}
+  log("Conversation state: "+oc.length+" open classes → ambiguous → send interactive list");state.pendingText=t;
+  msg("t","You have "+oc.length+" open classes. Which one did you start? Please pick from the list so the right class is recorded.",oc.map(x=>({label:x.student+" · "+x.time+" · "+x.id,fn:()=>{log("List reply carries class_id "+x.id+" → attach pending text");startClass(x.id,"list selection after free text")}})),"interactive list");
+ } else if(/end|finish/i.test(t)){const st=CLASSES.filter(c=>state[c.id]==="started");if(st.length===1){endClass(st[0].id)}else{msg("t","Which class ended? Please tap End class for that class.",st.map(x=>({label:"⏹ End · "+x.student,fn:()=>endClass(x.id)})),"interactive list")}}
+ else {msg("t","Thanks, noted for the coordinator. For class start/end please use the buttons.","","");log("Unclassified text → stored as note, coordinator notified")}}
+$("#remind").onclick=remind;
+$("#send").onclick=()=>{const v=$("#txt").value.trim();if(v){tutorText(v);$("#txt").value=""}};
+$("#txt").onkeydown=e=>{if(e.key==="Enter")$("#send").click()};
+$("#freetext").onclick=()=>tutorText("started");
+$("#dup").onclick=()=>{startClass(CLASSES[0].id,"button start:CLS-1042");setTimeout(()=>startClass(CLASSES[0].id,"button start:CLS-1042 (second tap)"),500)};
+function reset(){$("#chat").innerHTML="";$("#parent").innerHTML="";$("#log").textContent="// waiting for trigger";rows=[];state={};clock=15*60+30;sheet();$("#formbox").textContent="Shown to the tutor after tapping End class.";msg("t","Hi Neha! Your schedule and class buttons will appear here.","","system")}
+$("#reset").onclick=reset;$("#nopen").onchange=reset;reset();
+$("#wf").innerHTML=[["1 · Trigger","Schedule Trigger 30 min before each class (reads Classes tab)"],["2 · Reminder","WhatsApp Cloud API: utility template with class details"],["3 · Buttons","Interactive message: one Start button per open class, payload start:<class_id>"],["4 · Webhook","Receive taps and texts; verify signature; dedupe by message id"],["5 · Router","Button → class_id from payload · Text → conversation state logic"],["6 · Save","Append class_events with unique (class_id, event) key"],["7 · Parent alert","Send class-started alert to the parent linked to the class"],["8 · Missed taps","If no Start 10 min after scheduled time → alert coordinator"]].map(d=>`<div class="em"><div class="d">${d[0]}</div><div class="small">${d[1]}</div></div>`).join("");
+const N8N={name:"HGT – Paid test flow: reminder + Start class + parent alert",nodes:[
+ {parameters:{rule:{interval:[{field:"minutes",minutesInterval:5}]}},name:"Every 5 min",type:"n8n-nodes-base.scheduleTrigger",typeVersion:1.2,position:[0,0]},
+ {parameters:{operation:"read",documentId:"{{SHEET_ID}}",sheetName:"classes"},name:"Read classes",type:"n8n-nodes-base.googleSheets",typeVersion:4.5,position:[220,0]},
+ {parameters:{conditions:{options:{caseSensitive:true},conditions:[{leftValue:"={{ $json.minutes_to_start }}",rightValue:30,operator:{type:"number",operation:"equals"}}]}},name:"Starts in 30 min?",type:"n8n-nodes-base.if",typeVersion:2,position:[440,0]},
+ {parameters:{method:"POST",url:"=https://graph.facebook.com/v21.0/{{PHONE_NUMBER_ID}}/messages",sendBody:true,specifyBody:"json",jsonBody:'={"messaging_product":"whatsapp","to":"{{ $json.tutor_phone }}","type":"template","template":{"name":"class_reminder_tutor","language":{"code":"en"},"components":[{"type":"body","parameters":[{"type":"text","text":"{{ $json.student_name }}"},{"type":"text","text":"{{ $json.start_time }}"},{"type":"text","text":"{{ $json.class_id }}"}]}]}}'},name:"Send reminder template",type:"n8n-nodes-base.httpRequest",typeVersion:4.2,position:[660,-80]},
+ {parameters:{method:"POST",url:"=https://graph.facebook.com/v21.0/{{PHONE_NUMBER_ID}}/messages",sendBody:true,specifyBody:"json",jsonBody:'={"messaging_product":"whatsapp","to":"{{ $json.tutor_phone }}","type":"interactive","interactive":{"type":"button","body":{"text":"Tap Start class for {{ $json.student_name }}"},"action":{"buttons":[{"type":"reply","reply":{"id":"start:{{ $json.class_id }}","title":"Start class"}}]}}}'},name:"Send Start button",type:"n8n-nodes-base.httpRequest",typeVersion:4.2,position:[880,-80]},
+ {parameters:{httpMethod:"POST",path:"whatsapp-webhook",responseMode:"onReceived"},name:"WhatsApp webhook",type:"n8n-nodes-base.webhook",typeVersion:2,position:[0,260]},
+ {parameters:{jsCode:"const v=$json.body.entry?.[0]?.changes?.[0]?.value||{};\nconst m=v.messages?.[0]; if(!m) return [];\nconst out={from:m.from, message_id:m.id, type:m.type};\nif(m.type==='interactive'){const r=m.interactive.button_reply||m.interactive.list_reply;const [action,class_id]=r.id.split(':');Object.assign(out,{kind:'button',action,class_id});}\nelse if(m.type==='text'){Object.assign(out,{kind:'text',text:m.text.body});}\nreturn [{json:out}];"},name:"Parse inbound",type:"n8n-nodes-base.code",typeVersion:2,position:[220,260]},
+ {parameters:{operation:"read",documentId:"{{SHEET_ID}}",sheetName:"inbound_messages"},name:"Seen message ids",type:"n8n-nodes-base.googleSheets",typeVersion:4.5,position:[440,260]},
+ {parameters:{jsCode:"// Resolve class_id\n// button: class_id comes from payload\n// text: look up tutor conversation_state -> open classes in window\nconst i=$json; if(i.kind==='button') return [{json:{...i, resolved:true}}];\nconst open=i.open_classes||[];\nif(open.length===1) return [{json:{...i, class_id:open[0], action:'start', resolved:true}}];\nreturn [{json:{...i, resolved:false, ask_list:open}}];"},name:"Resolve class (state)",type:"n8n-nodes-base.code",typeVersion:2,position:[660,260]},
+ {parameters:{},name:"Resolved?",type:"n8n-nodes-base.if",typeVersion:2,position:[880,260]},
+ {parameters:{operation:"appendOrUpdate",documentId:"{{SHEET_ID}}",sheetName:"class_events",columns:{matchingColumns:["class_id","event_type"]}},name:"Save tap (idempotent)",type:"n8n-nodes-base.googleSheets",typeVersion:4.5,position:[1100,200]},
+ {parameters:{method:"POST",url:"=https://graph.facebook.com/v21.0/{{PHONE_NUMBER_ID}}/messages"},name:"Parent alert",type:"n8n-nodes-base.httpRequest",typeVersion:4.2,position:[1320,200]},
+ {parameters:{method:"POST",url:"=https://graph.facebook.com/v21.0/{{PHONE_NUMBER_ID}}/messages"},name:"Ask tutor to pick class (list)",type:"n8n-nodes-base.httpRequest",typeVersion:4.2,position:[1100,360]}
+],connections:{"Every 5 min":{main:[[{node:"Read classes",type:"main",index:0}]]},"Read classes":{main:[[{node:"Starts in 30 min?",type:"main",index:0}]]},"Starts in 30 min?":{main:[[{node:"Send reminder template",type:"main",index:0}],[]]},"Send reminder template":{main:[[{node:"Send Start button",type:"main",index:0}]]},"WhatsApp webhook":{main:[[{node:"Parse inbound",type:"main",index:0}]]},"Parse inbound":{main:[[{node:"Seen message ids",type:"main",index:0}]]},"Seen message ids":{main:[[{node:"Resolve class (state)",type:"main",index:0}]]},"Resolve class (state)":{main:[[{node:"Resolved?",type:"main",index:0}]]},"Resolved?":{main:[[{node:"Save tap (idempotent)",type:"main",index:0}],[{node:"Ask tutor to pick class (list)",type:"main",index:0}]]},"Save tap (idempotent)":{main:[[{node:"Parent alert",type:"main",index:0}]]}},settings:{executionOrder:"v1"},meta:{note:"Draft for the paid test flow. Replace {{SHEET_ID}} and {{PHONE_NUMBER_ID}}; credentials are added in n8n."}};
+$("#dln8n").onclick=()=>dl("hgt_paid_test_flow_n8n.json",JSON.stringify(N8N,null,2),"application/json");
+$("#dlcsv").onclick=()=>dl("class_events_SAMPLE.csv","class_id,event,time,source\n"+rows.map(r=>[r.id,r.ev,r.t,'"'+r.src+'"'].join(",")).join("\n"),"text/csv");
+
+/* ---------- Migration map ---------- */
+const MIG=[["Tutors","tutor_id, name, phone, subjects, zones, status","tutors","tutor_id uuid pk, full_name, phone_e164 unique, subjects text[], zones text[], status"],["Students","student_id, name, grade, parent_id, plan_id","students","student_id uuid pk, full_name, grade, parent_id fk, plan_id fk"],["Parents","parent_id, name, phone, language","parents","parent_id uuid pk, full_name, phone_e164 unique, language"],["Classes","class_id, tutor_id, student_id, start_at, end_at, status","classes","class_id text pk, tutor_id fk, student_id fk, start_at timestamptz, end_at, status enum"],["ClassEvents","class_id, event, time, source","class_events","class_id fk, event_type enum, occurred_at, source, UNIQUE(class_id,event_type)"],["ClassForms","class_id, topic, homework, understanding","class_reports","class_id fk unique, topic, homework, understanding, notes"],["Ratings","student_id, tutor_id, week, rating, comment","parent_ratings","student_id fk, tutor_id fk, week_start, rating 1-5, comment"],["Tests","student_id, subject, date, score","test_scores","student_id fk, subject, test_date, score, max_score"],["Leads","lead_id, source, name, phone, stage, owner","leads","lead_id uuid pk, source enum, stage enum, owner_id fk, converted_student_id fk"],["Conversations","phone, state, pending_text, open_class_ids","conversation_state","phone_e164 pk, state jsonb, pending_text, updated_at"]];
+$("#mig").innerHTML='<div class="mig" style="font-weight:700"><div>Google Sheet tab</div><div></div><div>Supabase table</div></div>'+MIG.map(m=>`<div class="mig"><div><b>${m[0]}</b><br><span class="small mut">${m[1]}</span></div><div style="text-align:center">→</div><div><b>${m[2]}</b><br><span class="small mut">${m[3]}</span></div></div>`).join("");
+const SQL=`-- Home Guru Tutors · target schema for Supabase (PostgreSQL)
+create type class_status as enum ('scheduled','started','ended','cancelled','rescheduled');
+create type lead_stage as enum ('new','contacted','demo_booked','demo_done','converted','lost');
+
+create table parents (parent_id uuid primary key default gen_random_uuid(), full_name text not null, phone_e164 text unique not null, language text default 'en');
+create table tutors (tutor_id uuid primary key default gen_random_uuid(), full_name text not null, phone_e164 text unique not null, subjects text[], zones text[], status text default 'active', coordinator_id uuid);
+create table students (student_id uuid primary key default gen_random_uuid(), full_name text not null, grade text, parent_id uuid references parents, plan_id uuid);
+create table classes (class_id text primary key, tutor_id uuid references tutors, student_id uuid references students, start_at timestamptz not null, end_at timestamptz, status class_status default 'scheduled');
+create table class_events (id bigserial primary key, class_id text references classes, event_type text check (event_type in ('start','end','form_submitted')), occurred_at timestamptz default now(), source text, wa_message_id text unique, unique (class_id, event_type));
+create table class_reports (class_id text primary key references classes, topic text, homework text, understanding text, notes text);
+create table parent_ratings (id bigserial primary key, student_id uuid references students, tutor_id uuid references tutors, week_start date, rating smallint check (rating between 1 and 5), comment text);
+create table test_scores (id bigserial primary key, student_id uuid references students, subject text, test_date date, score numeric, max_score numeric);
+create table leads (lead_id uuid primary key default gen_random_uuid(), source text, full_name text, phone_e164 text, stage lead_stage default 'new', owner_id uuid, converted_student_id uuid references students, created_at timestamptz default now());
+create table conversation_state (phone_e164 text primary key, state jsonb, pending_text text, updated_at timestamptz default now());
+
+-- idempotent tap: second Start does nothing
+-- insert into class_events (class_id, event_type, source) values ($1,'start',$2) on conflict (class_id, event_type) do nothing;
+
+alter table students enable row level security;
+-- coordinator sees only students of their tutors; parent portal sees own children
+`;
+$("#sql").textContent=SQL;$("#dlsql").onclick=()=>dl("supabase_schema.sql",SQL,"text/sql");
+
+/* ---------- Parent PDF ---------- */
+const STU={
+ "Aarav · Class 8 · Maths":{tutor:"Neha S.",att:92,punct:88,cov:85,hw:90,tests:[62,68,74],rating:4.6,comments:"Aarav is confident with linear equations and word problems. Needs more practice with graph interpretation."},
+ "Diya · Class 7 · Science":{tutor:"Rohit M.",att:74,punct:70,cov:65,hw:60,tests:[70,66,61],rating:3.2,comments:"Several classes started late. Homework completion dropped in the last two weeks."},
+ "Kabir · Class 10 · Maths":{tutor:"Neha S.",att:96,punct:95,cov:90,hw:88,tests:[71,75,80],rating:4.8,comments:"Kabir is on track for board preparation; trigonometry chapter completed ahead of plan."}
+};
+$("#stu").innerHTML=Object.keys(STU).map(s=>`<option>${s}</option>`).join("");
+function pdf(){const k=$("#stu").value,s=STU[k],per=$("#per").value==="w"?"Week 50 · 7–13 Dec 2026":"December 2026";
+ const trend=s.tests[2]-s.tests[0];const risk=s.att<80||s.rating<3.5||trend<0;
+ let com=s.comments;if($("#ai").checked)com=com+" Overall, "+(risk?"we recommend a short review with the coordinator to agree on a catch-up plan.":"progress is steady and the current plan continues.");
+ $("#pdf").innerHTML=`<div class="hd"><div class="logo">Home Guru Tutors</div><div class="small mut" style="text-align:right">Student Progress Report<br>${per}</div></div>
+ <div><b>${esc(k)}</b><br><span class="small mut">Tutor: ${s.tutor} · Report ID RPT-${Math.abs(k.length*7331)}</span></div>
+ ${risk?'<div class="note" style="margin-top:10px"><b>Held for coordinator review</b> — at-risk rule triggered ('+[s.att<80?"attendance < 80%":"",s.rating<3.5?"rating < 3.5":"",trend<0?"test trend negative":""].filter(Boolean).join(", ")+'). Not sent automatically.</div>':'<div style="margin-top:10px"><span class="pill p-g">Ready to send on WhatsApp</span></div>'}
+ <div class="kgrid"><div><span class="small mut">Attendance</span><b>${s.att}%</b></div><div><span class="small mut">Punctuality</span><b>${s.punct}%</b></div><div><span class="small mut">Plan coverage</span><b>${s.cov}%</b></div><div><span class="small mut">Homework</span><b>${s.hw}%</b></div><div><span class="small mut">Parent rating</span><b>${s.rating} / 5</b></div><div><span class="small mut">Test trend</span><b>${trend>0?"+":""}${trend} pts</b></div></div>
+ <b>Test scores</b><svg viewBox="0 0 400 110" style="width:100%;height:110px"><polyline fill="none" stroke="#0f766e" stroke-width="3" points="${s.tests.map((t,i)=>(40+i*150)+","+(100-t)).join(" ")}"/>${s.tests.map((t,i)=>`<circle cx="${40+i*150}" cy="${100-t}" r="4" fill="#0f766e"/><text x="${40+i*150}" y="${92-t}" text-anchor="middle" font-size="12">${t}</text><text x="${40+i*150}" y="108" text-anchor="middle" font-size="10" fill="#64748b">Test ${i+1}</text>`).join("")}</svg>
+ <b>Tutor comments</b><p>${esc(com)}</p><p class="small mut">Generated automatically from class events, class forms, ratings and test scores. Sample data.</p>`;
+ $("#pdfstate").innerHTML=risk?'<span class="pill p-y">Status: held for review</span>':'<span class="pill p-g">Status: ready</span>';return risk}
+["#stu","#per","#ai"].forEach(s=>$(s).onchange=pdf);pdf();
+$("#dlpdf").onclick=()=>{const w=window.open("","_blank");w.document.write("<html><head><title>Parent report</title><style>body{font-family:system-ui;padding:20px}.hd{display:flex;justify-content:space-between;border-bottom:3px solid #0f766e}.logo{font-weight:800;color:#0f766e;font-size:18px}.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kgrid div{background:#f8fafc;padding:8px}.kgrid b{display:block;font-size:18px}.note{background:#fffbeb;border:1px solid #fde68a;padding:8px}.pill{font-size:12px}</style></head><body>"+$("#pdf").innerHTML+"</body></html>");w.document.close();setTimeout(()=>w.print(),400)};
+$("#sendpdf").onclick=()=>{const risk=pdf();$("#pdfstate").innerHTML=risk?'<span class="pill p-y">Not sent: waiting for coordinator approval (simulated)</span>':'<span class="pill p-g">Sent to parent on WhatsApp as PDF document (simulated)</span>'};
+
+/* ---------- Dashboard ---------- */
+const TUT=[["Neha S.",94,88,90,4.7,9],["Rohit M.",72,66,62,3.3,-4],["Priya K.",89,84,80,4.4,6],["Amit V.",81,79,75,4.0,3],["Sana P.",90,70,70,4.2,2],["Vikram J.",66,60,58,3.1,-2]];
+const sc=t=>Math.round(.25*t[1]+.20*t[2]+.15*t[3]+.25*(t[4]/5*100)+.15*Math.max(0,Math.min(100,60+t[5]*4)));
+$("#score").innerHTML="<thead><tr><th>Tutor</th><th>Punctuality</th><th>Coverage</th><th>Homework</th><th>Parent rating</th><th>Test gains</th><th>Score</th><th>Status</th></tr></thead><tbody>"+TUT.map(t=>{const s=sc(t);return `<tr><td><b>${t[0]}</b></td><td>${t[1]}%</td><td>${t[2]}%</td><td>${t[3]}%</td><td>${t[4]} / 5</td><td>${t[5]>0?"+":""}${t[5]} pts</td><td class="sc">${s}</td><td><span class="pill ${s<70?"p-r":s<80?"p-y":"p-g"}">${s<70?"Review":s<80?"Watch":"Good"}</span></td></tr>`}).join("")+"</tbody>";
+$("#flags").innerHTML=["<b>Sana P.</b> — identical class form entries (“Good / exercise done”) in 11 of 12 classes → check.", "<b>Vikram J.</b> — Start tapped but End missing in 5 classes this month.", "<b>Rohit M.</b> — 4 late starts (>10 min) in 2 weeks."].map(x=>"<li>"+x+"</li>").join("");
+$("#ratings").innerHTML="<thead><tr><th>Student</th><th>Tutor</th><th>Rating</th><th>Action</th></tr></thead><tbody>"+[["Diya","Rohit M.",2],["Meera","Vikram J.",3],["Aarav","Neha S.",5],["Kabir","Neha S.",5]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} / 5</td><td>${r[2]<=3?'<span class="pill p-r">Low-rating alert · coordinator call list</span>':'<span class="pill p-g">OK</span>'}</td></tr>`).join("")+"</tbody>";
+const STAGES=["new","contacted","demo_booked","demo_done","converted","lost"], LBL={new:"New",contacted:"Contacted",demo_booked:"Demo booked",demo_done:"Demo done",converted:"Converted",lost:"Lost"};
+let LEADS=[{n:"Lead 101 · Grade 9 Maths",s:"Google Ads",st:0},{n:"Lead 102 · Grade 6 English",s:"Website",st:1},{n:"Lead 103 · Grade 10 Science",s:"WhatsApp click-to-chat",st:2},{n:"Lead 104 · Grade 8 Maths",s:"Google Ads",st:2},{n:"Lead 105 · Grade 7 Maths",s:"Website",st:3},{n:"Lead 106 · Grade 12 Physics",s:"WhatsApp click-to-chat",st:4},{n:"Lead 107 · Grade 5 Maths",s:"Google Ads",st:5},{n:"Lead 108 · Grade 9 Science",s:"Website",st:0}];
+function pipe(){$("#pipe").innerHTML=STAGES.map((s,i)=>`<div class="col"><h4>${LBL[s]} · ${LEADS.filter(l=>l.st===i).length}</h4>`+LEADS.map((l,j)=>l.st===i?`<div class="lead"><b>${l.n}</b><br><span class="mut">${l.s}</span><div style="margin-top:4px;display:flex;gap:4px">${i>0&&i<5?`<button class="alt" style="padding:2px 7px" data-j="${j}" data-d="-1">←</button>`:""}${i<4?`<button style="padding:2px 7px" data-j="${j}" data-d="1">→</button>`:""}${i<4?`<button class="alt" style="padding:2px 7px" data-j="${j}" data-d="lost">lost</button>`:""}</div></div>`:"").join("")+"</div>").join("");
+ $$("#pipe button").forEach(b=>b.onclick=()=>{const l=LEADS[+b.dataset.j];if(b.dataset.d==="lost")l.st=5;else l.st+=+b.dataset.d;pipe()});
+ const srcs=[...new Set(LEADS.map(l=>l.s))];
+ $("#src").innerHTML="<thead><tr><th>Source</th><th>Leads</th><th>Converted</th><th>Conversion</th></tr></thead><tbody>"+srcs.map(s=>{const ls=LEADS.filter(l=>l.s===s),c=ls.filter(l=>l.st===4).length;return `<tr><td>${s}</td><td>${ls.length}</td><td>${c}</td><td>${Math.round(c/ls.length*100)}%</td></tr>`}).join("")+"</tbody>";
+ $("#conv").textContent="Converted leads: "+LEADS.filter(l=>l.st===4).length+" → student + tutor matching records created (simulated).";
+ const avg=Math.round(TUT.reduce((a,t)=>a+sc(t),0)/TUT.length);
+ $("#kpis").innerHTML=[["Active tutors","200"],["Families","1,000"],["Avg tutor score",avg],["Leads in pipeline",LEADS.filter(l=>l.st<4).length]].map(k=>`<div class="kpi"><span class="small mut">${k[0]}</span><b>${k[1]}</b></div>`).join("")}
+pipe();
+</script></body></html>
