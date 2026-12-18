@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>AI PDF Data Extraction Tool · Demo by Pedro Carvalho</title>
+<style>
+:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--line:#e2e8f0;--amb:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}
+.badge{background:var(--amb);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0f766e,#10243e);color:#fff;padding:26px 22px}.hero .in{max-width:1240px;margin:0 auto}.hero h1{font-size:26px;margin:0 0 8px}.hero p{max-width:900px;opacity:.92;margin:0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.steps span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1240px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:16px}@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.drop{border:2px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;background:#f8fafc;cursor:pointer}.drop.over{border-color:var(--acc);background:#f0fdfa}
+.file{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 9px;margin-top:6px;font-size:13px;cursor:pointer}.file.on{border-color:var(--acc);background:#f0fdfa}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}.p-r{background:#fee2e2;color:#991b1b}
+.fields label{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.fields small{margin-left:auto;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{font-size:11.5px;text-transform:uppercase;color:var(--mut)}
+td.review{background:#fef3c7;outline:2px solid #f59e0b;outline-offset:-2px;color:#92400e;font-weight:600}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-family:Georgia,serif;font-size:13px;min-height:200px;box-shadow:0 2px 6px #0f172a14;white-space:pre-line;position:relative}
+.paper.scan{background:repeating-linear-gradient(0deg,#fbfaf6,#fbfaf6 3px,#f6f4ee 4px);color:#374151;filter:contrast(.95);transform:rotate(-.4deg)}
+.paper h4{margin:0 0 8px;font-size:15px}.paper mark{background:#ccfbf1;padding:0 2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px}.kpi b{font-size:20px;display:block}
+.prog{height:8px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:12.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:200px;margin:0;white-space:pre-wrap}
+footer{max-width:1240px;margin:0 auto;padding:0 22px 26px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Day in Portugal</b> <small>· Demo prepared by Pedro Carvalho</small></div><span class="badge">INTERACTIVE DEMO · fictional documents</span></header>
+<section class="hero"><div class="in"><h1>AI PDF Data Extraction Tool: bulk upload → suggested fields → Excel, one row per PDF</h1>
+<p>Prototype of the workflow: upload a batch of text PDFs and scanned PDFs or photos, the tool reads them (OCR for scans), suggests the fields found across the documents, you choose which ones to extract, and download an Excel file with one row per PDF. Missing or unclear values are highlighted for review instead of being guessed.</p>
+<div class="steps"><span>1 · Bulk upload</span><span>2 · Text layer or OCR</span><span>3 · AI field suggestions</span><span>4 · Choose fields</span><span>5 · Extract + flag unclear cells</span><span>6 · Excel export</span></div></div></section>
+<main>
+<div class="grid">
+ <div>
+  <div class="card"><h2>1 · Bulk upload</h2>
+   <div class="drop" id="drop">Drop PDFs or photos here<br><span class="small mut">or click to choose files (processed only in your browser)</span><input type="file" id="file" multiple accept=".pdf,image/*" style="display:none"></div>
+   <div class="row" style="margin-top:8px"><button id="sample">Load 6 sample documents</button><button class="alt" id="clear">Clear</button></div>
+   <div id="files"></div>
+  </div>
+  <div class="card"><h2>3 · Suggested fields</h2><p class="small mut" id="sugHint">Load documents to see suggested fields.</p><div class="fields" id="fields"></div>
+   <div class="row" style="margin-top:10px"><button id="extract" disabled>4 · Extract selected fields</button></div>
+   <div class="prog"><i id="bar"></i></div><div class="small mut" id="status">Idle</div>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>Document preview</h2><div class="grid" style="grid-template-columns:1fr 1fr"><div class="paper" id="paper">Select a document.</div><div><h3>Processing log</h3><pre id="log">—</pre></div></div></div>
+  <div class="card"><h2>5 · Extracted table (one row per PDF)</h2>
+   <div class="kpis"><div class="kpi"><span class="small mut">Documents</span><b id="kD">0</b></div><div class="kpi"><span class="small mut">Scanned / OCR</span><b id="kS">0</b></div><div class="kpi"><span class="small mut">Rows exported</span><b id="kR">0</b></div><div class="kpi"><span class="small mut">Cells to review</span><b id="kV">0</b></div></div>
+   <div style="overflow:auto"><table id="tbl"><thead></thead><tbody><tr><td class="mut">No extraction yet.</td></tr></tbody></table></div>
+   <div class="row" style="margin-top:10px"><button id="xlsx" disabled>⬇ Download Excel (.xlsx)</button><button class="alt" id="csv" disabled>⬇ Download CSV</button><span class="small mut">Highlighted cells = missing or unclear, for review.</span></div>
+  </div>
+  <div class="card"><h2>How it would be built</h2><ul class="small"><li><b>Upload & queue:</b> web interface for bulk upload (e.g. Python + FastAPI, or a desktop app if preferred).</li><li><b>Reading:</b> text layer with PyMuPDF/pdfplumber; scanned pages and photos go through OCR (Tesseract or a cloud OCR).</li><li><b>Field suggestion & extraction:</b> an LLM returns structured JSON with value + confidence per field; low confidence or missing values are marked for review.</li><li><b>Export:</b> Excel with openpyxl, one row per PDF, review cells filled amber, plus a “Review notes” column.</li></ul><div class="note">Demo note: the sample documents and the extraction shown here are simulated in the browser so you can see the flow. Your own PDFs can be dropped in to see them listed, but this page does not run OCR.</div></div>
+ </div>
+</div>
+</main>
+<footer>Demo prepared by Pedro Carvalho · Day in Portugal · Fictional sample data.</footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const samples=[
+ {n:'registration_001.pdf',type:'text',d:{Name:'Asha Verma',Age:'34',Location:'Pune',Phone:'+91 98xxxxxx21','Registration date':'12/11/2026','Document ID':'RG-2026-001'}},
+ {n:'registration_002.pdf',type:'text',d:{Name:'Rohit Kulkarni',Age:'41',Location:'Nagpur',Phone:'+91 99xxxxxx08','Registration date':'12/11/2026','Document ID':'RG-2026-002'}},
+ {n:'scan_form_003.pdf',type:'scan',d:{Name:'Meera Joshi',Age:'29',Location:'Mumbai',Phone:'','Registration date':'13/11/2026','Document ID':'RG-2026-003'}},
+ {n:'photo_form_004.jpg',type:'scan',d:{Name:'Imran Shaikh',Age:'3?',Location:'Nashik',Phone:'+91 90xxxxxx77','Registration date':'13/11/2026','Document ID':'RG-2026-004'}},
+ {n:'registration_005.pdf',type:'text',d:{Name:'Kavya Nair',Age:'52',Location:'',Phone:'+91 97xxxxxx45','Registration date':'14/11/2026','Document ID':'RG-2026-005'}},
+ {n:'scan_form_006.pdf',type:'scan',d:{Name:'Suresh Patil',Age:'47',Location:'Aurangabad',Phone:'+91 88xxxxxx30','Registration date':'14/11/2026','Document ID':''}}
+];
+let docs=[],suggested=[],rows=[],cols=[];
+function renderFiles(){el('files').innerHTML=docs.map((d,i)=>'<div class="file" data-i="'+i+'"><span>'+(d.type==='scan'?'🖼️ ':'📄 ')+d.n+'</span><span class="pill '+(d.type==='scan'?'p-y':'p-b')+'">'+(d.type==='scan'?'scanned · OCR':d.type==='text'?'text PDF':'your file')+'</span></div>').join('');
+ document.querySelectorAll('.file').forEach(f=>f.onclick=()=>{document.querySelectorAll('.file').forEach(x=>x.classList.remove('on'));f.classList.add('on');preview(+f.dataset.i);});
+ el('kD').textContent=docs.length;el('kS').textContent=docs.filter(d=>d.type==='scan').length;}
+function preview(i){const d=docs[i];const p=el('paper');p.className='paper'+(d.type==='scan'?' scan':'');
+ if(!d.d){p.textContent=d.n+'\n\n(Your file is listed for the demo. OCR and extraction run in the real tool.)';return;}
+ const lines=Object.entries(d.d).map(([k,v])=>k+': '+(v?'':'________'));
+ let html='<h4>'+(d.type==='scan'?'SCANNED FORM':'REGISTRATION FORM')+'</h4>';
+ Object.entries(d.d).forEach(([k,v])=>{html+=k+': '+(v?'<mark>'+v+'</mark>':'<i>(blank)</i>')+'\n';});
+ p.innerHTML=html+(d.type==='scan'?'\n<span class="small mut">Low-quality scan: OCR text may contain unclear characters.</span>':'');}
+function suggest(){const cnt={};docs.forEach(d=>{if(d.d)Object.keys(d.d).forEach(k=>cnt[k]=(cnt[k]||0)+1);});
+ suggested=Object.keys(cnt);el('fields').innerHTML=suggested.map(f=>'<label><input type="checkbox" checked data-f="'+f+'"> '+f+' <small>found in '+cnt[f]+'/'+docs.filter(d=>d.d).length+' samples</small></label>').join('');
+ el('sugHint').textContent=suggested.length?'The AI analysed the documents and suggested these fields. Untick any you do not need.':'No sample documents loaded.';
+ el('extract').disabled=!suggested.length;}
+el('sample').onclick=()=>{docs=JSON.parse(JSON.stringify(samples));renderFiles();suggest();preview(0);document.querySelector('.file').classList.add('on');el('log').textContent='Loaded 6 sample documents (3 text PDFs, 3 scans/photos).';};
+el('clear').onclick=()=>{docs=[];rows=[];renderFiles();el('fields').innerHTML='';suggested=[];el('extract').disabled=true;el('paper').textContent='Select a document.';el('tbl').querySelector('tbody').innerHTML='<tr><td class="mut">No extraction yet.</td></tr>';el('tbl').querySelector('thead').innerHTML='';el('xlsx').disabled=el('csv').disabled=true;};
+el('drop').onclick=()=>el('file').click();
+el('drop').ondragover=e=>{e.preventDefault();el('drop').classList.add('over');};el('drop').ondragleave=()=>el('drop').classList.remove('over');
+el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('over');addFiles(e.dataTransfer.files);};
+el('file').onchange=e=>addFiles(e.target.files);
+function addFiles(fl){[...fl].forEach(f=>docs.push({n:f.name,type:/\.(jpg|jpeg|png)$/i.test(f.name)?'scan':'user'}));renderFiles();el('log').textContent='Added '+fl.length+' file(s). In this demo, extraction runs on the sample documents.';}
+const unclear=v=>!v||/\?/.test(v);
+el('extract').onclick=async()=>{cols=[...document.querySelectorAll('#fields input:checked')].map(c=>c.dataset.f);if(!cols.length)return;
+ const work=docs.filter(d=>d.d);const logs=[];el('extract').disabled=true;
+ for(let i=0;i<work.length;i++){const d=work[i];el('bar').style.width=Math.round((i+1)/work.length*100)+'%';el('status').textContent='Processing '+(i+1)+'/'+work.length+': '+d.n;
+  logs.push((d.type==='scan'?'OCR (scanned) → ':'Text layer → ')+d.n+' → JSON with '+cols.length+' fields');el('log').textContent=logs.join('\n');await new Promise(r=>setTimeout(r,350));}
+ rows=work.map(d=>{const r={File:d.n,Source:d.type==='scan'?'OCR':'Text'};const notes=[];cols.forEach(c=>{const v=d.d[c];r[c]=v||'';if(unclear(v))notes.push(c+(v?' unclear':' missing'));});r['Review notes']=notes.join('; ');return r;});
+ renderTable();el('status').textContent='Done: '+rows.length+' rows.';el('extract').disabled=false;el('xlsx').disabled=el('csv').disabled=false;};
+function renderTable(){const heads=['File','Source'].concat(cols,['Review notes']);let rev=0;
+ el('tbl').querySelector('thead').innerHTML='<tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+ el('tbl').querySelector('tbody').innerHTML=rows.map(r=>'<tr>'+heads.map(h=>{const v=r[h];const bad=cols.includes(h)&&unclear(v);if(bad)rev++;return '<td class="'+(bad?'review':'')+'">'+(bad?(v?v+' (unclear)':'missing'):v)+'</td>';}).join('')+'</tr>').join('');
+ el('kR').textContent=rows.length;el('kV').textContent=rev;}
+el('csv').onclick=()=>{const heads=['File','Source'].concat(cols,['Review notes']);const csv=[heads].concat(rows.map(r=>heads.map(h=>r[h]))).map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pdf-extraction.csv';a.click();};
+el('xlsx').onclick=()=>{if(!window.XLSX){alert('Excel library not loaded; use CSV.');return;}
+ const heads=['File','Source'].concat(cols,['Review notes']);const aoa=[heads].concat(rows.map(r=>heads.map(h=>{const v=r[h];return cols.includes(h)&&unclear(v)?(v?v+' (unclear)':'missing'):v;})));
+ const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=heads.map(h=>({wch:Math.max(12,h.length+4)}));
+ rows.forEach((r,ri)=>heads.forEach((h,ci)=>{if(cols.includes(h)&&unclear(r[h])){const ref=XLSX.utils.encode_cell({r:ri+1,c:ci});if(ws[ref])ws[ref].s={fill:{fgColor:{rgb:'FEF3C7'}}};}}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Extraction');XLSX.writeFile(wb,'pdf-extraction.xlsx');};
+</script></body></html>

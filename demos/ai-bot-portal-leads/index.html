@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>AI Bot for My Portal · Lead Capture Demo by Pedro Carvalho</title>
+<style>
+:root{--ink:#10243e;--mut:#5b6475;--bg:#eef2f6;--acc:#0f766e;--line:#e2e8f0;--amb:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}
+.badge{background:var(--amb);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:18px}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+.portal{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative;min-height:640px}
+.browser{background:#e2e8f0;padding:8px 12px;display:flex;gap:6px;align-items:center}.browser i{width:10px;height:10px;border-radius:50%;background:#94a3b8;display:inline-block}.browser span{margin-left:8px;background:#fff;border-radius:6px;padding:2px 10px;font-size:12px;color:var(--mut);flex:1}
+.pnav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}.pnav b{color:#1d4ed8}.pnav a{margin-left:14px;color:var(--mut);text-decoration:none;font-size:13px}
+.phero{padding:26px 22px;background:linear-gradient(135deg,#eff6ff,#f0fdfa)}.phero h1{margin:0 0 6px;font-size:24px}.phero p{margin:0;color:var(--mut);max-width:520px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 22px;max-width:62%}.tile{border:1px solid var(--line);border-radius:12px;padding:12px}.tile b{display:block}.tile span{font-size:12.5px;color:var(--mut)}
+.faq{padding:0 22px 22px;max-width:58%}.faq details{border-bottom:1px solid var(--line);padding:8px 0}.faq summary{cursor:pointer;font-weight:600}
+.widget{position:absolute;right:18px;bottom:18px;width:340px;max-width:calc(100% - 36px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #0f172a33;display:flex;flex-direction:column;overflow:hidden}
+.widget .wh{background:var(--acc);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}.widget .wh small{opacity:.85;display:block;font-weight:400}
+.msgs{padding:10px;height:330px;overflow:auto;background:#f8fafc}.m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin:6px 0;max-width:88%;font-size:13px;white-space:pre-line}.m.me{background:#ccfbf1;margin-left:auto;border-color:#99f6e4}.m .src{display:block;font-size:10.5px;color:var(--mut);margin-top:3px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--line)}.chips button{background:#fff;color:var(--acc);border:1px solid #99f6e4;border-radius:999px;padding:4px 9px;font-size:12px;cursor:pointer;font-weight:600}
+.inp{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}.inp input{flex:1;padding:8px;border:1px solid var(--line);border-radius:8px}.inp button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+.launcher{position:absolute;right:18px;bottom:18px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #0f172a33}
+.leadform{display:grid;gap:6px;margin-top:6px}.leadform input{padding:7px;border:1px solid var(--line);border-radius:7px;font-size:12.5px}.leadform button{background:var(--acc);color:#fff;border:0;border-radius:7px;padding:7px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;color:var(--mut)}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}.p-g{background:#dcfce7;color:#166534}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px}.kpi b{font-size:20px;display:block}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:220px;margin:0;white-space:pre-wrap}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:12.5px}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer}
+footer{max-width:1240px;margin:0 auto;padding:0 18px 26px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Day in Portugal</b> <small>· Demo prepared by Pedro Carvalho</small></div><span class="badge">INTERACTIVE DEMO · sample content</span></header>
+<main>
+<p class="small mut" style="margin:0 0 12px"><b>AI Bot for My Portal:</b> a chat widget embedded in your existing portal that answers visitors from your own pages and FAQs, picks up new enquiries automatically and captures each lead (name, contact, need) into a leads inbox. Try the chat on the right of the portal, or press “Simulate new visitor”.</p>
+<div class="grid">
+ <div class="portal" id="portal">
+  <div class="browser"><i></i><i></i><i></i><span>https://your-portal.example/client-area</span></div>
+  <div class="pnav"><b>Your Portal</b><div><a href="#">Services</a><a href="#">Pricing</a><a href="#">Help</a><a href="#">Sign in</a></div></div>
+  <div class="phero"><h1>Welcome to your client portal</h1><p>Existing portal page, unchanged. The assistant is added as a widget, so the current experience stays the same.</p></div>
+  <div class="tiles"><div class="tile"><b>My requests</b><span>Track open requests</span></div><div class="tile"><b>Documents</b><span>Download invoices</span></div><div class="tile"><b>Support</b><span>Get help quickly</span></div></div>
+  <div class="faq"><h3>Portal FAQ (knowledge used by the bot)</h3><details open><summary>How do I request a quote?</summary><div class="small">Open “Services”, choose what you need and send the request. We reply within one business day.</div></details><details><summary>What are your opening hours?</summary><div class="small">Monday to Friday, 9:00 to 18:00.</div></details><details><summary>Where can I download my invoices?</summary><div class="small">In “Documents”, after signing in.</div></details></div>
+  <button class="launcher" id="launch">💬 Ask us</button>
+  <div class="widget" id="widget" style="display:none">
+   <div class="wh"><div><b>Portal Assistant</b><small>Usually replies instantly</small></div><button id="close" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer">×</button></div>
+   <div class="msgs" id="msgs"></div>
+   <div class="chips" id="chips"></div>
+   <div class="inp"><input id="q" placeholder="Type your question…"><button id="send">Send</button></div>
+  </div>
+ </div>
+ <div>
+  <div class="card"><h2>Leads inbox (auto-captured)</h2>
+   <div class="kpis"><div class="kpi"><span class="small mut">Conversations</span><b id="kC">0</b></div><div class="kpi"><span class="small mut">Leads captured</span><b id="kL">0</b></div><div class="kpi"><span class="small mut">Handed to a person</span><b id="kH">0</b></div></div>
+   <table id="leads"><thead><tr><th>Lead</th><th>Contact</th><th>Interest</th><th>Score</th></tr></thead><tbody><tr><td colspan="4" class="mut">No leads yet. Ask about a quote in the chat.</td></tr></tbody></table>
+   <div style="margin-top:8px"><button class="alt" id="csv">⬇ Export leads CSV</button> <button class="alt" id="sim">▶ Simulate new visitor</button></div>
+  </div>
+  <div class="card"><h2>How a reply is produced</h2><pre id="trace">Waiting for a message…</pre>
+   <h3>Guardrails</h3><ul class="small"><li>Answers only from portal pages and FAQs; if unsure, offers a person.</li><li>Lead details are asked politely and saved only with the visitor’s consent.</li><li>Every lead stores the conversation, page and time.</li></ul>
+   <div class="note">Sample content. The real bot connects to OpenAI or another LLM with your portal content as context, and saves leads to your database, CRM, Google Sheet or email.</div>
+  </div>
+ </div>
+</div>
+</main>
+<footer>Demo prepared by Pedro Carvalho · Day in Portugal · Runs entirely in your browser.</footer>
+<script>
+const el=id=>document.getElementById(id);
+const kb=[
+ {k:['quote','price','pricing','cost','plan','buy','hire'],a:'You can request a quote from “Services”: choose what you need and send the request. We reply within one business day. Would you like me to prepare a quote request for you?',src:'Portal FAQ · How do I request a quote?',intent:'quote'},
+ {k:['hour','open','time','when'],a:'We are open Monday to Friday, 9:00 to 18:00. Messages sent outside these hours are answered the next business day.',src:'Portal FAQ · Opening hours',intent:'info'},
+ {k:['invoice','document','download','receipt'],a:'You can download your invoices in “Documents” after signing in to the portal.',src:'Portal FAQ · Invoices',intent:'info'},
+ {k:['password','login','sign in','access'],a:'Use “Sign in” at the top right. If you forgot your password, choose “Reset password” on the sign-in page.',src:'Portal help · Account access',intent:'support'},
+ {k:['human','person','agent','call','talk'],a:'Of course. I can pass your request to the team. Could you leave your name and email or phone?',src:'Handover rule',intent:'human'},
+ {k:['service','offer','what do you do'],a:'Our services are listed under “Services” in the portal. Tell me what you are looking for and I will point you to the right option.',src:'Portal · Services',intent:'info'}
+];
+let leads=[],conv=0,handed=0,state={stage:'idle',lead:{}};
+function add(text,me,src){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=text;if(src){const s=document.createElement('span');s.className='src';s.textContent='Source: '+src;d.appendChild(s);}el('msgs').appendChild(d);el('msgs').scrollTop=1e6;return d;}
+function chips(){el('chips').innerHTML='';['I need a quote','Opening hours?','Download invoice','Talk to a person'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>handle(c);el('chips').appendChild(b);});}
+function trace(o){el('trace').textContent=JSON.stringify(o,null,2);}
+function renderLeads(){const tb=el('leads').querySelector('tbody');if(!leads.length){tb.innerHTML='<tr><td colspan="4" class="mut">No leads yet. Ask about a quote in the chat.</td></tr>';}else{tb.innerHTML=leads.map(l=>'<tr><td><b>'+l.name+'</b><div class="small mut">'+l.time+'</div></td><td>'+l.contact+'</td><td>'+l.interest+'</td><td><span class="pill '+(l.score==='Hot'?'p-g':l.score==='Warm'?'p-y':'p-s')+'">'+l.score+'</span></td></tr>').join('');}
+ el('kC').textContent=conv;el('kL').textContent=leads.length;el('kH').textContent=handed;}
+function leadForm(){const d=add('Great! Please leave your details and the team will contact you:');const f=document.createElement('div');f.className='leadform';f.innerHTML='<input placeholder="Your name" class="ln"><input placeholder="Email or phone" class="lc"><input placeholder="What do you need?" class="li"><button>Send my details</button>';d.appendChild(f);
+ f.querySelector('button').onclick=()=>{const n=f.querySelector('.ln').value.trim()||'Visitor',c=f.querySelector('.lc').value.trim()||'(not given)',i=f.querySelector('.li').value.trim()||state.lead.interest||'General enquiry';saveLead(n,c,i);f.querySelector('button').disabled=true;};el('msgs').scrollTop=1e6;}
+function saveLead(n,c,i){const score=/quote|price|buy|hire/i.test(i)?'Hot':/support|invoice/i.test(i)?'Cold':'Warm';leads.unshift({name:n,contact:c,interest:i,score,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});renderLeads();add('Thank you, '+n+'! Your request is saved and the team will get back to you within one business day.','',null);state.stage='idle';trace({step:'lead_saved',lead:leads[0],destination:'Leads inbox → CRM / Google Sheet / email notification'});}
+function handle(t){t=(t||'').trim();if(!t)return;add(t,true);el('q').value='';
+ if(state.stage==='awaitingDetails'){const parts=t.split(/[,;]/);saveLead(parts[0].trim(),(parts[1]||t).trim(),state.lead.interest||'General enquiry');return;}
+ const low=t.toLowerCase();let best=null,hits=0;kb.forEach(e=>{const h=e.k.filter(k=>low.includes(k)).length;if(h>hits){hits=h;best=e;}});
+ if(!best){add('I am not sure about that one. I can pass your question to the team. Could you leave your name and email or phone?');state.stage='awaitingDetails';state.lead.interest=t;handed++;renderLeads();trace({message:t,matched_intent:null,confidence:0.31,action:'handover_and_capture_lead'});return;}
+ add(best.a,false,best.src);trace({message:t,matched_intent:best.intent,source:best.src,confidence:+Math.min(0.95,0.7+hits*0.1).toFixed(2),action:best.intent==='quote'||best.intent==='human'?'offer_lead_capture':'answer'});
+ if(best.intent==='human'){handed++;state.stage='awaitingDetails';state.lead.interest='Wants to talk to a person';renderLeads();}
+ if(best.intent==='quote'){state.lead.interest='Quote request';leadForm();}
+}
+function openW(){el('widget').style.display='flex';el('launch').style.display='none';if(!el('msgs').children.length){conv++;add('Hi! I am the portal assistant. I can answer questions about services, quotes, invoices and your account. How can I help?');chips();renderLeads();}}
+el('launch').onclick=openW;el('close').onclick=()=>{el('widget').style.display='none';el('launch').style.display='block';};
+el('send').onclick=()=>handle(el('q').value);el('q').onkeydown=e=>{if(e.key==='Enter')handle(el('q').value);};
+el('csv').onclick=()=>{const rows=[['name','contact','interest','score','time']].concat(leads.map(l=>[l.name,l.contact,l.interest,l.score,l.time]));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='portal-leads.csv';a.click();};
+el('sim').onclick=async()=>{openW();const seq=['Hello, I want to know the price of your service','Ana Silva, ana@example.com'];handle('Hello, I want to know the price of your service');await new Promise(r=>setTimeout(r,900));const f=document.querySelector('.leadform');if(f){f.querySelector('.ln').value='Ana Silva';f.querySelector('.lc').value='ana@example.com';f.querySelector('.li').value='Quote for monthly service';f.querySelector('button').click();}};
+renderLeads();openW();
+</script></body></html>

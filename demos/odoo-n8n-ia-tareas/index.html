@@ -1,0 +1,106 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Odoo + n8n + IA · Automatización de tareas · Demo de Pedro Carvalho</title>
+<style>
+:root{--ink:#10243e;--mut:#5b6475;--bg:#f4f6f8;--acc:#0f766e;--odoo:#714b67;--line:#e2e8f0;--red:#dc2626;--amb:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header.top small{opacity:.75}
+.badge{background:var(--amb);color:#1f1300;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#714b67,#10243e);color:#fff;padding:28px 22px}.hero .in{max-width:1200px;margin:0 auto}.hero h1{font-size:27px;margin:0 0 8px}.hero p{max-width:860px;opacity:.92;margin:0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;align-items:center}.flow span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:4px 11px;font-size:12.5px}.flow i{opacity:.6;font-style:normal}
+main{max-width:1200px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}@media(max-width:1000px){.g2{grid-template-columns:1fr}}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:12.5px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.mut{color:var(--mut)}.small{font-size:12.5px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi b{font-size:22px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;white-space:nowrap}.p-g{background:#dcfce7;color:#166534}.p-r{background:#fee2e2;color:#991b1b}.p-y{background:#fef3c7;color:#92400e}.p-b{background:#e0f2fe;color:#075985}.p-s{background:#f1f5f9;color:#334155}.p-o{background:#f3e8ff;color:#6b21a8}
+.nodes{display:flex;flex-direction:column;gap:8px}.node{border:1px solid var(--line);border-left:5px solid #cbd5e1;border-radius:10px;padding:8px 10px;background:#fcfdfd;transition:.3s}.node.on{border-left-color:var(--acc);background:#f0fdfa}.node b{display:block}.node .small{color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}.tl li{border-left:3px solid var(--line);padding:4px 0 10px 12px;position:relative;font-size:13px}.tl li:before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;background:#cbd5e1}.tl li.ok:before{background:var(--acc)}.tl li.stop:before{background:var(--red)}.tl li.wait:before{background:var(--amb)}.tl b{display:block}.tl .t{font-size:11.5px;color:var(--mut)}
+.bar2{height:8px;background:#e2e8f0;border-radius:8px;overflow:hidden;min-width:70px}.bar2 i{display:block;height:100%;background:var(--odoo)}
+pre{background:#0b1220;color:#d1fae5;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:300px;margin:0;white-space:pre-wrap}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+footer{max-width:1200px;margin:0 auto;padding:6px 22px 30px;color:var(--mut);font-size:12.5px}
+</style></head><body>
+<header class="top"><div><b>Day in Portugal</b> <small>· Demo preparada por Pedro Carvalho</small></div><span class="badge">DEMO INTERACTIVA · datos ficticios</span></header>
+<section class="hero"><div class="in"><h1>Odoo + n8n + IA: asignación y seguimiento automático de tareas del equipo</h1>
+<p>Prototipo del flujo propuesto: cuando se crea una tarea en Odoo, n8n la recoge, un agente de IA sugiere responsable y prioridad según habilidades y carga, la tarea se asigna en Odoo, y n8n vigila plazos, envía recordatorios y escala los bloqueos. Todo queda registrado para que el equipo lo pueda revisar y mantener.</p>
+<div class="flow"><span>1 · Tarea creada en Odoo</span><i>→</i><span>2 · n8n: webhook / tarea programada</span><i>→</i><span>3 · Agente IA: responsable + prioridad</span><i>→</i><span>4 · Asignación en Odoo (API)</span><i>→</i><span>5 · Seguimiento, recordatorios y escalado</span><i>→</i><span>6 · Resumen diario</span></div></div></section>
+<main>
+<div class="kpis"><div class="kpi"><span class="small mut">Tareas</span><b id="kAll">0</b></div><div class="kpi"><span class="small mut">Asignadas por la automatización</span><b id="kAuto">0</b></div><div class="kpi"><span class="small mut">Pendientes de asignar</span><b id="kPend">0</b></div><div class="kpi"><span class="small mut">Atrasadas / escaladas</span><b id="kLate">0</b></div></div>
+<div class="grid g2">
+ <div class="card"><h2>Odoo · Proyecto «Operaciones» (simulado)</h2>
+  <div class="row" style="margin-bottom:10px"><button id="run">▶ Ejecutar automatización</button><button class="alt" id="step">Paso a paso</button><button class="alt" id="day">⏩ Simular +1 día</button><button class="alt" id="reset">Reiniciar</button></div>
+  <table id="tasks"><thead><tr><th>Tarea</th><th>Tipo</th><th>Prioridad</th><th>Responsable</th><th>Plazo</th><th>Estado</th></tr></thead><tbody></tbody></table>
+  <h3>Carga del equipo</h3><table id="team"><thead><tr><th>Persona</th><th>Habilidades</th><th>Tareas abiertas</th><th>Carga</th></tr></thead><tbody></tbody></table>
+ </div>
+ <div class="card"><h2>Flujo n8n</h2><div class="nodes" id="nodes"></div>
+  <h3>Registro de ejecución</h3><ul class="tl" id="log"></ul>
+ </div>
+</div>
+<div class="grid g2">
+ <div class="card"><h2>Agente de IA · decisión explicada</h2><p class="small mut">Para cada tarea, el agente recibe la descripción, las habilidades y la carga actual, y devuelve un JSON validado. Si la confianza es baja, la tarea queda para revisión humana.</p><pre id="ai">—</pre></div>
+ <div class="card"><h2>Workflow n8n (descargable)</h2><p class="small mut">Esquema del workflow propuesto: Odoo Trigger → Code (preparar) → AI Agent → IF confianza → Odoo (asignar) → planificación de recordatorios. Credenciales siempre en su cuenta.</p>
+  <div class="row"><a id="dl" download="n8n-odoo-tareas-workflow.json"><button class="alt">⬇ Descargar workflow n8n (JSON)</button></a></div>
+  <h3>Reglas de seguimiento</h3><ul class="small"><li>Recordatorio al responsable 24 h antes del plazo.</li><li>Si vence sin cerrar: aviso al responsable y al coordinador.</li><li>Si sigue abierta 48 h después: escalado y marca «Bloqueada».</li><li>Resumen diario a las 08:30 con tareas abiertas, atrasadas y carga por persona.</li></ul>
+  <div class="note">Demo con datos ficticios. La integración real usa la API de Odoo (XML-RPC/JSON-RPC) y n8n alojado en su servidor o en n8n Cloud.</div></div>
+</div>
+</main>
+<footer>Demo preparada por Pedro Carvalho · Day in Portugal · Simulación sin conexión a Odoo ni a n8n reales.</footer>
+<script>
+const team=[{n:'Lucía',s:['Contabilidad','Informes'],c:5},{n:'Marco',s:['Soporte','Clientes'],c:5},{n:'Ana',s:['Contenido','Diseño'],c:4},{n:'Diego',s:['Sistemas','Odoo','Integraciones'],c:4}];
+const base=[
+ {id:'T-101',t:'Conciliar pagos de noviembre',k:'Contabilidad',p:'Alta',d:2,st:'Nueva',r:null},
+ {id:'T-102',t:'Responder incidencias de clientes',k:'Soporte',p:'Media',d:1,st:'Nueva',r:null},
+ {id:'T-103',t:'Actualizar fichas de producto web',k:'Contenido',p:'Baja',d:5,st:'Nueva',r:null},
+ {id:'T-104',t:'Revisar permisos de usuarios en Odoo',k:'Sistemas',p:'Alta',d:3,st:'Nueva',r:null},
+ {id:'T-105',t:'Preparar informe semanal de ventas',k:'Informes',p:'Media',d:2,st:'Nueva',r:null},
+ {id:'T-106',t:'Organizar reunión con proveedor',k:'Clientes',p:'Baja',d:4,st:'Nueva',r:null},
+ {id:'T-107',t:'Archivar contratos firmados',k:'Legal',p:'Baja',d:6,st:'Nueva',r:null}
+];
+const nodes=[['Odoo Trigger','Nueva tarea en project.task (webhook o sondeo cada 5 min)'],['Code · Preparar','Normaliza campos y lee carga y habilidades del equipo'],['AI Agent','Sugiere responsable, prioridad y motivo (JSON validado)'],['IF · Confianza ≥ 0,75','Si es menor, asigna a revisión del coordinador'],['Odoo · Asignar','Escribe user_ids, prioridad y fecha límite vía API'],['Schedule · Seguimiento','Recordatorios, avisos de vencimiento y escalado'],['Resumen diario','Email/Slack con estado del equipo']];
+let tasks,load,day,queue,busy=false;
+const el=id=>document.getElementById(id);
+const tag=(cls,txt)=>'<span class="pill '+cls+'">'+txt+'</span>';
+function init(){tasks=JSON.parse(JSON.stringify(base));load={};team.forEach(m=>load[m.n]=0);day=0;queue=tasks.map((_,i)=>i);el('log').innerHTML='<li class="wait"><b>Listo para ejecutar</b><span class="t">Pulse «Ejecutar automatización».</span></li>';el('ai').textContent='—';render();nodesRender(-1);}
+function nodesRender(a){el('nodes').innerHTML=nodes.map((n,i)=>'<div class="node '+(i===a?'on':'')+'"><b>'+(i+1)+'. '+n[0]+'</b><span class="small">'+n[1]+'</span></div>').join('');}
+function log(txt,sub,cls){const l=el('log');if(l.textContent.includes('Listo para'))l.innerHTML='';const li=document.createElement('li');li.className=cls||'ok';li.innerHTML='<b>'+txt+'</b><span class="t">Día '+day+' · '+(sub||'')+'</span>';l.prepend(li);}
+function statusPill(s){const m={'Nueva':'p-s','Asignada':'p-b','En curso':'p-o','Revisión humana':'p-y','Atrasada':'p-r','Bloqueada':'p-r','Hecha':'p-g'};return tag(m[s]||'p-s',s);}
+function render(){const tb=el('tasks').querySelector('tbody');tb.innerHTML=tasks.map(x=>{const left=x.d-day;return '<tr><td><b>'+x.id+'</b> '+x.t+'</td><td>'+x.k+'</td><td>'+tag(x.p==='Alta'?'p-r':x.p==='Media'?'p-y':'p-s',x.p)+'</td><td>'+(x.r||'<span class="mut">—</span>')+'</td><td>'+(x.st==='Hecha'?'—':left<0?tag('p-r','vencida'):left+' d')+'</td><td>'+statusPill(x.st)+'</td></tr>';}).join('');
+ const tt=el('team').querySelector('tbody');tt.innerHTML=team.map(m=>'<tr><td>'+m.n+'</td><td class="small">'+m.s.join(', ')+'</td><td>'+load[m.n]+'</td><td><div class="bar2"><i style="width:'+Math.min(100,load[m.n]/m.c*100)+'%"></i></div></td></tr>').join('');
+ el('kAll').textContent=tasks.length;el('kAuto').textContent=tasks.filter(x=>x.auto).length;el('kPend').textContent=tasks.filter(x=>!x.r).length;el('kLate').textContent=tasks.filter(x=>x.st==='Atrasada'||x.st==='Bloqueada').length;}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function processOne(){if(!queue.length)return false;const i=queue.shift();const x=tasks[i];
+ nodesRender(0);await wait(250);log(x.id+' recibida desde Odoo','Odoo Trigger');
+ nodesRender(1);await wait(250);
+ const cands=team.map(m=>({m,skill:m.s.includes(x.k),free:(m.c-load[m.n])/m.c})).map(c=>Object.assign(c,{score:(c.skill?0.6:0)+0.4*Math.max(0,c.free)})).sort((a,b)=>b.score-a.score);
+ const best=cands[0];const conf=best.skill?Math.min(0.97,0.78+best.free*0.2):0.42;
+ nodesRender(2);await wait(300);
+ const out={task:x.id,tipo:x.k,responsable_sugerido:best.skill?best.m.n:null,prioridad:x.p,confianza:+conf.toFixed(2),motivo:best.skill?best.m.n+' tiene la habilidad «'+x.k+'» y '+(best.m.c-load[best.m.n])+' huecos libres de '+best.m.c+'.':'Ningún miembro tiene la habilidad «'+x.k+'»; se propone revisión humana.',alternativas:cands.slice(1,3).map(c=>c.m.n)};
+ el('ai').textContent=JSON.stringify(out,null,2);
+ nodesRender(3);await wait(250);
+ if(conf<0.75){x.st='Revisión humana';log(x.id+' → revisión humana (confianza '+conf.toFixed(2)+')','IF · confianza baja','wait');}
+ else{nodesRender(4);await wait(250);x.r=best.m.n;x.auto=true;x.st='Asignada';load[best.m.n]++;log(x.id+' asignada a '+best.m.n,'Odoo · user_ids actualizado vía API');}
+ render();nodesRender(-1);return true;}
+el('step').onclick=async()=>{if(busy)return;busy=true;if(!await processOne())log('No hay tareas pendientes','','wait');busy=false;};
+el('run').onclick=async()=>{if(busy)return;busy=true;while(await processOne()){}log('Automatización completada',tasks.filter(x=>x.auto).length+' asignadas, '+tasks.filter(x=>x.st==='Revisión humana').length+' a revisión');busy=false;};
+el('day').onclick=()=>{day++;tasks.forEach(x=>{if(x.st==='Hecha')return;
+  if(x.r&&x.st==='Asignada'&&Math.random()<0.35){x.st='En curso';}
+  if(x.r&&(x.st==='En curso'||x.st==='Asignada')&&Math.random()<0.3){x.st='Hecha';load[x.r]--;log(x.id+' marcada como hecha por '+x.r,'Odoo · etapa actualizada');return;}
+  if(x.d-day<0){if(x.st==='Atrasada'&&day-x.d>=2){x.st='Bloqueada';log(x.id+' escalada: bloqueada','48 h tras vencer · aviso al coordinador','stop');}else if(x.st!=='Bloqueada'){x.st='Atrasada';log(x.id+' vencida','aviso al responsable y al coordinador','stop');}}
+  else if(x.r&&x.d-day===1){log('Recordatorio a '+x.r+': '+x.id+' vence mañana','Schedule · Seguimiento');}});
+ log('Resumen diario enviado','abiertas, atrasadas y carga por persona');render();};
+el('reset').onclick=init;
+const wf={name:'Odoo - Asignación y seguimiento de tareas',nodes:[
+ {name:'Odoo Trigger',type:'n8n-nodes-base.odooTrigger',parameters:{model:'project.task',event:'create'}},
+ {name:'Odoo · Equipo',type:'n8n-nodes-base.odoo',parameters:{resource:'custom',operation:'getAll',customResource:'hr.employee'}},
+ {name:'Preparar contexto',type:'n8n-nodes-base.code',parameters:{}},
+ {name:'AI Agent',type:'@n8n/n8n-nodes-langchain.agent',parameters:{text:'Sugiere responsable y prioridad. Devuelve JSON: responsable, prioridad, confianza, motivo.'}},
+ {name:'Confianza >= 0.75',type:'n8n-nodes-base.if',parameters:{}},
+ {name:'Odoo · Asignar',type:'n8n-nodes-base.odoo',parameters:{resource:'custom',operation:'update',customResource:'project.task'}},
+ {name:'Revisión coordinador',type:'n8n-nodes-base.odoo',parameters:{operation:'create',resource:'activity'}},
+ {name:'Seguimiento diario',type:'n8n-nodes-base.scheduleTrigger',parameters:{rule:'08:30'}},
+ {name:'Resumen diario',type:'n8n-nodes-base.emailSend',parameters:{}}],
+ connections:{'Odoo Trigger':{main:[[{node:'Odoo · Equipo',type:'main',index:0}]]}},note:'Esquema de demo; se ajusta a su versión de Odoo y a sus credenciales.'};
+el('dl').href=URL.createObjectURL(new Blob([JSON.stringify(wf,null,2)],{type:'application/json'}));
+init();
+</script></body></html>
