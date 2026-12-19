@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Scrap Order &amp; Kanta Slip Automation — Interactive Demo</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --card2: #0b1324; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --green: #22c55e; --green-dark: #15803d;
+    --blue: #38bdf8; --amber: #f59e0b; --wa-bg: #0b141a; --wa-in: #202c33; --wa-out: #005c4b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  header h1 { font-size: 1.35rem; font-weight: 700; }
+  header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { background: rgba(56,189,248,0.12); color: var(--blue); border: 1px solid rgba(56,189,248,0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+  .badge.g { background: rgba(34,197,94,0.12); color: var(--green); border-color: rgba(34,197,94,0.3); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .panel-h { padding: 12px 16px; background: rgba(15,23,42,0.55); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .panel-h h2 { font-size: 0.98rem; font-weight: 600; }
+  .panel-b { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .wa-chat { background: var(--wa-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 84%; padding: 8px 11px; border-radius: 8px; font-size: 0.86rem; white-space: pre-wrap; }
+  .msg.in { background: var(--wa-in); align-self: flex-start; border-top-left-radius: 2px; }
+  .msg.out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 2px; }
+  .msg .meta { font-size: 0.7rem; color: #94a3b8; margin-top: 3px; text-align: right; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { cursor: pointer; font-family: inherit; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); padding: 7px 11px; font-size: 0.82rem; font-weight: 500; transition: 0.15s; }
+  button:hover { border-color: var(--blue); color: var(--blue); }
+  button.primary { background: var(--green-dark); border-color: var(--green); color: #fff; }
+  button.primary:hover { background: #16a34a; color: #fff; }
+  .input-row { display: flex; gap: 8px; }
+  input[type="text"] { flex: 1; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; color: var(--text); font-size: 0.86rem; }
+  .slip-card { background: #f8fafc; color: #0f172a; border-radius: 8px; padding: 12px 14px; font-family: "Courier New", monospace; font-size: 0.8rem; border: 2px dashed #64748b; }
+  .slip-card h3 { text-align: center; font-size: 0.88rem; border-bottom: 1px dashed #94a3b8; padding-bottom: 4px; margin-bottom: 6px; }
+  .slip-row { display: flex; justify-content: space-between; margin: 2px 0; }
+  .json-box { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; color: #a5f3fc; overflow-x: auto; white-space: pre; }
+  .conf { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; }
+  .conf.ok { background: rgba(34,197,94,0.18); color: #4ade80; }
+  .conf.warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .tabs { display: flex; gap: 8px; }
+  .tab { padding: 5px 12px; font-size: 0.8rem; }
+  .tab.active { background: rgba(56,189,248,0.16); border-color: var(--blue); color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; background: rgba(15,23,42,0.4); }
+  .table-wrap { overflow-x: auto; }
+  .status-pill { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+  .st-confirmed { background: rgba(34,197,94,0.18); color: #4ade80; }
+  .st-dispatched { background: rgba(56,189,248,0.18); color: #38bdf8; }
+  .st-review { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>WhatsApp Scrap Order &amp; Weighbridge (Kanta) Slip Automation</h1>
+      <p>Interactive prototype: WhatsApp Business Cloud API + n8n + OpenAI GPT-4o / Vision + Google Sheets + Shkun ERP GST Export</p>
+    </div>
+    <div class="badges">
+      <span class="badge g">WhatsApp Cloud API</span>
+      <span class="badge">n8n / Make.com</span>
+      <span class="badge">OpenAI GPT-4o + Vision</span>
+      <span class="badge">Google Sheets + Shkun ERP CSV</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Left: WhatsApp Order Bot -->
+    <section class="panel">
+      <div class="panel-h">
+        <h2>1. WhatsApp Order &amp; Dispatch Assistant</h2>
+        <button onclick="resetChat()">Reset Chat</button>
+      </div>
+      <div class="panel-b">
+        <div class="wa-chat" id="chatBox"></div>
+        <div class="presets">
+          <button class="primary" onclick="runStep(1)">Step 1: Send Partial Order</button>
+          <button onclick="runStep(2)">Step 2: Reply Missing Details</button>
+          <button onclick="runStep(3)">Step 3: Confirm &amp; Save to Sheet</button>
+          <button onclick="runStep(4)">Step 4: Send Dispatch Update</button>
+        </div>
+        <div class="input-row">
+          <input id="customMsg" type="text" placeholder="Or type a custom WhatsApp message (e.g. 'Status of order ORD-1042')..." onkeydown="if(event.key==='Enter')sendCustom()">
+          <button onclick="sendCustom()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Weighbridge (Kanta) Slip Vision OCR -->
+    <section class="panel">
+      <div class="panel-h">
+        <h2>2. Weighbridge (Kanta) Slip Vision OCR</h2>
+        <span class="conf ok" id="ocrStatus">Ready — Select a slip</span>
+      </div>
+      <div class="panel-b">
+        <div class="presets">
+          <button class="primary" onclick="loadSlip(0)">Sample Slip A (Clear — HMS-1)</button>
+          <button onclick="loadSlip(1)">Sample Slip B (Low-clarity Tare — Review Flag)</button>
+        </div>
+        <div class="slip-card" id="slipPreview"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="primary" onclick="extractSlip()">Run OpenAI Vision Extraction</button>
+          <button onclick="saveSlipToSheet()" id="saveSlipBtn" disabled>Log Extracted Slip to Google Sheets</button>
+        </div>
+        <div class="json-box" id="ocrOutput">// Extracted JSON with per-field confidence will appear here...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom: Live Google Sheets & Shkun ERP Export -->
+  <section class="panel">
+    <div class="panel-h">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <h2>3. Live Google Sheets &amp; Shkun ERP GST Export</h2>
+        <div class="tabs">
+          <button class="tab active" id="tabOrders" onclick="switchTab('orders')">Orders &amp; Dispatch</button>
+          <button class="tab" id="tabSlips" onclick="switchTab('slips')">Weighbridge (Kanta) Slips</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="downloadCsv()">Download Shkun ERP GST CSV</button>
+        <button class="primary" onclick="downloadN8n()">Download n8n Workflow JSON</button>
+      </div>
+    </div>
+    <div class="panel-b">
+      <div class="table-wrap" id="sheetContainer"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Interactive prototype prepared by Pedro Carvalho — n8n, WhatsApp Business Cloud API, OpenAI GPT-4o Vision &amp; Google Sheets.</span>
+    <span>All credentials and accounts remain owned by the client.</span>
+  </footer>
+</div>
+
+<script>
+const orders = [
+  {
+    id: "ORD-1041", date: "2026-12-18", customer: "Guru Nanak Foundry Works",
+    scrap: "HMS-1 Iron Scrap", qty: "16.5 MT", rate: "₹34,200/MT",
+    address: "Focal Point Phase V, Ludhiana", vehicle: "PB-10-EX-7721 (Harpreet: +91-98xxx-xx112)",
+    payment: "50% Advance / 50% on Kanta Slip", gst: "03AAACG4821K1Z5 (18% GST)", status: "Dispatched"
+  }
+];
+
+const slips = [
+  {
+    slipNo: "KNT-88412", date: "2026-12-18 14:22", vehicle: "PB-10-EX-7721",
+    material: "HMS-1 Iron Scrap", gross: "26,940 kg", tare: "10,440 kg", net: "16,500 kg",
+    confidence: "99%", review: "Verified"
+  }
+];
+
+const sampleSlips = [
+  {
+    title: "SHREE BALAJI DHARAM KANTA — MANDI GOBINDGARH",
+    slipNo: "KNT-88509", date: "19-12-2026 11:08", vehicle: "PB-10-GX-4821",
+    material: "HMS-1 / Heavy Melting Scrap", gross: "28,450 kg", tare: "10,120 kg", net: "18,330 kg",
+    extracted: {
+      slip_number: "KNT-88509", date_time: "2026-12-19 11:08", vehicle_number: "PB-10-GX-4821",
+      scrap_type: "HMS-1 Iron Scrap", gross_weight_kg: 28450, tare_weight_kg: 10120, net_weight_kg: 18330,
+      weight_math_check: "PASS (28450 - 10120 = 18330)", confidence: 0.98, needs_human_review: false
+    }
+  },
+  {
+    title: "PUNJAB EXPRESS WEIGHBRIDGE — LUDHIANA",
+    slipNo: "KNT-88514", date: "19-12-2026 12:41", vehicle: "PB-08-DY-9104",
+    material: "CRCA / Bundle Scrap", gross: "24,200 kg", tare: "9,5?0 kg (smudged)", net: "14,620 kg",
+    extracted: {
+      slip_number: "KNT-88514", date_time: "2026-12-19 12:41", vehicle_number: "PB-08-DY-9104",
+      scrap_type: "CRCA Bundle Scrap", gross_weight_kg: 24200, tare_weight_kg: null, net_weight_kg: 14620,
+      weight_math_check: "REVIEW_REQUIRED (tare digit unclear)", confidence: 0.71, needs_human_review: true
+    }
+  }
+];
+
+let currentSlipIdx = 0;
+let lastExtracted = null;
+let currentTab = "orders";
+let orderAdded = false;
+
+function addMsg(side, text) {
+  const box = document.getElementById("chatBox");
+  const d = document.createElement("div");
+  d.className = "msg " + side;
+  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  d.innerHTML = text.replace(/</g, "&lt;") + '<div class="meta">' + (side === "out" ? "AI Assistant • " : "Customer • ") + t + "</div>";
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function resetChat() {
+  document.getElementById("chatBox").innerHTML = "";
+  addMsg("out", "Namaste! Welcome to Punjab Iron Scrap Trading Desk.\nSend your scrap order details or upload a Kanta (weighbridge) slip photo anytime.");
+}
+
+function runStep(n) {
+  if (n === 1) {
+    addMsg("in", "Hi, we need 18 MT HMS-1 scrap at ₹34,500/MT delivered to Gill Road, Ludhiana. Customer: Satluj Steel Castings.");
+    setTimeout(() => {
+      addMsg("out", "Got it! Captured so far:\n• Customer: Satluj Steel Castings\n• Scrap: HMS-1 | Qty: 18 MT | Rate: ₹34,500/MT\n• Delivery: Gill Road, Ludhiana\n\nTo confirm your order, please share:\n1) Vehicle number & driver contact\n2) Payment terms\n3) GSTIN (and any special instructions)");
+    }, 350);
+  } else if (n === 2) {
+    addMsg("in", "Vehicle PB-10-GX-4821, Driver Sukhwinder 98xxx-xx419. Payment: RTGS against Kanta slip. GSTIN: 03AABCS9120M1Z8. Unload before 6 PM.");
+    setTimeout(() => {
+      addMsg("out", "Thank you! Please confirm order summary:\n• Order Ref: ORD-1042\n• Customer: Satluj Steel Castings\n• Material: HMS-1 Scrap — 18 MT @ ₹34,500/MT\n• Base Value: ₹6,21,000 + 18% GST (₹1,11,780) = ₹7,32,780\n• Delivery: Gill Road, Ludhiana (unload before 6 PM)\n• Vehicle: PB-10-GX-4821 | Driver: Sukhwinder\n• Terms: RTGS against Kanta slip | GSTIN: 03AABCS9120M1Z8\n\nReply YES to confirm.");
+    }, 350);
+  } else if (n === 3) {
+    addMsg("in", "YES confirmed.");
+    setTimeout(() => {
+      addMsg("out", "Order ORD-1042 is confirmed and logged to Google Sheets + Shkun ERP export queue. We will send live dispatch and Kanta slip updates here.");
+      if (!orderAdded) {
+        orders.unshift({
+          id: "ORD-1042", date: "2026-12-19", customer: "Satluj Steel Castings",
+          scrap: "HMS-1 Iron Scrap", qty: "18.0 MT", rate: "₹34,500/MT",
+          address: "Gill Road, Ludhiana (before 6 PM)", vehicle: "PB-10-GX-4821 (Sukhwinder)",
+          payment: "RTGS against Kanta slip", gst: "03AABCS9120M1Z8 (18% GST)", status: "Confirmed"
+        });
+        orderAdded = true;
+        renderSheet();
+      }
+    }, 350);
+  } else if (n === 4) {
+    const target = orders.find(o => o.id === "ORD-1042") || orders[0];
+    target.status = "Dispatched";
+    renderSheet();
+    addMsg("out", "Dispatch Update (" + target.id + "):\nVehicle " + target.vehicle + " has left the yard after Kanta weighment.\nEstimated arrival: 2.5 hours. Invoice & GST summary ready for Shkun ERP.");
+  }
+}
+
+function sendCustom() {
+  const inp = document.getElementById("customMsg");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = "";
+  addMsg("in", txt);
+  setTimeout(() => {
+    if (/status|ord-1042|ord-1041/i.test(txt)) {
+      const o = orders[0];
+      addMsg("out", "Order " + o.id + " (" + o.customer + ") is currently: " + o.status + ".\nMaterial: " + o.scrap + " (" + o.qty + ") | Vehicle: " + o.vehicle + ".");
+    } else {
+      addMsg("out", "Thanks! GPT-4o parsed your message and checked required fields (customer, scrap type, quantity, rate, address, vehicle, payment terms, GSTIN). Reply with any missing item or upload a Kanta slip photo.");
+    }
+  }, 300);
+}
+
+function loadSlip(idx) {
+  currentSlipIdx = idx;
+  lastExtracted = null;
+  document.getElementById("saveSlipBtn").disabled = true;
+  const s = sampleSlips[idx];
+  document.getElementById("slipPreview").innerHTML =
+    "<h3>" + s.title + "</h3>" +
+    '<div class="slip-row"><span>Slip No: ' + s.slipNo + "</span><span>Date: " + s.date + "</span></div>" +
+    '<div class="slip-row"><span>Vehicle: ' + s.vehicle + "</span><span>Material: " + s.material + "</span></div>" +
+    '<div class="slip-row"><span>Gross Wt: <b>' + s.gross + "</b></span><span>Tare Wt: <b>" + s.tare + "</b></span></div>" +
+    '<div class="slip-row"><span>Net Wt: <b>' + s.net + "</b></span><span>Operator Sign: [OK]</span></div>";
+  document.getElementById("ocrStatus").className = "conf ok";
+  document.getElementById("ocrStatus").textContent = "Slip loaded — click Extract";
+  document.getElementById("ocrOutput").textContent = "// Click 'Run OpenAI Vision Extraction' to test structured JSON extraction...";
+}
+
+function extractSlip() {
+  const s = sampleSlips[currentSlipIdx];
+  lastExtracted = s;
+  document.getElementById("ocrOutput").textContent = JSON.stringify(s.extracted, null, 2);
+  const st = document.getElementById("ocrStatus");
+  if (s.extracted.needs_human_review) {
+    st.className = "conf warn";
+    st.textContent = "Flagged for Review (71% conf)";
+  } else {
+    st.className = "conf ok";
+    st.textContent = "Verified (98% conf — Math PASS)";
+  }
+  document.getElementById("saveSlipBtn").disabled = false;
+}
+
+function saveSlipToSheet() {
+  if (!lastExtracted) return;
+  const e = lastExtracted.extracted;
+  if (!slips.some(x => x.slipNo === e.slip_number)) {
+    slips.unshift({
+      slipNo: e.slip_number, date: e.date_time, vehicle: e.vehicle_number,
+      material: e.scrap_type, gross: e.gross_weight_kg + " kg",
+      tare: e.tare_weight_kg ? e.tare_weight_kg + " kg" : "REVIEW",
+      net: e.net_weight_kg + " kg",
+      confidence: Math.round(e.confidence * 100) + "%",
+      review: e.needs_human_review ? "Needs Review" : "Verified"
+    });
+  }
+  switchTab("slips");
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById("tabOrders").className = "tab" + (tab === "orders" ? " active" : "");
+  document.getElementById("tabSlips").className = "tab" + (tab === "slips" ? " active" : "");
+  renderSheet();
+}
+
+function renderSheet() {
+  const el = document.getElementById("sheetContainer");
+  if (currentTab === "orders") {
+    el.innerHTML = "<table><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Scrap &amp; Qty</th><th>Rate</th><th>Address</th><th>Vehicle / Driver</th><th>Terms &amp; GST</th><th>Status</th></tr></thead><tbody>" +
+      orders.map(o => "<tr><td><b>" + o.id + "</b></td><td>" + o.date + "</td><td>" + o.customer + "</td><td>" + o.scrap + "<br><span style='color:#94a3b8'>" + o.qty + "</span></td><td>" + o.rate + "</td><td>" + o.address + "</td><td>" + o.vehicle + "</td><td>" + o.payment + "<br><span style='color:#94a3b8'>" + o.gst + "</span></td><td><span class='status-pill " + (o.status === "Dispatched" ? "st-dispatched" : "st-confirmed") + "'>" + o.status + "</span></td></tr>").join("") +
+      "</tbody></table>";
+  } else {
+    el.innerHTML = "<table><thead><tr><th>Slip No</th><th>Date / Time</th><th>Vehicle</th><th>Scrap Type</th><th>Gross</th><th>Tare</th><th>Net</th><th>AI Conf.</th><th>Review</th></tr></thead><tbody>" +
+      slips.map(s => "<tr><td><b>" + s.slipNo + "</b></td><td>" + s.date + "</td><td>" + s.vehicle + "</td><td>" + s.material + "</td><td>" + s.gross + "</td><td>" + s.tare + "</td><td><b>" + s.net + "</b></td><td>" + s.confidence + "</td><td><span class='status-pill " + (s.review === "Verified" ? "st-confirmed" : "st-review") + "'>" + s.review + "</span></td></tr>").join("") +
+      "</tbody></table>";
+  }
+}
+
+function downloadFile(name, mime, content) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = name;
+  a.click();
+}
+
+function downloadCsv() {
+  const hdr = ["OrderID","Date","Customer","ScrapType","Quantity","Rate","Address","VehicleDriver","PaymentTerms","GST","Status"];
+  const rows = orders.map(o => [o.id,o.date,o.customer,o.scrap,o.qty,o.rate,o.address,o.vehicle,o.payment,o.gst,o.status].map(v => '"' + String(v).replace(/"/g,'""') + '"').join(","));
+  downloadFile("shkun-erp-scrap-orders-gst.csv", "text/csv", [hdr.join(","), ...rows].join("\n"));
+}
+
+function downloadN8n() {
+  const wf = {
+    name: "WhatsApp Scrap Order & Kanta Slip Automation",
+    nodes: [
+      { id: "1", name: "WhatsApp Cloud Webhook", type: "n8n-nodes-base.webhook", parameters: { path: "whatsapp-scrap-orders", httpMethod: "POST" } },
+      { id: "2", name: "Route Text vs Image", type: "n8n-nodes-base.switch", parameters: { rules: ["message.type == 'text'", "message.type == 'image'"] } },
+      { id: "3", name: "GPT-4o Order Intake & Follow-up", type: "@n8n/n8n-nodes-langchain.openAi", parameters: { model: "gpt-4o", responseFormat: "json_object" } },
+      { id: "4", name: "OpenAI Vision Kanta Slip OCR", type: "@n8n/n8n-nodes-langchain.openAi", parameters: { model: "gpt-4o", operation: "analyzeImage" } },
+      { id: "5", name: "Append Google Sheets (Orders / Slips)", type: "n8n-nodes-base.googleSheets", parameters: { operation: "appendOrUpdate" } },
+      { id: "6", name: "WhatsApp Reply & Dispatch Alert", type: "n8n-nodes-base.httpRequest", parameters: { method: "POST", url: "https://graph.facebook.com/v21.0/{{PHONE_ID}}/messages" } }
+    ]
+  };
+  downloadFile("n8n-whatsapp-scrap-order-workflow.json", "application/json", JSON.stringify(wf, null, 2));
+}
+
+resetChat();
+loadSlip(0);
+renderSheet();
+</script>
+</body>
+</html>
