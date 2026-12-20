@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Naver Shopping Research Automation · Demo by Pedro Carvalho</title>
+<style>
+:root{--ink:#0f2238;--mut:#5a6678;--bg:#f4f7f9;--card:#ffffff;--acc:#03c75a;--acc2:#0f766e;--line:#e2e8f0;--amb:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+header.top{background:var(--ink);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header.top small{opacity:.8}
+.badge{background:var(--acc);color:#042412;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#0b5d46,#0f2238);color:#fff;padding:24px 22px}
+.hero .in{max-width:1240px;margin:0 auto}
+.hero h1{font-size:25px;margin:0 0 8px}
+.hero p{max-width:880px;opacity:.92;margin:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps span{background:#ffffff1a;border:1px solid #ffffff38;border-radius:999px;padding:4px 11px;font-size:12px}
+main{max-width:1240px;margin:20px auto;padding:0 18px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,34,56,.04)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;color:var(--ink);background:#fff}
+input[type=text]{min-width:260px;flex:1}
+button{padding:9px 15px;border:0;border-radius:8px;font-weight:600;font-size:13.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--acc2);color:#fff}
+.btn-primary:hover{background:#0b5e58}
+.btn-excel{background:#1d6f42;color:#fff}
+.btn-excel:hover{background:#165834}
+.btn-ghost{background:#eef2f6;color:var(--ink)}
+.btn-ghost:hover{background:#e2e8f0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.presets small{color:var(--mut)}
+.chip{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer}
+.chip:hover{background:#d1fae5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi small{color:var(--mut);display:block;font-size:12px}
+.kpi strong{font-size:20px;color:var(--ink)}
+.log{background:#0b1726;color:#a7f3d0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:10px 12px;border-radius:8px;max-height:110px;overflow:auto;margin-top:10px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#f8fafc;color:#334155;font-weight:600;white-space:nowrap}
+tr:hover td{background:#f8fafc}
+.thumb{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#fff;flex-shrink:0}
+.prod-cell{display:flex;gap:10px;align-items:center;min-width:230px}
+.cat{font-size:11.5px;color:var(--mut);display:block;margin-top:2px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+.pill-free{background:#dcfce7;color:#166534}
+.pill-paid{background:#fef3c7;color:#92400e}
+.star{color:#d97706;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.arch ul{margin:8px 0 0;padding-left:18px;color:#334155}
+.arch li{margin-bottom:6px}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><strong>Naver Shopping Research Automation</strong> · <small>Interactive Prototype by Pedro Carvalho</small></div>
+  <span class="badge">Python + Excel (.xlsx) Workflow Demo</span>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <h1>Keyword-Driven Naver Shopping Extractor &amp; Excel Exporter</h1>
+    <p>Enter one or more Korean or English product keywords, collect structured Naver Shopping listings (prices, shipping fees, sellers, images, categories, ratings, reviews &amp; sales), filter results, and export a clean Excel-ready workbook in one click.</p>
+    <div class="steps">
+      <span>1. Keyword List Input (CLI / Excel)</span>
+      <span>2. Naver Shopping API + Headless Enrichment</span>
+      <span>3. Deduplication &amp; Normalization</span>
+      <span>4. Styled Excel (.xlsx) with Image URLs</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="card">
+    <div class="controls">
+      <input id="kwInput" type="text" value="무선 이어폰" placeholder="Enter Naver Shopping keyword (e.g. 무선 이어폰, 캠핑 의자, 비타민C 세럼)">
+      <select id="sortSelect">
+        <option value="sales">Sort: Sales Volume (High → Low)</option>
+        <option value="price_asc">Sort: Price (Low → High)</option>
+        <option value="rating">Sort: Rating (High → Low)</option>
+        <option value="reviews">Sort: Reviews (High → Low)</option>
+      </select>
+      <select id="shipFilter">
+        <option value="all">Shipping: All</option>
+        <option value="free">Free Shipping Only</option>
+      </select>
+      <button class="btn-primary" id="runBtn">Run Extraction</button>
+      <button class="btn-excel" id="exportBtn">Export Excel (.csv UTF-8 BOM)</button>
+    </div>
+    <div class="presets">
+      <small>Sample keyword presets (illustrative demo data):</small>
+      <span class="chip" data-kw="무선 이어폰">무선 이어폰 (Wireless Earbuds)</span>
+      <span class="chip" data-kw="캠핑 의자">캠핑 의자 (Camping Chair)</span>
+      <span class="chip" data-kw="비타민C 세럼">비타민C 세럼 (Vitamin C Serum)</span>
+    </div>
+    <div class="log" id="logBox">[ready] Waiting for keyword run...</div>
+  </section>
+
+  <section class="kpis" id="kpiStrip"></section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+      <strong id="tableTitle">Extracted Naver Shopping Results</strong>
+      <span class="note">Columns match requested schema: Product, Image URL, Category, Price, Shipping, Seller, Rating, Reviews, Sales</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product &amp; Category</th>
+            <th>Price (KRW)</th>
+            <th>Shipping Fee</th>
+            <th>Seller</th>
+            <th>Rating</th>
+            <th>Reviews</th>
+            <th>Est. Sales</th>
+            <th>Image URL</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card arch">
+      <strong>Production Python Workflow Architecture</strong>
+      <ul>
+        <li><strong>Input:</strong> Simple <code>keywords.txt</code> or Excel sheet with target keywords, page depth, and optional price/category filters.</li>
+        <li><strong>Hybrid Collector:</strong> Combines Naver Shopping Search API (fast structured fields: title, price, mallName, image, category1–4) with Playwright/HTTP enrichment for shipping fees, ratings, review counts, and purchase counts.</li>
+        <li><strong>Reliability:</strong> Built-in rate limiting, automatic retries with exponential backoff, deduplication by <code>productId</code>, and clean error logging.</li>
+        <li><strong>Excel Output (<code>openpyxl</code>):</strong> Auto-formatted <code>.xlsx</code> with frozen headers, filters, KRW currency formatting, clickable image/product links, and a Summary pivot tab per keyword.</li>
+      </ul>
+    </div>
+    <div class="card arch">
+      <strong>What You Receive</strong>
+      <ul>
+        <li>Easy-to-run Python script (one command: <code>python run_naver_research.py --keywords keywords.xlsx</code>) + optional double-click launcher.</li>
+        <li>Clean configuration file for API keys, max results per keyword, and output folder.</li>
+        <li>Sample <code>.xlsx</code> output verified with Korean Hangul encoding and clean column types (numbers stored as numbers for instant Excel formulas).</li>
+        <li>Short written setup guide (Windows &amp; macOS) — full handover, no recurring fees.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>Demo created by Pedro Carvalho · Illustrative sample data for Naver Shopping Research Automation workflow preview</footer>
+
+<script>
+const DATASETS = {
+  "무선 이어폰": [
+    {id:"NV-88102",name:"QCY T13 ANC 2 블루투스 무선 이어폰",cat:"디지털/가전 > 음향가전 > 블루투스 이어폰",price:24900,ship:0,seller:"QCY 공식스토어",rating:4.8,reviews:14820,sales:32400,color:"#0f766e",img:"https://shopping-phinf.pstatic.net/demo/qcy-t13-anc2.jpg"},
+    {id:"NV-88109",name:"삼성 갤럭시 버즈3 프로 SM-R630",cat:"디지털/가전 > 음향가전 > 블루투스 이어폰",price:219000,ship:0,seller:"삼성공식파트너 디지털존",rating:4.9,reviews:9340,sales:18900,color:"#1d4ed8",img:"https://shopping-phinf.pstatic.net/demo/buds3-pro.jpg"},
+    {id:"NV-88115",name:"브리츠 무선 노이즈캔슬링 이어폰 AcousticANC7",cat:"디지털/가전 > 음향가전 > 블루투스 이어폰",price:49800,ship:3000,seller:"브리츠 스마트스토어",rating:4.6,reviews:2190,sales:5120,color:"#7c3aed",img:"https://shopping-phinf.pstatic.net/demo/britz-anc7.jpg"},
+    {id:"NV-88121",name:"소니 WF-1000XM5 노이즈캔슬링 이어폰",cat:"디지털/가전 > 음향가전 > 블루투스 이어폰",price:289000,ship:0,seller:"소니코리아 공식몰",rating:4.9,reviews:6410,sales:11200,color:"#334155",img:"https://shopping-phinf.pstatic.net/demo/sony-xm5.jpg"},
+    {id:"NV-88134",name:"앤커 사운드코어 리버티4 NC 무선이어폰",cat:"디지털/가전 > 음향가전 > 블루투스 이어폰",price:89000,ship:2500,seller:"앤커 코리아",rating:4.8,reviews:5830,sales:14300,color:"#0369a1",img:"https://shopping-phinf.pstatic.net/demo/anker-l4nc.jpg"},
+    {id:"NV-88140",name:"JBL 웨이브 버즈 완전 무선 이어폰",cat:"디지털/가전 > 음향가전 > 블루투스 이어폰",price:54500,ship:3000,seller:"하만코리아 공식",rating:4.7,reviews:3110,sales:7450,color:"#c2410c",img:"https://shopping-phinf.pstatic.net/demo/jbl-wave.jpg"}
+  ],
+  "캠핑 의자": [
+    {id:"NV-55201",name:"카즈미 초경량 접이식 캠핑 릴렉스 체어",cat:"스포츠/레저 > 캠핑 > 캠핑가구 > 캠핑의자",price:42900,ship:0,seller:"카즈미 공식스토어",rating:4.8,reviews:7420,sales:16800,color:"#15803d",img:"https://shopping-phinf.pstatic.net/demo/kzm-chair.jpg"},
+    {id:"NV-55214",name:"헬리녹스 체어원 경량 백패킹 의자",cat:"스포츠/레저 > 캠핑 > 캠핑가구 > 캠핑의자",price:139000,ship:0,seller:"헬리녹스 아웃도어",rating:4.9,reviews:5180,sales:9600,color:"#0f766e",img:"https://shopping-phinf.pstatic.net/demo/helinox-one.jpg"},
+    {id:"NV-55228",name:"네이처하이크 문체어 휴대용 낚시 캠핑의자",cat:"스포츠/레저 > 캠핑 > 캠핑가구 > 캠핑의자",price:26800,ship:3000,seller:"네이처하이크 KR",rating:4.7,reviews:4290,sales:12100,color:"#b45309",img:"https://shopping-phinf.pstatic.net/demo/nh-moon.jpg"},
+    {id:"NV-55233",name:"코베아 와이드 로우 캠핑 체어",cat:"스포츠/레저 > 캠핑 > 캠핑가구 > 캠핑의자",price:58000,ship:3500,seller:"코베아 캠핑몰",rating:4.6,reviews:1870,sales:4320,color:"#475569",img:"https://shopping-phinf.pstatic.net/demo/kovea-low.jpg"},
+    {id:"NV-55249",name:"스노우라인 울트라 경량 캠핑체어 2개 세트",cat:"스포츠/레저 > 캠핑 > 캠핑가구 > 캠핑의자",price:69900,ship:0,seller:"스노우라인 공식",rating:4.8,reviews:3640,sales:8950,color:"#0369a1",img:"https://shopping-phinf.pstatic.net/demo/snowline-2p.jpg"}
+  ],
+  "비타민C 세럼": [
+    {id:"NV-31011",name:"구달 청귤 비타C 잡티 케어 세럼 50ml",cat:"화장품/미용 > 스킨케어 > 에센스",price:21900,ship:0,seller:"클리오 공식스토어",rating:4.9,reviews:28400,sales:64500,color:"#d97706",img:"https://shopping-phinf.pstatic.net/demo/goodal-vitc.jpg"},
+    {id:"NV-31024",name:"코스알엑스 더 비타민C 23 세럼 20g",cat:"화장품/미용 > 스킨케어 > 에센스",price:17500,ship:2500,seller:"코스알엑스 공식몰",rating:4.8,reviews:11200,sales:27300,color:"#ea580c",img:"https://shopping-phinf.pstatic.net/demo/cosrx-c23.jpg"},
+    {id:"NV-31039",name:"이니스프리 비타C 그린티 엔자임 잡티 토닝 세럼",cat:"화장품/미용 > 스킨케어 > 에센스",price:29400,ship:0,seller:"이니스프리 공식",rating:4.8,reviews:9150,sales:19800,color:"#16a34a",img:"https://shopping-phinf.pstatic.net/demo/innisfree-vitc.jpg"},
+    {id:"NV-31048",name:"미샤 비타씨플러스 잡티씨 탄력 앰플 30ml",cat:"화장품/미용 > 스킨케어 > 앰플",price:19800,ship:3000,seller:"에이블씨엔씨 공식",rating:4.7,reviews:6420,sales:14900,color:"#ca8a04",img:"https://shopping-phinf.pstatic.net/demo/missha-vitc.jpg"},
+    {id:"NV-31055",name:"닥터지 브라이트닝 비타C 앰플 50ml",cat:"화장품/미용 > 스킨케어 > 앰플",price:24500,ship:0,seller:"닥터지 브랜드스토어",rating:4.8,reviews:4890,sales:11400,color:"#0d9488",img:"https://shopping-phinf.pstatic.net/demo/drg-vitc.jpg"}
+  ]
+};
+
+let currentRows = [];
+let currentKw = "무선 이어폰";
+
+function krw(n){ return "₩" + n.toLocaleString("en-US"); }
+
+function getDataset(kw){
+  const clean = kw.trim();
+  if (DATASETS[clean]) return DATASETS[clean];
+  return DATASETS["무선 이어폰"].map((r,i)=>({
+    ...r,
+    id: "NV-99" + (100+i),
+    name: clean + " — 베스트셀러 모델 #" + (i+1),
+    cat: "네이버쇼핑 > 추천 카테고리 > " + clean
+  }));
+}
+
+function render(){
+  const sort = document.getElementById("sortSelect").value;
+  const ship = document.getElementById("shipFilter").value;
+  let rows = [...currentRows];
+  if (ship === "free") rows = rows.filter(r => r.ship === 0);
+  if (sort === "sales") rows.sort((a,b)=>b.sales-a.sales);
+  if (sort === "price_asc") rows.sort((a,b)=>a.price-b.price);
+  if (sort === "rating") rows.sort((a,b)=>b.rating-a.rating || b.reviews-a.reviews);
+  if (sort === "reviews") rows.sort((a,b)=>b.reviews-a.reviews);
+
+  const avgPrice = rows.length ? Math.round(rows.reduce((s,r)=>s+r.price,0)/rows.length) : 0;
+  const freeCount = rows.filter(r=>r.ship===0).length;
+  const totalRev = rows.reduce((s,r)=>s+r.reviews,0);
+  const totalSales = rows.reduce((s,r)=>s+r.sales,0);
+
+  document.getElementById("kpiStrip").innerHTML = `
+    <div class="kpi"><small>Products Collected</small><strong>${rows.length}</strong></div>
+    <div class="kpi"><small>Average Price</small><strong>${krw(avgPrice)}</strong></div>
+    <div class="kpi"><small>Free Shipping Share</small><strong>${rows.length?Math.round(freeCount/rows.length*100):0}%</strong></div>
+    <div class="kpi"><small>Total Reviews Analyzed</small><strong>${totalRev.toLocaleString("en-US")}</strong></div>
+    <div class="kpi"><small>Combined Est. Sales</small><strong>${totalSales.toLocaleString("en-US")}</strong></div>
+  `;
+
+  document.getElementById("tableTitle").textContent = `Extracted Naver Shopping Results — Keyword: "${currentKw}" (${rows.length} items)`;
+  document.getElementById("tbody").innerHTML = rows.map(r=>`
+    <tr>
+      <td>
+        <div class="prod-cell">
+          <div class="thumb" style="background:${r.color}">${r.id.slice(-3)}</div>
+          <div>
+            <strong>${r.name}</strong>
+            <span class="cat">${r.cat}</span>
+          </div>
+        </div>
+      </td>
+      <td><strong>${krw(r.price)}</strong></td>
+      <td>${r.ship===0?'<span class="pill pill-free">Free (₩0)</span>':'<span class="pill pill-paid">'+krw(r.ship)+'</span>'}</td>
+      <td>${r.seller}</td>
+      <td><span class="star">★ ${r.rating.toFixed(1)}</span></td>
+      <td>${r.reviews.toLocaleString("en-US")}</td>
+      <td>${r.sales.toLocaleString("en-US")}</td>
+      <td><code style="font-size:11px;color:#475569">${r.img}</code></td>
+    </tr>
+  `).join("");
+}
+
+function runExtraction(kw){
+  currentKw = kw.trim() || "무선 이어폰";
+  document.getElementById("kwInput").value = currentKw;
+  const log = document.getElementById("logBox");
+  const ts = new Date().toISOString().slice(11,19);
+  log.innerHTML = `[${ts}] Starting Naver Shopping search for keyword="${currentKw}"...<br>` +
+    `[${ts}] Fetching product listings, shipping fees, sellers, categories &amp; image URLs...<br>` +
+    `[${ts}] Enriching ratings, review counts &amp; sales metrics — deduplicating by productId...<br>` +
+    `[${ts}] Done! Structured dataset ready for Excel export.`;
+  currentRows = getDataset(currentKw);
+  render();
+}
+
+document.getElementById("runBtn").addEventListener("click", ()=>runExtraction(document.getElementById("kwInput").value));
+document.getElementById("sortSelect").addEventListener("change", render);
+document.getElementById("shipFilter").addEventListener("change", render);
+document.querySelectorAll(".chip").forEach(el=>el.addEventListener("click", ()=>runExtraction(el.dataset.kw)));
+
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const header = ["Keyword","Product ID","Product Name","Category","Price (KRW)","Shipping Fee (KRW)","Seller","Rating","Reviews","Est. Sales","Image URL"];
+  const lines = [header.join(",")].concat(currentRows.map(r=>[
+    currentKw, r.id, r.name, r.cat, r.price, r.ship, r.seller, r.rating, r.reviews, r.sales, r.img
+  ].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "naver-shopping-" + currentKw.replace(/\s+/g,"-") + ".csv";
+  a.click();
+});
+
+runExtraction("무선 이어폰");
+</script>
+</body>
+</html>
