@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>FormFlow — Excel-to-Website Form Automation · Demo by Pedro Carvalho</title>
+<style>
+:root{
+  --bg:#0b101b;--panel:#111827;--panel2:#162033;--line:rgba(148,163,184,.16);--line2:rgba(148,163,184,.28);
+  --ink:#f1f5f9;--mut:#94a3b8;--acc:#10b981;--acc2:#38bdf8;--warn:#f59e0b;--err:#ef4444;
+  --glass:rgba(15,23,42,.72);--rad:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 10% -10%,rgba(56,189,248,.12),transparent 55%),radial-gradient(900px 500px at 90% 0%,rgba(16,185,129,.10),transparent 50%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:13.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:var(--glass);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#10b981,#0ea5e9);display:grid;place-items:center;color:#04131c;font-weight:800;font-size:13px;box-shadow:0 4px 16px rgba(16,185,129,.28)}
+.pill{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.3);font-weight:600}
+.meta{color:var(--mut);font-size:12px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 44px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hero h1{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mut);max-width:720px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+button:hover,.btn:hover{background:#1e2b42;border-color:rgba(148,163,184,.45)}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(135deg,#10b981,#059669);border-color:rgba(16,185,129,.5);color:#031b12;box-shadow:0 6px 20px rgba(16,185,129,.24)}
+button.primary:hover{filter:brightness(1.06)}
+button.primary:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:var(--rad);padding:11px 14px}
+.kpi .lbl{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.kpi .val{font-size:21px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1.25fr .95fr;gap:14px;align-items:start}
+@media(max-width:1020px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.card-h{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.015)}
+.card-h h2{margin:0;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card-b{padding:14px}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.map-grid{grid-template-columns:1fr}}
+.map-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.02)}
+.map-row code{font-family:var(--mono);font-size:11.5px;color:#7dd3fc}
+select{background:#0b1322;color:var(--ink);border:1px solid var(--line2);border-radius:7px;padding:4px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;background:rgba(255,255,255,.02)}
+tr.active-row{background:rgba(56,189,248,.12)}
+tr.done-row{background:rgba(16,185,129,.06)}
+tr.err-row{background:rgba(239,68,68,.08)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.st.queued{background:rgba(148,163,184,.14);color:#cbd5e1}
+.st.running{background:rgba(56,189,248,.18);color:#7dd3fc}
+.st.ok{background:rgba(16,185,129,.18);color:#6ee7b7}
+.st.warn{background:rgba(245,158,11,.18);color:#fcd34d}
+.st.err{background:rgba(239,68,68,.18);color:#fca5a5}
+.form-sim{background:#0c1322;border:1px solid var(--line2);border-radius:10px;padding:14px}
+.browser-bar{display:flex;align-items:center;gap:6px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#334155}
+.dot.r{background:#ef4444}.dot.y{background:#f59e0b}.dot.g{background:#10b981}
+.urlbox{flex:1;background:#070c16;border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-family:var(--mono);font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11.5px;color:var(--mut)}
+.field input,.field textarea{background:#070c16;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;color:var(--ink);font-size:12.5px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+.field input.typing,.field textarea.typing{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+.field input.filled,.field textarea.filled{border-color:rgba(16,185,129,.55)}
+.prog-wrap{height:6px;background:rgba(148,163,184,.14);border-radius:999px;overflow:hidden;margin:10px 0}
+.prog{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .25s ease}
+.log{max-height:175px;overflow:auto;font-family:var(--mono);font-size:11.5px;background:#070c16;border:1px solid var(--line);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.log-line{color:#cbd5e1}.log-line .t{color:#64748b}.log-line.ok{color:#6ee7b7}.log-line.err{color:#fca5a5}.log-line.warn{color:#fcd34d}
+.codebox{font-family:var(--mono);font-size:11.5px;background:#070c16;border:1px solid var(--line);border-radius:9px;padding:11px;overflow:auto;max-height:200px;color:#cbd5e1;margin:0}
+.tabs{display:flex;gap:6px}
+.tab{padding:4px 9px;font-size:11.5px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--mut)}
+.tab.active{background:rgba(56,189,248,.16);color:#7dd3fc;border-color:rgba(56,189,248,.35)}
+.scroll-x{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">FF</div>
+    <span>FormFlow</span>
+    <span class="pill">Interactive Demo</span>
+  </div>
+  <div class="meta">Excel-to-Website Form Automation · Prepared by <strong>Pedro Carvalho</strong></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Excel-to-Website Form Automation</h1>
+      <p>Reads customer/contact rows from an Excel or CSV workbook, maps each column to the target website's form fields, validates required values, submits records automatically with retry handling, and writes an auditable status log.</p>
+    </div>
+    <div class="actions">
+      <label class="btn" title="Upload your own .csv file">
+        Upload CSV
+        <input id="csvUpload" type="file" accept=".csv,text/csv" style="display:none">
+      </label>
+      <button id="btnReset">Reset Queue</button>
+      <button id="btnDownloadPy">Download Python Script</button>
+      <button id="btnRun" class="primary">▶ Run Batch Automation</button>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">Records Loaded</div><div class="val" id="kTotal">6</div></div>
+    <div class="kpi"><div class="lbl">Submitted OK</div><div class="val" id="kOk" style="color:#6ee7b7">0</div></div>
+    <div class="kpi"><div class="lbl">Retried / Skipped</div><div class="val" id="kErr" style="color:#fcd34d">0</div></div>
+    <div class="kpi"><div class="lbl">Avg Time / Form</div><div class="val" id="kSpeed">—</div></div>
+  </section>
+
+  <section class="grid">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-h">
+          <h2>1. Column-to-Field Mapping</h2>
+          <span class="meta">Configurable per target website</span>
+        </div>
+        <div class="card-b">
+          <div class="map-grid" id="mapGrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h2>2. Excel / CSV Source Queue</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="btnAddRow" style="padding:4px 9px;font-size:11.5px">+ Add Sample Row</button>
+            <button id="btnExportLog" style="padding:4px 9px;font-size:11.5px">Export Results CSV</button>
+          </div>
+        </div>
+        <div class="scroll-x">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Status</th></tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-h">
+          <h2>3. Live Website Form Runner</h2>
+          <span class="meta" id="runnerState">Idle</span>
+        </div>
+        <div class="card-b">
+          <div class="form-sim">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <div class="urlbox">https://portal.example-client.com/contacts/new</div>
+            </div>
+            <div class="fgrid">
+              <div class="field"><label>Full Name (input[name="full_name"])</label><input id="f_name" readonly placeholder="Waiting for automation..."></div>
+              <div class="field"><label>Email (input[name="email"])</label><input id="f_email" readonly placeholder="Waiting..."></div>
+              <div class="field"><label>Phone (input[name="phone"])</label><input id="f_phone" readonly placeholder="Waiting..."></div>
+              <div class="field"><label>Company (input[name="company"])</label><input id="f_company" readonly placeholder="Waiting..."></div>
+              <div class="field full"><label>Notes (textarea[name="notes"])</label><textarea id="f_notes" rows="2" readonly placeholder="Waiting..."></textarea></div>
+            </div>
+            <div class="prog-wrap"><div class="prog" id="progBar"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)">
+              <span id="formFeedback">Ready to process queued Excel rows.</span>
+              <span id="progPct">0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h2>4. Execution Log &amp; Delivery Blueprint</h2>
+          <div class="tabs">
+            <button class="tab active" data-tab="log">Live Log</button>
+            <button class="tab" data-tab="code">Python Blueprint</button>
+          </div>
+        </div>
+        <div class="card-b">
+          <div id="tabLog" class="log"></div>
+          <pre id="tabCode" class="codebox" style="display:none"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DEFAULT_ROWS = [
+  { name:"Anita Sharma", email:"anita.sharma@northstar.in", phone:"+91 98201 44120", company:"Northstar Logistics", notes:"Priority onboarding — Q1 batch" },
+  { name:"David Miller", email:"d.miller@peakretail.co", phone:"+1 415 555 0194", company:"Peak Retail Group", notes:"Requested quote follow-up" },
+  { name:"Priya Nair", email:"priya.nair@keralatech.in", phone:"+91 98450 31902", company:"KeralaTech Systems", notes:"Enterprise renewal contact" },
+  { name:"Invalid Record Test", email:"not-an-email", phone:"+44 20 7946 0112", company:"Test Corp", notes:"Demonstrates pre-submit validation" },
+  { name:"Lucas Mendes", email:"lucas@atlantictrade.eu", phone:"+351 21 000 0142", company:"Atlantic Trade", notes:"Multi-branch account" },
+  { name:"Rohan Deshmukh", email:"rohan@vervehealth.in", phone:"+91 97650 88211", company:"Verve Health", notes:"Retry-safe submission example" }
+];
+
+const FORM_FIELDS = [
+  { key:"name", selector:'input[name="full_name"]', label:"Full Name" },
+  { key:"email", selector:'input[name="email"]', label:"Email" },
+  { key:"phone", selector:'input[name="phone"]', label:"Phone" },
+  { key:"company", selector:'input[name="company"]', label:"Company" },
+  { key:"notes", selector:'textarea[name="notes"]', label:"Notes" }
+];
+
+let columns = ["name","email","phone","company","notes"];
+let mapping = { name:"name", email:"email", phone:"phone", company:"company", notes:"notes" };
+let rows = DEFAULT_ROWS.map((r,i)=>({ ...r, _status:"queued", _msg:"" }));
+let running = false;
+
+const PYTHON_SCRIPT = `# run_form_bot.py — Starter Excel-to-Website Form Automation (Python + Playwright + openpyxl)
+import json, time, csv
+from pathlib import Path
+from openpyxl import load_workbook
+from playwright.sync_api import sync_playwright
+
+EXCEL_PATH = "contacts.xlsx"
+TARGET_URL = "https://your-target-website.com/form"
+FIELD_MAP = {
+    "Full Name": "input[name='full_name']",
+    "Email": "input[name='email']",
+    "Phone": "input[name='phone']",
+    "Company": "input[name='company']",
+    "Notes": "textarea[name='notes']",
+}
+SUBMIT_SELECTOR = "button[type='submit']"
+
+def run():
+    wb = load_workbook(EXCEL_PATH, read_only=True)
+    ws = wb.active
+    headers = [str(c.value).strip() for c in next(ws.iter_rows(min_row=1, max_row=1))]
+    results = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page()
+        for idx, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
+            rec = dict(zip(headers, row))
+            if not rec.get("Email") or "@" not in str(rec["Email"]):
+                results.append([idx, rec.get("Full Name"), "SKIPPED", "Invalid email"])
+                continue
+            for attempt in range(1, 3):
+                try:
+                    page.goto(TARGET_URL, wait_until="networkidle", timeout=20000)
+                    for col, sel in FIELD_MAP.items():
+                        page.fill(sel, str(rec.get(col) or ""))
+                    page.click(SUBMIT_SELECTOR)
+                    page.wait_for_load_state("networkidle", timeout=15000)
+                    results.append([idx, rec.get("Full Name"), "SUBMITTED", f"OK (attempt {attempt})"])
+                    break
+                except Exception as exc:
+                    if attempt == 2:
+                        results.append([idx, rec.get("Full Name"), "ERROR", str(exc)[:120]])
+                    time.sleep(1.5)
+        browser.close()
+
+    with open("submission_log.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["excel_row", "name", "status", "detail"])
+        w.writerows(results)
+    print(f"Done. Processed {len(results)} rows -> submission_log.csv")
+
+if __name__ == "__main__":
+    run()
+`;
+
+document.getElementById("tabCode").textContent = PYTHON_SCRIPT;
+
+function addLog(msg, cls=""){
+  const el = document.getElementById("tabLog");
+  const t = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const line = document.createElement("div");
+  line.className = "log-line " + cls;
+  line.innerHTML = `<span class="t">[${t}]</span> ${msg}`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function renderMapping(){
+  const grid = document.getElementById("mapGrid");
+  grid.innerHTML = FORM_FIELDS.map(f => `
+    <div class="map-row">
+      <div><div style="font-weight:600;font-size:12px">${f.label}</div><code>${f.selector}</code></div>
+      <select data-field="${f.key}">
+        ${columns.map(c => `<option value="${c}" ${mapping[f.key]===c?"selected":""}>Excel: ${c}</option>`).join("")}
+      </select>
+    </div>
+  `).join("");
+  grid.querySelectorAll("select").forEach(sel => {
+    sel.addEventListener("change", e => { mapping[e.target.dataset.field] = e.target.value; });
+  });
+}
+
+function renderTable(activeIdx=-1){
+  const body = document.getElementById("rowsBody");
+  body.innerHTML = rows.map((r, i) => {
+    const cls = i===activeIdx ? "active-row" : r._status==="ok" ? "done-row" : (r._status==="err"||r._status==="warn") ? "err-row" : "";
+    const badge = r._status==="queued" ? '<span class="st queued">Queued</span>'
+      : r._status==="running" ? '<span class="st running">Filling…</span>'
+      : r._status==="ok" ? '<span class="st ok">Submitted ✓</span>'
+      : r._status==="warn" ? '<span class="st warn">Retried → OK</span>'
+      : '<span class="st err">Skipped (Invalid)</span>';
+    return `<tr class="${cls}">
+      <td>${i+1}</td>
+      <td><strong>${r[mapping.name]||""}</strong></td>
+      <td style="font-family:var(--mono);font-size:11.5px">${r[mapping.email]||""}</td>
+      <td>${r[mapping.phone]||""}</td>
+      <td>${r[mapping.company]||""}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("kTotal").textContent = rows.length;
+  document.getElementById("kOk").textContent = rows.filter(r=>r._status==="ok"||r._status==="warn").length;
+  document.getElementById("kErr").textContent = rows.filter(r=>r._status==="err"||r._status==="warn").length;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function typeField(id, val){
+  const el = document.getElementById(id);
+  el.classList.remove("filled");
+  el.classList.add("typing");
+  el.value = "";
+  const s = String(val || "");
+  for (let i = 0; i <= s.length; i += Math.max(2, Math.ceil(s.length/8))) {
+    el.value = s.slice(0, i);
+    await sleep(22);
+  }
+  el.value = s;
+  el.classList.remove("typing");
+  el.classList.add("filled");
+}
+
+function clearForm(){
+  for (const id of ["f_name","f_email","f_phone","f_company","f_notes"]) {
+    const el = document.getElementById(id);
+    el.value = "";
+    el.classList.remove("typing","filled");
+  }
+}
+
+async function runBatch(){
+  if (running) return;
+  running = true;
+  const btn = document.getElementById("btnRun");
+  btn.disabled = true;
+  document.getElementById("runnerState").textContent = "Running batch…";
+  const t0 = performance.now();
+  addLog(`Started batch run for ${rows.length} Excel rows.`);
+
+  for (let i = 0; i < rows.length; i++){
+    const r = rows[i];
+    r._status = "running";
+    renderTable(i);
+    clearForm();
+    const name = r[mapping.name] || "";
+    const email = r[mapping.email] || "";
+    document.getElementById("formFeedback").textContent = `Processing row ${i+1}/${rows.length}: ${name}`;
+
+    if (!String(email).includes("@")) {
+      await sleep(220);
+      r._status = "err";
+      r._msg = "Invalid email format";
+      addLog(`Row ${i+1} (${name}): skipped — invalid email "${email}".`, "err");
+      renderTable(i);
+    } else {
+      await typeField("f_name", name);
+      await typeField("f_email", email);
+      await typeField("f_phone", r[mapping.phone]);
+      await typeField("f_company", r[mapping.company]);
+      await typeField("f_notes", r[mapping.notes]);
+      await sleep(160);
+      if (i === rows.length - 1 && rows.length >= 6) {
+        addLog(`Row ${i+1} (${name}): transient HTTP 503 — retrying automatically…`, "warn");
+        await sleep(300);
+        r._status = "warn";
+        r._msg = "Submitted on retry #2";
+        addLog(`Row ${i+1} (${name}): submitted successfully on retry #2.`, "ok");
+      } else {
+        r._status = "ok";
+        r._msg = "Submitted (HTTP 200)";
+        addLog(`Row ${i+1} (${name}): form submitted cleanly.`, "ok");
+      }
+      renderTable(i);
+    }
+    const pct = Math.round(((i+1)/rows.length)*100);
+    document.getElementById("progBar").style.width = pct + "%";
+    document.getElementById("progPct").textContent = pct + "%";
+  }
+
+  const elapsed = ((performance.now() - t0)/1000);
+  document.getElementById("kSpeed").textContent = (elapsed/rows.length).toFixed(2) + "s";
+  document.getElementById("runnerState").textContent = "Completed";
+  document.getElementById("formFeedback").textContent = `Batch finished in ${elapsed.toFixed(1)}s. Export CSV log for full audit trail.`;
+  addLog(`Batch complete. Ready to export submission_log.csv.`, "ok");
+  btn.disabled = false;
+  running = false;
+}
+
+document.getElementById("btnRun").addEventListener("click", runBatch);
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (running) return;
+  rows = rows.map(r => ({ ...r, _status:"queued", _msg:"" }));
+  clearForm();
+  document.getElementById("progBar").style.width = "0%";
+  document.getElementById("progPct").textContent = "0%";
+  document.getElementById("runnerState").textContent = "Idle";
+  document.getElementById("formFeedback").textContent = "Queue reset. Ready to run.";
+  document.getElementById("tabLog").innerHTML = "";
+  addLog("Queue reset.");
+  renderTable();
+});
+
+document.getElementById("btnAddRow").addEventListener("click", () => {
+  if (running) return;
+  const n = rows.length + 1;
+  rows.push({ name:`Contact #${n}`, email:`contact${n}@sample-client.com`, phone:"+91 98110 00" + (100+n), company:"Sample Co", notes:"Added live in demo", _status:"queued", _msg:"" });
+  renderTable();
+  addLog(`Added Contact #${n} to queue.`);
+});
+
+document.getElementById("btnExportLog").addEventListener("click", () => {
+  const header = ["row","name","email","status","detail"];
+  const lines = [header.join(","), ...rows.map((r,i)=>[i+1, r[mapping.name], r[mapping.email], r._status, r._msg||"queued"].map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(","))];
+  const blob = new Blob([lines.join("\n")], { type:"text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "form-automation-log.csv";
+  a.click();
+});
+
+document.getElementById("btnDownloadPy").addEventListener("click", () => {
+  const blob = new Blob([PYTHON_SCRIPT], { type:"text/x-python;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "run_form_bot.py";
+  a.click();
+});
+
+document.getElementById("csvUpload").addEventListener("change", async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const text = await file.text();
+  const lines = text.trim().split(/\r?\n/).map(l => l.split(",").map(c => c.trim().replace(/^"|"$/g,"")));
+  if (lines.length < 2) return;
+  columns = lines[0];
+  mapping = {
+    name: columns[0] || "", email: columns[1] || columns[0],
+    phone: columns[2] || columns[0], company: columns[3] || columns[0], notes: columns[4] || columns[0]
+  };
+  rows = lines.slice(1, 25).map(cols => {
+    const obj = { _status:"queued", _msg:"" };
+    columns.forEach((c, idx) => obj[c] = cols[idx] || "");
+    return obj;
+  });
+  renderMapping();
+  renderTable();
+  addLog(`Loaded ${rows.length} rows from ${file.name}.`, "ok");
+});
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const isLog = btn.dataset.tab === "log";
+    document.getElementById("tabLog").style.display = isLog ? "flex" : "none";
+    document.getElementById("tabCode").style.display = isLog ? "none" : "block";
+  });
+});
+
+renderMapping();
+renderTable();
+addLog("Demo ready. Click 'Run Batch Automation' to watch Excel rows fill and submit the form.");
+</script>
+</body>
+</html>
