@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CME MBOFD API Validator — Market Data Reconciliation Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090d16;
+    --panel: rgba(17, 24, 39, 0.72);
+    --panel-solid: #111827;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.12);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --err: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.12);
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+                radial-gradient(900px 500px at 85% 0%, rgba(99, 102, 241, 0.10), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(14px);
+    background: rgba(9, 13, 22, 0.78);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 12px; color: #fff;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+  }
+  .brand h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand span { font-size: 11px; color: var(--muted); display: block; }
+  .nav-tabs { display: flex; gap: 4px; background: rgba(15, 23, 42, 0.8); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+  .nav-tab {
+    background: transparent; border: none; color: var(--muted); padding: 5px 11px; border-radius: 6px;
+    font-size: 12px; font-weight: 500; cursor: pointer; transition: all .15s ease;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+  .actions { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    background: rgba(30, 41, 59, 0.7); color: var(--text); border: 1px solid var(--border-strong);
+    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: rgba(51, 65, 85, 0.8); border-color: rgba(148, 163, 184, 0.45); }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 40px; }
+  .banner {
+    background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 9px; padding: 9px 14px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 12px; color: #bae6fd;
+  }
+  .pill-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .sym-btn {
+    background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border); color: var(--muted);
+    padding: 5px 10px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .sym-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--panel); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .kpi:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+  .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-family: var(--mono); font-size: 21px; font-weight: 600; margin-top: 4px; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-err { color: var(--err); } .c-acc { color: var(--accent); }
+  .grid-main { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 1024px) { .grid-main { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+  }
+  .card-head {
+    padding: 11px 15px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .card-title { font-size: 13px; font-weight: 600; }
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px 15px; border-bottom: 1px solid var(--border); }
+  .chip {
+    background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); color: var(--muted);
+    padding: 3px 9px; border-radius: 99px; font-size: 11px; cursor: pointer; transition: all .15s ease;
+  }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .search {
+    margin-left: auto; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+    color: var(--text); padding: 4px 9px; border-radius: 6px; font-size: 12px; width: 170px; outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.45);
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); vertical-align: middle; }
+  tr.row-item { cursor: pointer; transition: background .12s ease; }
+  tr.row-item:hover { background: rgba(56, 189, 248, 0.06); }
+  tr.row-item.selected { background: rgba(56, 189, 248, 0.12); }
+  .mono { font-family: var(--mono); }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 600; font-family: var(--mono);
+  }
+  .b-err { background: var(--err-soft); color: var(--err); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-ok { background: var(--ok-soft); color: var(--ok); }
+  .b-acc { background: var(--accent-soft); color: var(--accent); }
+  .diff-box { padding: 14px 15px; display: flex; flex-direction: column; gap: 12px; }
+  .diff-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .meta-item { background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
+  .meta-item label { font-size: 10px; color: var(--muted); text-transform: uppercase; display: block; }
+  .meta-item span { font-family: var(--mono); font-size: 12px; }
+  .code-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 640px) { .code-split { grid-template-columns: 1fr; } }
+  pre {
+    background: #060911; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    font-family: var(--mono); font-size: 11px; overflow-x: auto; line-height: 1.55; color: #cbd5e1;
+  }
+  .hl-bad { background: rgba(248, 113, 113, 0.22); color: #fecaca; padding: 0 3px; border-radius: 3px; }
+  .hl-good { background: rgba(52, 211, 153, 0.20); color: #a7f3d0; padding: 0 3px; border-radius: 3px; }
+  .rec-box {
+    background: rgba(52, 211, 153, 0.06); border: 1px solid rgba(52, 211, 153, 0.22);
+    border-radius: 8px; padding: 10px 12px; font-size: 12px;
+  }
+  .rec-box strong { color: var(--ok); display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  textarea {
+    width: 100%; min-height: 180px; background: #060911; color: #e2e8f0;
+    border: 1px solid var(--border-strong); border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 11.5px; resize: vertical;
+  }
+  .pipeline-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .pipeline-grid { grid-template-columns: 1fr; } }
+  .step-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .step-num { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+  .step-card h3 { font-size: 13px; margin-bottom: 6px; }
+  .step-card p { font-size: 12px; color: var(--muted); }
+  footer {
+    margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11.5px; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">MB</div>
+    <div>
+      <h1>CME MBOFD API Validator</h1>
+      <span>Market-by-Order Feed Reconciliation &amp; Completeness Audit</span>
+    </div>
+  </div>
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-tab="audit">Discrepancy Audit</button>
+    <button class="nav-tab" data-tab="custom">Live JSON Tester</button>
+    <button class="nav-tab" data-tab="pipeline">Python Methodology</button>
+  </nav>
+  <div class="actions">
+    <button class="btn" id="btnCsv">Export CSV</button>
+    <button class="btn btn-primary" id="btnJson">Export Audit Report</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner">
+    <div><strong>Interactive Demo (Sample Data):</strong> Illustrates CME MBOFD raw feed vs. reference provider reconciliation. Switch contracts or paste your own JSON payloads in <em>Live JSON Tester</em>.</div>
+    <div class="pill-group" id="symbolPills"></div>
+  </div>
+
+  <section id="tab-audit" class="tab-panel active">
+    <div class="kpis" id="kpiRow"></div>
+    <div class="grid-main">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Detected Feed Discrepancies</span>
+          <span class="mono" style="font-size:11px;color:var(--muted)" id="tableCount"></span>
+        </div>
+        <div class="filter-bar">
+          <button class="chip active" data-type="ALL">All</button>
+          <button class="chip" data-type="MISSING_SEQ">Missing Seq</button>
+          <button class="chip" data-type="PRICE_DRIFT">Price Drift</button>
+          <button class="chip" data-type="SIZE_MISMATCH">Size Mismatch</button>
+          <button class="chip" data-type="TS_SKEW">Timestamp Skew</button>
+          <button class="chip" data-type="INCOMPLETE">Incomplete</button>
+          <input class="search" id="searchInput" placeholder="Filter seq / order_id..." />
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Seq #</th>
+                <th>Type</th>
+                <th>Severity</th>
+                <th>CME MBOFD</th>
+                <th>Reference Feed</th>
+                <th>Delta</th>
+              </tr>
+            </thead>
+            <tbody id="discBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Packet Diff Inspector</span>
+          <span class="badge b-acc" id="inspectorSeq">—</span>
+        </div>
+        <div class="diff-box" id="inspectorBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-custom" class="tab-panel">
+    <div class="card" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <div>
+          <div class="card-title">Run Live Browser-Side Reconciliation</div>
+          <div style="color:var(--muted);font-size:12px">Paste arrays of CME MBOFD records and Reference Provider records (<span class="mono">seq, order_id, side, price, qty, ts_ns</span>) to detect gaps, price/size mismatches, and missing fields instantly.</div>
+        </div>
+        <button class="btn btn-primary" id="runCustomBtn">Compare Feeds</button>
+      </div>
+      <div class="code-split">
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase">Raw CME MBOFD JSON</div>
+          <textarea id="rawInput"></textarea>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px;text-transform:uppercase">Reference Market Data Feed JSON</div>
+          <textarea id="refInput"></textarea>
+        </div>
+      </div>
+      <div id="customOutput" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="tab-pipeline" class="tab-panel">
+    <div class="pipeline-grid">
+      <div class="step-card">
+        <div class="step-num">01 / INGEST &amp; NORMALIZE</div>
+        <h3>Deterministic Schema Alignment</h3>
+        <p>Ingests raw CME MBOFD API payloads (FIX/SBE JSON or CSV dumps) and reference feed snapshots into normalized Polars/Pandas frames with nanosecond UTC timestamps and tick-aligned decimal prices (zero float rounding drift).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02 / 5-LAYER VALIDATION</div>
+        <h3>Completeness &amp; Accuracy Engine</h3>
+        <p>Checks monotonic <span class="mono">RptSeq</span> continuity (missing packets), order-level <span class="mono">MDOrderPriority</span> / price / qty equality, null or truncated fields, duplicate executions, and inter-feed clock skew thresholds.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03 / AUDIT DELIVERABLES</div>
+        <h3>Actionable Verification Report</h3>
+        <p>Outputs an executive summary, per-instrument accuracy scorecards, affected sequence ranges (CSV/Parquet), reproducible Python scripts, and root-cause remediation recommendations for feed ingestion.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Core Python Reconciliation Snippet (Production Architecture)</span></div>
+      <div style="padding:14px">
+<pre>from decimal import Decimal
+import polars as pl
+
+def reconcile_mbofd(cme_df: pl.DataFrame, ref_df: pl.DataFrame, max_skew_ms: int = 25):
+    # 1. Sequence gap check on raw CME MBOFD feed
+    seq_gaps = (
+        cme_df.sort("seq")
+        .with_columns((pl.col("seq") - pl.col("seq").shift(1)).alias("step"))
+        .filter(pl.col("step") > 1)
+    )
+    # 2. Outer join on (symbol, order_id, seq) to isolate missing/extra records
+    joined = cme_df.join(ref_df, on=["symbol", "order_id", "seq"], how="full", suffix="_ref")
+    discrepancies = joined.filter(
+        pl.col("price").is_null()
+        | pl.col("price_ref").is_null()
+        | (pl.col("price") != pl.col("price_ref"))
+        | (pl.col("qty") != pl.col("qty_ref"))
+        | ((pl.col("ts_ns") - pl.col("ts_ns_ref")).abs() > max_skew_ms * 1_000_000)
+    )
+    return {"seq_gaps": seq_gaps, "discrepancies": discrepancies}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Built by <strong>Pedro Carvalho</strong> — Python &amp; API Data Verification Specialist</span>
+    <span>Deliverable includes reproducible Python validator + CSV/JSON discrepancy logs + written verification report</span>
+  </footer>
+</main>
+
+<script>
+const DATASETS = {
+  ESZ6: {
+    label: "ESZ6 · E-mini S&P 500",
+    compared: 148250,
+    matchedPct: 99.94,
+    maxLatencyMs: 41.8,
+    window: "2026-12-18 14:30:00–15:00:00 UTC",
+    items: [
+      { seq: 9041182, type: "MISSING_SEQ", sev: "HIGH", cme: "— (absent)", ref: "ADD BID 5982.25 x 14", delta: "Gap: 3 msgs", orderId: "ORD-884120", raw: null, refObj: { seq: 9041182, order_id: "ORD-884120", action: "ADD", side: "BID", price: "5982.25", qty: 14, ts_ns: 1797604210441200000 }, rec: "Enable TCP replay / snapshot recovery on RptSeq gaps > 1 and alert when UDP multicast buffer drops packets during US open." },
+      { seq: 9041409, type: "PRICE_DRIFT", sev: "HIGH", cme: "5982.5000001", ref: "5982.50", delta: "+0.0000001", orderId: "ORD-884391", raw: { seq: 9041409, order_id: "ORD-884391", action: "MOD", side: "ASK", price: 5982.5000001, qty: 8, ts_ns: 1797604288110000000 }, refObj: { seq: 9041409, order_id: "ORD-884391", action: "MOD", side: "ASK", price: "5982.50", qty: 8, ts_ns: 1797604288110000000 }, rec: "Parse CME SBE mantissa/exponent using fixed-point Decimal instead of IEEE-754 float64 to eliminate tick-rounding drift." },
+      { seq: 9041955, type: "SIZE_MISMATCH", sev: "MED", cme: "qty: 22", ref: "qty: 18", delta: "+4 lots", orderId: "ORD-884902", raw: { seq: 9041955, order_id: "ORD-884902", action: "MOD", side: "BID", price: "5981.75", qty: 22, ts_ns: 1797604412004100000 }, refObj: { seq: 9041955, order_id: "ORD-884902", action: "MOD", side: "BID", price: "5981.75", qty: 18, ts_ns: 1797604412004100000 }, rec: "Reconcile partial-fill decrements before applying MDUpdateAction=Change so resting order size reflects executed volume." },
+      { seq: 9042310, type: "TS_SKEW", sev: "LOW", cme: "+41.8 ms", ref: "0.0 ms", delta: "41.8 ms", orderId: "ORD-885114", raw: { seq: 9042310, order_id: "ORD-885114", action: "ADD", side: "ASK", price: "5983.00", qty: 5, ts_ns: 1797604590041800000 }, refObj: { seq: 9042310, order_id: "ORD-885114", action: "ADD", side: "ASK", price: "5983.00", qty: 5, ts_ns: 1797604590000000000 }, rec: "Compare on exchange TransactTime (tag 60) rather than local API receipt timestamp to separate network jitter from feed inaccuracies." },
+      { seq: 9042881, type: "INCOMPLETE", sev: "MED", cme: "priority: null", ref: "priority: 41092", delta: "Null field", orderId: "ORD-885609", raw: { seq: 9042881, order_id: "ORD-885609", action: "ADD", side: "BID", price: "5981.50", qty: 11, priority: null, ts_ns: 1797604712900000000 }, refObj: { seq: 9042881, order_id: "ORD-885609", action: "ADD", side: "BID", price: "5981.50", qty: 11, priority: 41092, ts_ns: 1797604712900000000 }, rec: "Enforce schema validation on MDOrderPriority (tag 37707) at ingestion; flag records missing queue-priority metadata." }
+    ]
+  },
+  NQZ6: {
+    label: "NQZ6 · E-mini Nasdaq-100",
+    compared: 214900,
+    matchedPct: 99.89,
+    maxLatencyMs: 63.2,
+    window: "2026-12-18 14:30:00–15:00:00 UTC",
+    items: [
+      { seq: 4410290, type: "MISSING_SEQ", sev: "HIGH", cme: "— (absent)", ref: "DEL ASK 21410.50 x 3", delta: "Gap: 1 msg", orderId: "ORD-331002", raw: null, refObj: { seq: 4410290, order_id: "ORD-331002", action: "DEL", side: "ASK", price: "21410.50", qty: 3, ts_ns: 1797604300100000000 }, rec: "Missed cancel events leave phantom liquidity on the book; run periodic top-of-book checksum against reference snapshots." },
+      { seq: 4410812, type: "TS_SKEW", sev: "MED", cme: "+63.2 ms", ref: "0.0 ms", delta: "63.2 ms", orderId: "ORD-331488", raw: { seq: 4410812, order_id: "ORD-331488", action: "ADD", side: "BID", price: "21409.25", qty: 6, ts_ns: 1797604480063200000 }, refObj: { seq: 4410812, order_id: "ORD-331488", action: "ADD", side: "BID", price: "21409.25", qty: 6, ts_ns: 1797604480000000000 }, rec: "Batching on REST/WebSocket bridge adds >50ms burst lag during volatility spikes; switch to streaming frames or log exchange timestamps." },
+      { seq: 4411204, type: "SIZE_MISMATCH", sev: "HIGH", cme: "qty: 0", ref: "qty: 9", delta: "-9 lots", orderId: "ORD-331990", raw: { seq: 4411204, order_id: "ORD-331990", action: "ADD", side: "ASK", price: "21412.00", qty: 0, ts_ns: 1797604610000000000 }, refObj: { seq: 4411204, order_id: "ORD-331990", action: "ADD", side: "ASK", price: "21412.00", qty: 9, ts_ns: 1797604610000000000 }, rec: "Reject zero-quantity ADD events in the parser and log raw payload bytes to identify SBE field-offset misalignment." }
+    ]
+  },
+  GCZ6: {
+    label: "GCZ6 · Gold Futures",
+    compared: 89410,
+    matchedPct: 99.98,
+    maxLatencyMs: 19.4,
+    window: "2026-12-18 14:30:00–15:00:00 UTC",
+    items: [
+      { seq: 1189044, type: "PRICE_DRIFT", sev: "MED", cme: "2684.30", ref: "2684.40", delta: "-0.10", orderId: "ORD-771201", raw: { seq: 1189044, order_id: "ORD-771201", action: "MOD", side: "BID", price: "2684.30", qty: 4, ts_ns: 1797604391000000000 }, refObj: { seq: 1189044, order_id: "ORD-771201", action: "MOD", side: "BID", price: "2684.40", qty: 4, ts_ns: 1797604391000000000 }, rec: "Verify tick-size table for COMEX GC (0.10) and confirm out-of-order modify messages are sorted by RptSeq before state updates." },
+      { seq: 1189512, type: "INCOMPLETE", sev: "LOW", cme: "side: ''", ref: "side: ASK", delta: "Empty enum", orderId: "ORD-771680", raw: { seq: 1189512, order_id: "ORD-771680", action: "ADD", side: "", price: "2685.10", qty: 2, ts_ns: 1797604521000000000 }, refObj: { seq: 1189512, order_id: "ORD-771680", action: "ADD", side: "ASK", price: "2685.10", qty: 2, ts_ns: 1797604521000000000 }, rec: "Map CME MDEntryType ('0'=BID, '1'=ASK) explicitly with strict enum validation instead of defaulting unknown codes to empty strings." }
+    ]
+  }
+};
+
+let activeSym = "ESZ6";
+let activeFilter = "ALL";
+let selectedSeq = null;
+
+function renderSymbols() {
+  const box = document.getElementById("symbolPills");
+  box.innerHTML = Object.entries(DATASETS).map(([k, v]) =>
+    `<button class="sym-btn ${k===activeSym?'active':''}" data-sym="${k}">${v.label}</button>`
+  ).join("");
+  box.querySelectorAll(".sym-btn").forEach(b => b.onclick = () => {
+    activeSym = b.dataset.sym; selectedSeq = null; renderAll();
+  });
+}
+
+function renderKpis() {
+  const d = DATASETS[activeSym];
+  const high = d.items.filter(i => i.sev === "HIGH").length;
+  const kpis = [
+    { label: "Records Compared", val: d.compared.toLocaleString(), sub: d.window, cls: "c-acc" },
+    { label: "Exact Match Rate", val: d.matchedPct.toFixed(2) + "%", sub: "Price, qty, side & seq", cls: "c-ok" },
+    { label: "Discrepancies", val: d.items.length, sub: high + " high severity", cls: high ? "c-err" : "c-warn" },
+    { label: "Sequence Gaps", val: d.items.filter(i => i.type === "MISSING_SEQ").length, sub: "Monotonic RptSeq check", cls: "c-warn" },
+    { label: "Max Feed Skew", val: d.maxLatencyMs + " ms", sub: "CME vs reference clock", cls: "c-acc" }
+  ];
+  document.getElementById("kpiRow").innerHTML = kpis.map(k =>
+    `<div class="kpi"><div class="kpi-label">${k.label}</div><div class="kpi-val ${k.cls}">${k.val}</div><div class="kpi-sub">${k.sub}</div></div>`
+  ).join("");
+}
+
+function filteredItems() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  return DATASETS[activeSym].items.filter(i =>
+    (activeFilter === "ALL" || i.type === activeFilter) &&
+    (!q || String(i.seq).includes(q) || i.orderId.toLowerCase().includes(q) || i.type.toLowerCase().includes(q))
+  );
+}
+
+function renderTable() {
+  const rows = filteredItems();
+  document.getElementById("tableCount").textContent = `${rows.length} of ${DATASETS[activeSym].items.length} shown`;
+  if (!selectedSeq && rows.length) selectedSeq = rows[0].seq;
+  document.getElementById("discBody").innerHTML = rows.map(r => `
+    <tr class="row-item ${r.seq===selectedSeq?'selected':''}" data-seq="${r.seq}">
+      <td class="mono">${r.seq}</td>
+      <td><span class="badge b-acc">${r.type}</span></td>
+      <td><span class="badge ${r.sev==='HIGH'?'b-err':r.sev==='MED'?'b-warn':'b-ok'}">${r.sev}</span></td>
+      <td class="mono">${r.cme}</td>
+      <td class="mono">${r.ref}</td>
+      <td class="mono" style="color:var(--warn)">${r.delta}</td>
+    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px">No matching discrepancies</td></tr>`;
+  document.querySelectorAll("tr.row-item").forEach(tr => tr.onclick = () => {
+    selectedSeq = Number(tr.dataset.seq); renderTable(); renderInspector();
+  });
+}
+
+function renderInspector() {
+  const item = DATASETS[activeSym].items.find(i => i.seq === selectedSeq) || DATASETS[activeSym].items[0];
+  if (!item) return;
+  document.getElementById("inspectorSeq").textContent = `SEQ #${item.seq}`;
+  document.getElementById("inspectorBody").innerHTML = `
+    <div class="diff-meta">
+      <div class="meta-item"><label>Order ID</label><span>${item.orderId}</span></div>
+      <div class="meta-item"><label>Discrepancy Class</label><span>${item.type} (${item.sev})</span></div>
+    </div>
+    <div class="code-split">
+      <div>
+        <div style="font-size:10.5px;color:var(--err);margin-bottom:4px;font-weight:600">RAW CME MBOFD</div>
+        <pre>${item.raw ? JSON.stringify(item.raw, null, 2) : "// Record missing from CME MBOFD output"}</pre>
+      </div>
+      <div>
+        <div style="font-size:10.5px;color:var(--ok);margin-bottom:4px;font-weight:600">REFERENCE PROVIDER</div>
+        <pre>${JSON.stringify(item.refObj, null, 2)}</pre>
+      </div>
+    </div>
+    <div class="rec-box"><strong>Recommended Remediation</strong>${item.rec}</div>`;
+}
+
+function renderAll() { renderSymbols(); renderKpis(); renderTable(); renderInspector(); }
+
+document.querySelectorAll(".nav-tab").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+});
+
+document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  ch.classList.add("active");
+  activeFilter = ch.dataset.type;
+  renderTable(); renderInspector();
+});
+document.getElementById("searchInput").oninput = () => renderTable();
+
+function download(name, text, mime) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+  a.download = name; a.click();
+}
+document.getElementById("btnCsv").onclick = () => {
+  const rows = [["symbol","seq","order_id","type","severity","cme","reference","delta","recommendation"],
+    ...DATASETS[activeSym].items.map(i => [activeSym, i.seq, i.orderId, i.type, i.sev, i.cme, i.ref, i.delta, i.rec])];
+  download(`cme-mbofd-audit-${activeSym}.csv`, rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n"), "text/csv");
+};
+document.getElementById("btnJson").onclick = () => {
+  download(`cme-mbofd-verification-report-${activeSym}.json`, JSON.stringify({ symbol: activeSym, ...DATASETS[activeSym], generated_by: "Pedro Carvalho — CME MBOFD Validator" }, null, 2), "application/json");
+};
+
+// Seed custom JSON tester
+const sampleRaw = [
+  { seq: 1001, order_id: "A1", side: "BID", price: "5980.25", qty: 10, ts_ns: 1797604200000000000 },
+  { seq: 1002, order_id: "A2", side: "ASK", price: "5980.50001", qty: 5, ts_ns: 1797604200010000000 },
+  { seq: 1004, order_id: "A4", side: "BID", price: "5980.00", qty: 12, ts_ns: 1797604200080000000 }
+];
+const sampleRef = [
+  { seq: 1001, order_id: "A1", side: "BID", price: "5980.25", qty: 10, ts_ns: 1797604200000000000 },
+  { seq: 1002, order_id: "A2", side: "ASK", price: "5980.50", qty: 5, ts_ns: 1797604200010000000 },
+  { seq: 1003, order_id: "A3", side: "ASK", price: "5980.75", qty: 7, ts_ns: 1797604200020000000 },
+  { seq: 1004, order_id: "A4", side: "BID", price: "5980.00", qty: 8, ts_ns: 1797604200030000000 }
+];
+document.getElementById("rawInput").value = JSON.stringify(sampleRaw, null, 2);
+document.getElementById("refInput").value = JSON.stringify(sampleRef, null, 2);
+
+document.getElementById("runCustomBtn").onclick = () => {
+  const out = document.getElementById("customOutput");
+  try {
+    const raw = JSON.parse(document.getElementById("rawInput").value);
+    const ref = JSON.parse(document.getElementById("refInput").value);
+    const rawMap = new Map(raw.map(r => [r.seq, r]));
+    const refMap = new Map(ref.map(r => [r.seq, r]));
+    const allSeqs = [...new Set([...rawMap.keys(), ...refMap.keys()])].sort((a,b) => a-b);
+    const issues = [];
+    for (const s of allSeqs) {
+      const a = rawMap.get(s), b = refMap.get(s);
+      if (!a) { issues.push(`SEQ ${s}: MISSING in CME MBOFD (present in reference: ${b.order_id} ${b.side} ${b.price} x ${b.qty})`); continue; }
+      if (!b) { issues.push(`SEQ ${s}: EXTRA in CME MBOFD (absent in reference)`); continue; }
+      if (String(a.price) !== String(b.price)) issues.push(`SEQ ${s}: PRICE DRIFT (CME ${a.price} vs Ref ${b.price})`);
+      if (Number(a.qty) !== Number(b.qty)) issues.push(`SEQ ${s}: SIZE MISMATCH (CME ${a.qty} vs Ref ${b.qty})`);
+      const skewMs = Math.abs((a.ts_ns || 0) - (b.ts_ns || 0)) / 1e6;
+      if (skewMs > 25) issues.push(`SEQ ${s}: TIMESTAMP SKEW (${skewMs.toFixed(1)} ms)`);
+    }
+    out.innerHTML = issues.length
+      ? `<div class="rec-box" style="background:var(--err-soft);border-color:rgba(248,113,113,.3)"><strong style="color:var(--err)">${issues.length} Discrepancies Found across ${allSeqs.length} Sequences</strong><div class="mono" style="margin-top:6px">${issues.join("<br>")}</div></div>`
+      : `<div class="rec-box"><strong>100% Match</strong>All ${allSeqs.length} sequences match across price, quantity, and timestamp tolerance.</div>`;
+  } catch (e) {
+    out.innerHTML = `<div class="rec-box" style="background:var(--err-soft);border-color:rgba(248,113,113,.3)"><strong style="color:var(--err)">Invalid JSON</strong>${e.message}</div>`;
+  }
+};
+
+renderAll();
+</script>
+</body>
+</html>
