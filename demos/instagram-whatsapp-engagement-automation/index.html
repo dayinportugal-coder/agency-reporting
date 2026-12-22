@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IG &amp; WhatsApp Engagement Automation — Interactive Demo</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface-2: #182032;
+    --border: rgba(255,255,255,0.08);
+    --text: #eef2f8;
+    --muted: #93a1b8;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59,130,246,0.14);
+    --green: #10b981;
+    --green-soft: rgba(16,185,129,0.14);
+    --ig: #ec4899;
+    --ig-soft: rgba(236,72,153,0.14);
+    --wa: #22c55e;
+    --wa-soft: rgba(34,197,94,0.14);
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 0%, rgba(59,130,246,0.12), transparent 45%), var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .app { max-width: 1120px; margin: 0 auto; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 18px;
+    background: rgba(18,24,38,0.88); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #ec4899, #3b82f6, #22c55e);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff;
+  }
+  .brand h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand p { font-size: 12px; color: var(--muted); }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  }
+  .stat .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .val { font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+  .stat .sub { font-size: 11.5px; color: var(--green); margin-top: 2px; }
+  .tabs {
+    display: flex; gap: 6px; background: var(--surface); padding: 5px;
+    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; width: fit-content;
+  }
+  .tab {
+    border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: 150ms ease;
+  }
+  .tab.active { background: var(--accent); color: #fff; }
+  .tab:hover:not(.active) { color: var(--text); background: rgba(255,255,255,0.04); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  }
+  .card h2 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .card .hint { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 68px; }
+  .btn {
+    border: none; border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: 150ms ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); }
+  .queue-list { display: flex; flex-direction: column; gap: 10px; }
+  .q-item {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .b-ig { background: var(--ig-soft); color: #f9a8d4; }
+  .b-wa { background: var(--wa-soft); color: #86efac; }
+  .b-ok { background: var(--green-soft); color: #6ee7b7; }
+  .b-sched { background: var(--accent-soft); color: #93c5fd; }
+  .chat-box {
+    background: #0d1320; border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .msg {
+    max-width: 82%; padding: 9px 12px; border-radius: 11px; font-size: 13px;
+    animation: fadeIn 180ms ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .msg.user { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+  .msg.bot { align-self: flex-end; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.35); }
+  .msg .meta { font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+  .trigger-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .pipe {
+    margin-top: 16px; padding: 12px 16px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  .pipe strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">IW</div>
+      <div>
+        <h1>Instagram &amp; WhatsApp Engagement Hub</h1>
+        <p>Automated Content Scheduler • Instant Replies • Lead Qualification &amp; Sheets/CRM Sync</p>
+      </div>
+    </div>
+    <div class="pill-row">
+      <span class="pill"><span class="dot"></span>Meta Graph API Ready</span>
+      <span class="pill"><span class="dot"></span>WhatsApp Cloud API</span>
+      <span class="pill">Interactive Prototype — Pedro Carvalho</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">Scheduled Posts</div><div class="val" id="s-posts">3</div><div class="sub">Auto-publish queue active</div></div>
+    <div class="stat"><div class="label">Auto-Replies Sent</div><div class="val" id="s-replies">142</div><div class="sub">Avg response &lt; 2s</div></div>
+    <div class="stat"><div class="label">Leads Captured</div><div class="val" id="s-leads">3</div><div class="sub">Synced to Google Sheets / CRM</div></div>
+    <div class="stat"><div class="label">Manual Effort Saved</div><div class="val">84%</div><div class="sub">24/7 IG + WhatsApp coverage</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="scheduler">1. Content Scheduler</button>
+    <button class="tab" data-tab="simulator">2. Auto-Reply &amp; Lead Bot</button>
+    <button class="tab" data-tab="leads">3. Captured Leads (Sheets / CRM)</button>
+  </div>
+
+  <!-- TAB 1: SCHEDULER -->
+  <div class="panel active" id="tab-scheduler">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Schedule New Content</h2>
+        <p class="hint">Queue Instagram posts/reels or WhatsApp broadcasts for automatic publishing via Meta Business Suite / Graph API.</p>
+        <div class="form-row">
+          <div>
+            <label>Channel</label>
+            <select id="p-channel">
+              <option value="IG Post">Instagram Feed / Reel</option>
+              <option value="WA Broadcast">WhatsApp Broadcast</option>
+              <option value="IG + WA">Both (IG + WhatsApp)</option>
+            </select>
+          </div>
+          <div>
+            <label>Publish Date &amp; Time</label>
+            <input id="p-time" type="datetime-local" value="2026-12-23T10:00" />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Caption / Message</label>
+          <textarea id="p-caption" placeholder="Write your post caption or broadcast message...">New seasonal collection is live! Comment "INFO" below or message us on WhatsApp to receive the full catalog instantly.</textarea>
+        </div>
+        <button class="btn btn-primary" id="btn-add-post">+ Add to Auto-Publish Queue</button>
+      </div>
+
+      <div class="card">
+        <h2>Auto-Publish Queue</h2>
+        <p class="hint">Click "Publish Now" on any scheduled item to simulate webhook execution.</p>
+        <div class="queue-list" id="queue-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SIMULATOR -->
+  <div class="panel" id="tab-simulator">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Simulate Incoming Customer Interaction</h2>
+        <p class="hint">Test how the workflow handles Instagram comments, Instagram DMs, and WhatsApp messages using prepared answers and lead capture.</p>
+        <div class="trigger-grid">
+          <button class="btn btn-ghost" data-sim="ig-comment">IG Comment: "Price please?"</button>
+          <button class="btn btn-ghost" data-sim="ig-dm">IG DM: "Do you ship locally?"</button>
+          <button class="btn btn-ghost" data-sim="wa-msg">WhatsApp: "Hi, send catalog"</button>
+        </div>
+        <div class="chat-box" id="chat-box"></div>
+        <div style="display:flex; gap:8px;">
+          <input id="sim-input" placeholder="Reply as customer (e.g. 'Priya Sharma, +91 98201 44210, Catalog')" />
+          <button class="btn btn-primary" id="btn-send-sim">Send</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Active Prepared Answer Rules</h2>
+        <p class="hint">Editable rules stored in Google Sheets or n8n — no code changes needed to update replies.</p>
+        <table>
+          <thead><tr><th>Trigger</th><th>Channel</th><th>Instant Action</th></tr></thead>
+          <tbody>
+            <tr><td>"price", "cost", "how much"</td><td><span class="badge b-ig">IG Comment / DM</span></td><td>Send pricing reply + ask name &amp; WhatsApp</td></tr>
+            <tr><td>"catalog", "info", "menu"</td><td><span class="badge b-wa">WhatsApp</span></td><td>Send catalog link + qualify need &amp; contact</td></tr>
+            <tr><td>"ship", "delivery", "book"</td><td><span class="badge b-ig">IG + WA</span></td><td>Send FAQ answer + capture email/phone to CRM</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px; padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); font-size:12px; color:var(--muted);">
+          <strong style="color:var(--text);">Lead Capture Flow:</strong> When a customer replies with their name/phone/email, the webhook parses the details, deduplicates by contact, appends a row to Google Sheets / CRM, and alerts your team.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: LEADS -->
+  <div class="panel" id="tab-leads">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2>Captured Leads — Google Sheets / CRM Sync</h2>
+          <p class="hint" style="margin-bottom:0;">Automatically populated from Instagram comments, DMs, and WhatsApp conversations.</p>
+        </div>
+        <button class="btn btn-ghost" id="btn-export-csv">Export CSV</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Channel</th><th>Contact</th><th>Interest / Trigger</th><th>Status</th></tr>
+        </thead>
+        <tbody id="leads-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <div><strong>Workflow Architecture:</strong> Meta Graph API (IG Posts/Comments/DMs) + WhatsApp Cloud API &rarr; n8n / Python Webhook Engine &rarr; Prepared Answers &amp; Qualification &rarr; Google Sheets / CRM</div>
+    <div>Zero manual copy-paste &bull; Retry &amp; logging built in</div>
+  </div>
+</div>
+
+<script>
+const queue = [
+  { id: 1, channel: "IG Post", time: "2026-12-23 09:30", caption: "Behind the scenes of our latest delivery — comment INFO for details.", status: "Scheduled" },
+  { id: 2, channel: "WA Broadcast", time: "2026-12-23 14:00", caption: "Weekly update: reply CATALOG to browse our new arrivals.", status: "Scheduled" },
+  { id: 3, channel: "IG + WA", time: "2026-12-22 18:00", caption: "Customer spotlight & FAQ carousel.", status: "Published" }
+];
+
+const leads = [
+  { name: "Rohan Mehta", channel: "IG Comment", contact: "+91 98204 11890", interest: "Pricing inquiry", status: "Synced to Sheets" },
+  { name: "Ananya Verma", channel: "WhatsApp", contact: "ananya.v@example.com", interest: "Product catalog", status: "Synced to Sheets" },
+  { name: "Kabir Nair", channel: "IG DM", contact: "+91 98190 33201", interest: "Local delivery", status: "Synced to Sheets" }
+];
+
+let replyCount = 142;
+let activeChannel = "IG Comment";
+let awaitingDetails = false;
+
+function renderQueue() {
+  const el = document.getElementById("queue-list");
+  el.innerHTML = queue.map(item => `
+    <div class="q-item">
+      <div>
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:5px;">
+          <span class="badge ${item.channel.includes('WA') ? 'b-wa' : 'b-ig'}">${item.channel}</span>
+          <span style="font-size:11.5px; color:var(--muted);">${item.time}</span>
+        </div>
+        <div style="font-size:13px;">${item.caption}</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+        <span class="badge ${item.status === 'Published' ? 'b-ok' : 'b-sched'}">${item.status}</span>
+        ${item.status !== 'Published' ? `<button class="btn btn-ghost" style="padding:4px 8px; font-size:11px;" onclick="publishPost(${item.id})">Publish Now</button>` : ''}
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("s-posts").textContent = queue.length;
+}
+
+window.publishPost = function(id) {
+  const p = queue.find(x => x.id === id);
+  if (p) { p.status = "Published"; renderQueue(); }
+};
+
+function renderLeads() {
+  const body = document.getElementById("leads-body");
+  body.innerHTML = leads.map(l => `
+    <tr>
+      <td><strong>${l.name}</strong></td>
+      <td><span class="badge ${l.channel.includes('WhatsApp') ? 'b-wa' : 'b-ig'}">${l.channel}</span></td>
+      <td>${l.contact}</td>
+      <td>${l.interest}</td>
+      <td><span class="badge b-ok">${l.status}</span></td>
+    </tr>
+  `).join("");
+  document.getElementById("s-leads").textContent = leads.length;
+}
+
+function addMsg(role, meta, text) {
+  const box = document.getElementById("chat-box");
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.innerHTML = `<div class="meta">${meta}</div><div>${text}</div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function triggerSim(type) {
+  const box = document.getElementById("chat-box");
+  box.innerHTML = "";
+  awaitingDetails = true;
+  if (type === "ig-comment") {
+    activeChannel = "IG Comment";
+    addMsg("user", "Instagram Comment • @customer_ig", "Price please?");
+    setTimeout(() => {
+      replyCount++; document.getElementById("s-replies").textContent = replyCount;
+      addMsg("bot", "Instant Auto-Reply (1.1s) • Prepared Answer #1", "Hi! Thanks for commenting. Our packages start at ₹2,500. I've sent you a DM — could you share your name and WhatsApp number or email so we can send the full price list?");
+    }, 350);
+  } else if (type === "ig-dm") {
+    activeChannel = "IG DM";
+    addMsg("user", "Instagram DM • @customer_ig", "Do you ship locally?");
+    setTimeout(() => {
+      replyCount++; document.getElementById("s-replies").textContent = replyCount;
+      addMsg("bot", "Instant Auto-Reply (0.9s) • Prepared Answer #3", "Yes, we deliver within 24–48 hours! Please reply with your name, city, and phone/email so our team can confirm delivery availability.");
+    }, 350);
+  } else {
+    activeChannel = "WhatsApp";
+    addMsg("user", "WhatsApp Message • +91 98XXX XXXXX", "Hi, send catalog");
+    setTimeout(() => {
+      replyCount++; document.getElementById("s-replies").textContent = replyCount;
+      addMsg("bot", "WhatsApp Cloud API (0.8s) • Prepared Answer #2", "Hello! Here is our latest catalog link. To match you with the right options, could you share your name and email or what you're looking for?");
+    }, 350);
+  }
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("btn-add-post").addEventListener("click", () => {
+  const ch = document.getElementById("p-channel").value;
+  const tm = document.getElementById("p-time").value.replace("T", " ");
+  const cap = document.getElementById("p-caption").value.trim();
+  if (!cap) return;
+  queue.unshift({ id: Date.now(), channel: ch, time: tm, caption: cap, status: "Scheduled" });
+  renderQueue();
+});
+
+document.querySelectorAll("[data-sim]").forEach(b => {
+  b.addEventListener("click", () => triggerSim(b.dataset.sim));
+});
+
+document.getElementById("btn-send-sim").addEventListener("click", () => {
+  const inp = document.getElementById("sim-input");
+  const val = inp.value.trim();
+  if (!val) return;
+  addMsg("user", activeChannel + " • Customer", val);
+  inp.value = "";
+  const parts = val.split(",").map(s => s.trim());
+  const name = parts[0] || "New Lead";
+  const contact = parts[1] || "Captured via " + activeChannel;
+  const interest = parts[2] || "Automated inquiry";
+  leads.unshift({ name, channel: activeChannel, contact, interest, status: "Synced to Sheets" });
+  renderLeads();
+  setTimeout(() => {
+    replyCount++; document.getElementById("s-replies").textContent = replyCount;
+    addMsg("bot", "Lead Captured &amp; Synced • Google Sheets / CRM", `Thank you, ${name}! Your details (${contact}) have been saved and our team will follow up shortly.`);
+  }, 350);
+});
+
+document.getElementById("btn-export-csv").addEventListener("click", () => {
+  const rows = [["Name","Channel","Contact","Interest","Status"], ...leads.map(l => [l.name, l.channel, l.contact, l.interest, l.status])];
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "captured-leads.csv";
+  a.click();
+});
+
+renderQueue();
+renderLeads();
+triggerSim("ig-comment");
+</script>
+</body>
+</html>
