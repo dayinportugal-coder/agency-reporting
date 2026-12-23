@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jarvis — Local AI Data Analytics Assistant (Interactive Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: rgba(17, 24, 39, 0.78);
+    --panel-solid: #111827;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.25);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-2: #22d3ee;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(99,102,241,0.16), transparent 60%),
+                radial-gradient(900px 500px at 85% 0%, rgba(34,211,238,0.11), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(14px);
+    background: rgba(11, 15, 23, 0.82);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+  }
+  .brand h1 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand span { font-size: 11px; color: var(--muted); display: block; }
+  .pill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 500;
+    background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.28);
+  }
+  .badge.indigo { background: rgba(99,102,241,0.14); color: #a5b4fc; border-color: rgba(99,102,241,0.3); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .btn {
+    border: 1px solid var(--border-strong); background: rgba(30,41,59,0.7); color: var(--text);
+    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: rgba(51,65,85,0.85); border-color: rgba(148,163,184,0.45); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), #4f46e5); border-color: transparent; color: #fff;
+  }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .layout {
+    max-width: 1380px; margin: 0 auto; padding: 16px 20px 40px;
+    display: grid; grid-template-columns: 260px 1fr 360px; gap: 16px;
+  }
+  @media (max-width: 1120px) { .layout { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .source-item {
+    padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+    margin-bottom: 8px; cursor: pointer; transition: all .15s ease; background: rgba(15,23,42,0.5);
+  }
+  .source-item:hover { border-color: var(--border-strong); }
+  .source-item.active {
+    border-color: rgba(99,102,241,0.65); background: rgba(99,102,241,0.12);
+  }
+  .source-item strong { display: block; font-size: 12.5px; color: var(--text); }
+  .source-item small { color: var(--muted); font-size: 11px; }
+  .upload-zone {
+    border: 1px dashed rgba(99,102,241,0.45); border-radius: 9px; padding: 11px;
+    text-align: center; cursor: pointer; background: rgba(99,102,241,0.06); transition: .15s;
+    margin-top: 6px;
+  }
+  .upload-zone:hover { background: rgba(99,102,241,0.12); }
+  .clean-step {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 0; border-bottom: 1px solid rgba(148,163,184,0.08); font-size: 12px;
+  }
+  .clean-step:last-child { border-bottom: none; }
+  .tag-ok { color: #34d399; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: rgba(15,23,42,0.65); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+  }
+  .kpi label { font-size: 11px; color: var(--muted); display: block; }
+  .kpi .val { font-size: 19px; font-weight: 700; margin-top: 3px; letter-spacing: -0.02em; }
+  .kpi .delta { font-size: 11px; color: #34d399; margin-top: 2px; }
+  .kpi .delta.warn { color: var(--amber); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+  .tab {
+    padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 500;
+    color: var(--muted); cursor: pointer; border: 1px solid transparent; background: transparent;
+  }
+  .tab.active { color: var(--text); background: rgba(99,102,241,0.16); border-color: rgba(99,102,241,0.35); }
+  .chart-wrap {
+    background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .chart-header h3 { font-size: 13px; font-weight: 600; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 155px; padding-top: 10px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar {
+    width: 100%; max-width: 44px; border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    transition: height .35s cubic-bezier(.22,1,.36,1), filter .15s;
+    position: relative; cursor: pointer;
+  }
+  .bar:hover { filter: brightness(1.18); }
+  .bar-val { font-size: 10.5px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .bar-lbl { font-size: 11px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(148,163,184,0.09); }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .chat-panel { display: flex; flex-direction: column; height: calc(100vh - 96px); position: sticky; top: 68px; }
+  @media (max-width: 1120px) { .chat-panel { height: 540px; position: static; } }
+  .chat-controls { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  select {
+    background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 7px; padding: 5px 8px; font-size: 11.5px; flex: 1;
+  }
+  .chat-log {
+    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 9px;
+    padding-right: 4px; margin-bottom: 10px;
+  }
+  .msg {
+    padding: 9px 11px; border-radius: 10px; font-size: 12.2px; line-height: 1.5;
+    border: 1px solid var(--border);
+  }
+  .msg.ai { background: rgba(30,41,59,0.65); }
+  .msg.user { background: rgba(99,102,241,0.18); border-color: rgba(99,102,241,0.35); align-self: flex-end; max-width: 90%; }
+  .msg pre {
+    margin-top: 7px; background: #090d16; padding: 8px; border-radius: 7px; overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a5f3fc; border: 1px solid rgba(148,163,184,0.12);
+  }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chip {
+    font-size: 11px; padding: 4px 8px; border-radius: 999px; cursor: pointer;
+    background: rgba(30,41,59,0.8); border: 1px solid var(--border); color: #cbd5e1;
+  }
+  .chip:hover { border-color: var(--accent-2); color: #fff; }
+  .chat-input { display: flex; gap: 6px; }
+  .chat-input input {
+    flex: 1; background: rgba(15,23,42,0.85); border: 1px solid var(--border-strong);
+    border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 12.5px; outline: none;
+  }
+  .chat-input input:focus { border-color: var(--accent); }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2,6,23,0.72); backdrop-filter: blur(4px);
+    display: none; place-items: center; z-index: 60; padding: 16px;
+  }
+  .modal-bg.open { display: grid; }
+  .modal {
+    background: #0f172a; border: 1px solid var(--border-strong); border-radius: 14px;
+    max-width: 620px; width: 100%; padding: 18px;
+  }
+  .slide-card {
+    background: rgba(30,41,59,0.6); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; margin-bottom: 8px;
+  }
+  .slide-card strong { color: #a5b4fc; font-size: 12px; }
+  .footer-note {
+    text-align: center; color: var(--muted); font-size: 11px; margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">J</div>
+    <div>
+      <h1>Jarvis AI Analytics Assistant</h1>
+      <span>Interactive Prototype · Excel / CSV / SQL / Power BI · Self-Hosted Ollama</span>
+    </div>
+  </div>
+  <div class="pill-row">
+    <span class="badge"><span class="dot"></span>Ollama Local · €0 API Cost</span>
+    <span class="badge indigo">EN / हिंदी / Hinglish</span>
+    <button class="btn" onclick="exportPDF()">Export PDF</button>
+    <button class="btn primary" onclick="openPPTModal()">Export PPTX Deck</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT SIDEBAR: DATA SOURCES & AUTO-CLEANING -->
+  <aside style="display:flex; flex-direction:column; gap:14px;">
+    <section class="card">
+      <div class="card-title"><span>Data Connectors</span><span>4 Ready</span></div>
+      <div class="source-item active" data-ds="sales" onclick="selectDataset('sales', this)">
+        <strong>Q4_Retail_Sales.xlsx</strong>
+        <small>Excel · 12,480 rows · 9 cols</small>
+      </div>
+      <div class="source-item" data-ds="sql" onclick="selectDataset('sql', this)">
+        <strong>prod_analytics.orders (SQL)</strong>
+        <small>MySQL / Postgres · 48,210 rows</small>
+      </div>
+      <div class="source-item" data-ds="pbi" onclick="selectDataset('pbi', this)">
+        <strong>PowerBI_Regional_KPIs.csv</strong>
+        <small>Power BI Export · 4,920 rows</small>
+      </div>
+      <label class="upload-zone" for="csvInput">
+        <strong style="font-size:12px; color:#a5b4fc; display:block;">+ Upload Local CSV</strong>
+        <small style="color:var(--muted); font-size:11px;">Instant client-side parse &amp; profile</small>
+        <input id="csvInput" type="file" accept=".csv" style="display:none" onchange="handleCSVUpload(event)" />
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>Auto-Clean Pipeline</span><span id="cleanScore" class="tag-ok">99.4%</span></div>
+      <div id="cleanSteps"></div>
+      <button class="btn" style="width:100%; justify-content:center; margin-top:10px;" onclick="rerunCleaning()">Re-run Python Preprocessor</button>
+    </section>
+  </aside>
+
+  <!-- CENTER: ANALYTICS WORKSPACE -->
+  <section style="display:flex; flex-direction:column; gap:14px;">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('charts', this)">Interactive Visuals</button>
+        <button class="tab" onclick="switchTab('table', this)">Cleaned Preview</button>
+        <button class="tab" onclick="switchTab('code', this)">Python / SQL / Power BI</button>
+        <button class="tab" onclick="switchTab('arch', this)">Self-Hosted Stack</button>
+      </div>
+
+      <div id="tab-charts">
+        <div class="chart-wrap">
+          <div class="chart-header">
+            <h3 id="chartTitle">Monthly Revenue &amp; Margin Trend</h3>
+            <span style="font-size:11px; color:var(--muted);">Click any bar to inspect insight</span>
+          </div>
+          <div class="bars" id="barChart"></div>
+        </div>
+        <div class="chart-wrap" style="margin-bottom:0;">
+          <div class="chart-header">
+            <h3>Automated Anomaly &amp; Recommendation Feed</h3>
+            <span class="badge indigo">Local LLM Verified</span>
+          </div>
+          <div id="insightsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+
+      <div id="tab-table" style="display:none; overflow-x:auto;">
+        <table id="previewTable"></table>
+      </div>
+
+      <div id="tab-code" style="display:none;">
+        <p style="color:var(--muted); margin-bottom:8px; font-size:12px;">Auto-generated reproducible snippets for your Excel, SQL, Python, and Power BI workflows:</p>
+        <pre id="codeBlock" style="background:#090d16; padding:12px; border-radius:9px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#a5f3fc; overflow-x:auto; border:1px solid var(--border);"></pre>
+      </div>
+
+      <div id="tab-arch" style="display:none;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="slide-card">
+            <strong>Backend &amp; Data Engine</strong>
+            <p style="color:var(--muted); font-size:12px; margin-top:4px;">FastAPI + Python (Polars/Pandas + DuckDB + SQLAlchemy) for fast Excel/CSV/SQL ingestion and rule-based cleaning.</p>
+          </div>
+          <div class="slide-card">
+            <strong>Local AI Layer (Zero Paid API)</strong>
+            <p style="color:var(--muted); font-size:12px; margin-top:4px;">Ollama REST integration (Qwen 2.5 / Llama 3.1 / Mistral) with multilingual prompt templates for English, Hindi &amp; Hinglish.</p>
+          </div>
+          <div class="slide-card">
+            <strong>Export Engine (PDF &amp; PPTX)</strong>
+            <p style="color:var(--muted); font-size:12px; margin-top:4px;">Automated executive decks via <code>python-pptx</code> and print-ready analytics briefs via <code>WeasyPrint</code>.</p>
+          </div>
+          <div class="slide-card">
+            <strong>Full Ownership &amp; Modularity</strong>
+            <p style="color:var(--muted); font-size:12px; margin-top:4px;">Dockerized local deployment, modular plugin architecture for Power BI DAX/M scripts, 100% source code handover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-note">Prepared by Pedro Carvalho · Interactive Architecture &amp; UX Demo for Jarvis AI Analytics Assistant</div>
+  </section>
+
+  <!-- RIGHT PANEL: JARVIS LOCAL AI CHAT -->
+  <aside class="card chat-panel">
+    <div class="card-title"><span>Jarvis Copilot</span><span style="color:#34d399;">Online (Local)</span></div>
+    <div class="chat-controls">
+      <select id="modelSelect">
+        <option value="qwen2.5:14b">Ollama · qwen2.5:14b (Best Hindi/EN)</option>
+        <option value="llama3.1:8b">Ollama · llama3.1:8b (Fast)</option>
+        <option value="mistral-nemo">Ollama · mistral-nemo (SQL/Code)</option>
+      </select>
+      <select id="langSelect" style="max-width:110px;">
+        <option value="hinglish">Hinglish</option>
+        <option value="en">English</option>
+        <option value="hi">हिंदी (Hindi)</option>
+      </select>
+    </div>
+
+    <div class="chat-log" id="chatLog">
+      <div class="msg ai">
+        <strong>Jarvis:</strong> Namaste! Dataset load aur auto-clean ho gaya hai. Aap English, Hindi ya Hinglish mein koi bhi KPI, anomaly, SQL query ya Power BI DAX formula pooch sakte hain.
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip" onclick="askPreset('growth')">Top growth driver?</span>
+      <span class="chip" onclick="askPreset('hinglish')">Hinglish summary do</span>
+      <span class="chip" onclick="askPreset('sql')">Generate SQL + DAX</span>
+      <span class="chip" onclick="askPreset('anomaly')">Detect anomalies</span>
+    </div>
+
+    <form class="chat-input" onsubmit="handleChat(event)">
+      <input id="chatField" placeholder="Ask Jarvis in EN / Hindi / Hinglish..." />
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </aside>
+</main>
+
+<!-- PPTX EXPORT PREVIEW MODAL -->
+<div class="modal-bg" id="pptModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:15px;">PowerPoint (PPTX) Executive Deck Preview</h3>
+      <button class="btn" onclick="document.getElementById('pptModal').classList.remove('open')">Close</button>
+    </div>
+    <p style="color:var(--muted); font-size:12px; margin-bottom:12px;">In production, <code>python-pptx</code> compiles these slides automatically with embedded high-DPI charts and bilingual executive notes:</p>
+    <div id="pptSlides"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn" onclick="downloadDeckSummary()">Download Slide Outline (.txt)</button>
+      <button class="btn primary" onclick="exportPDF()">Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATASETS = {
+  sales: {
+    name: 'Q4_Retail_Sales.xlsx',
+    kpis: [
+      { label: 'Total Revenue', val: '€482.6K', delta: '+18.4% vs Q3' },
+      { label: 'Gross Margin', val: '34.8%', delta: '+2.1 pts' },
+      { label: 'Active SKUs', val: '1,248', delta: '99.4% clean' },
+      { label: 'Nulls / Dupes Fixed', val: '312 rows', delta: 'Auto-repaired', warn: true }
+    ],
+    cleanSteps: [
+      ['Removed exact duplicates', '84 rows'],
+      ['Imputed missing unit_cost (median)', '142 cells'],
+      ['Standardized ISO dates & EUR/INR FX', '12,480 rows'],
+      ['Flagged 3σ discount outliers', '19 rows']
+    ],
+    chartTitle: 'Monthly Revenue by Region (€K)',
+    bars: [
+      { lbl: 'Jul', val: 62 }, { lbl: 'Aug', val: 71 }, { lbl: 'Sep', val: 76 },
+      { lbl: 'Oct', val: 88 }, { lbl: 'Nov', val: 96 }, { lbl: 'Dec', val: 112 }
+    ],
+    insights: [
+      'West & Metro clusters drove 61% of Q4 incremental margin after SKU bundle pricing.',
+      'Detected 19 anomalous >45% manual discounts in Electronics — potential €14.2K margin recovery.',
+      'Power BI ready: generated star-schema export + YoY DAX measure.'
+    ],
+    headers: ['Month', 'Region', 'Category', 'Orders', 'Revenue (€)', 'Margin %'],
+    rows: [
+      ['2026-10', 'West', 'Electronics', '1,420', '€88,400', '33.2%'],
+      ['2026-11', 'North', 'Home & Kitchen', '1,685', '€96,150', '35.9%'],
+      ['2026-12', 'South', 'Accessories', '2,110', '€112,300', '36.4%'],
+      ['2026-12', 'East', 'Apparel', '980', '€54,900', '32.1%']
+    ],
+    code: `# Python (Polars) + SQL + Power BI DAX generated by Jarvis (Ollama)
+import polars as pl
+df = pl.read_excel("Q4_Retail_Sales.xlsx").unique().with_columns(
+    pl.col("unit_cost").fill_null(pl.col("unit_cost").median())
+)
+
+-- SQL Equivalent
+SELECT region, SUM(revenue_eur) AS total_rev,
+       ROUND(AVG(margin_pct), 2) AS avg_margin
+FROM retail_sales_clean GROUP BY region ORDER BY total_rev DESC;
+
+// Power BI DAX Measure
+Margin Recovery Potential = CALCULATE(SUM(Sales[DiscountAmt]), Sales[DiscountPct] > 0.45)`
+  },
+  sql: {
+    name: 'prod_analytics.orders (SQL)',
+    kpis: [
+      { label: 'Net MRR', val: '€128.4K', delta: '+11.2% MoM' },
+      { label: 'Churn Rate', val: '2.1%', delta: '-0.6 pts improved' },
+      { label: 'SQL Latency', val: '42 ms', delta: 'DuckDB cached' },
+      { label: 'Schema Drift Checks', val: 'Passed', delta: '0 breaking cols' }
+    ],
+    cleanSteps: [
+      ['Normalized UTC timestamps', '48,210 rows'],
+      ['Joined customer_tier lookup', '100% matched'],
+      ['Removed test/internal accounts', '214 rows'],
+      ['Computed 30/60/90d cohort keys', 'Done']
+    ],
+    chartTitle: 'Weekly Active Cohorts & Net MRR (€K)',
+    bars: [
+      { lbl: 'W45', val: 84 }, { lbl: 'W46', val: 91 }, { lbl: 'W47', val: 98 },
+      { lbl: 'W48', val: 109 }, { lbl: 'W49', val: 118 }, { lbl: 'W50', val: 128 }
+    ],
+    insights: [
+      'Annual plan upgrades rose 27% after onboarding automation in Week 48.',
+      '2 enterprise accounts show 40% drop in API usage — flagged for retention outreach.',
+      'Auto-indexed SQL view reduced Power BI refresh time from 6m to 18s.'
+    ],
+    headers: ['Cohort', 'Plan', 'Accounts', 'Net MRR (€)', 'Retention %', 'Health'],
+    rows: [
+      ['2026-Q3', 'Pro', '412', '€49,440', '97.8%', 'Healthy'],
+      ['2026-Q3', 'Enterprise', '38', '€53,200', '98.9%', 'Healthy'],
+      ['2026-Q4', 'Starter', '620', '€25,760', '94.1%', 'Watch']
+    ],
+    code: `-- SQL Cohort Retention generated by Jarvis (Ollama)
+WITH cohorts AS (
+  SELECT customer_id, DATE_TRUNC('month', MIN(created_at)) AS cohort_month
+  FROM prod_analytics.orders GROUP BY 1
+)
+SELECT cohort_month, COUNT(DISTINCT customer_id) AS customers,
+       SUM(amount_eur) AS net_mrr
+FROM cohorts JOIN prod_analytics.orders USING (customer_id)
+GROUP BY 1 ORDER BY 1 DESC;`
+  },
+  pbi: {
+    name: 'PowerBI_Regional_KPIs.csv',
+    kpis: [
+      { label: 'On-Time SLA', val: '96.2%', delta: '+3.4% vs target' },
+      { label: 'Avg Fulfillment', val: '1.8 days', delta: '-0.4 days faster' },
+      { label: 'Cost / Order', val: '€4.15', delta: '-8.2% YoY' },
+      { label: 'Anomalies Flagged', val: '7 hubs', delta: 'Needs review', warn: true }
+    ],
+    cleanSteps: [
+      ['Trimmed whitespace & hub codes', '4,920 rows'],
+      ['Converted string % to float', '3 columns'],
+      ['Filled missing SLA target (95%)', '28 rows'],
+      ['Validated Power BI date hierarchy', 'Passed']
+    ],
+    chartTitle: 'Hub Efficiency Index by Zone',
+    bars: [
+      { lbl: 'Hub-A', val: 92 }, { lbl: 'Hub-B', val: 87 }, { lbl: 'Hub-C', val: 96 },
+      { lbl: 'Hub-D', val: 78 }, { lbl: 'Hub-E', val: 95 }, { lbl: 'Hub-F', val: 98 }
+    ],
+    insights: [
+      'Hub-D dropped to 78% SLA due to carrier bottleneck on Mondays — shift cutoff by 2h.',
+      'Hub-F leads cost efficiency at €3.62/order; replicate pick-pack batching across Hub-B.'
+    ],
+    headers: ['Hub', 'Region', 'Orders', 'SLA %', 'Cost/Order', 'Status'],
+    rows: [
+      ['Hub-C', 'West', '1,120', '96.4%', '€3.95', 'Optimal'],
+      ['Hub-D', 'North', '840', '78.2%', '€4.88', 'Bottleneck'],
+      ['Hub-F', 'South', '1,390', '98.1%', '€3.62', 'Benchmark']
+    ],
+    code: `# Power BI Python Visual / Export Script
+import pandas as pd
+df = pd.read_csv("PowerBI_Regional_KPIs.csv")
+bottlenecks = df[df["sla_pct"] < 85.0].sort_values("cost_per_order", ascending=False)
+print(bottlenecks[["hub", "sla_pct", "cost_per_order"]])`
+  }
+};
+
+let currentKey = 'sales';
+
+function renderDataset(ds) {
+  document.getElementById('kpiGrid').innerHTML = ds.kpis.map(k => `
+    <div class="kpi">
+      <label>${k.label}</label>
+      <div class="val">${k.val}</div>
+      <div class="delta ${k.warn ? 'warn' : ''}">${k.delta}</div>
+    </div>`).join('');
+
+  document.getElementById('cleanSteps').innerHTML = ds.cleanSteps.map(([s, v]) => `
+    <div class="clean-step"><span>${s}</span><span class="tag-ok">${v}</span></div>`).join('');
+
+  document.getElementById('chartTitle').textContent = ds.chartTitle;
+  const maxVal = Math.max(...ds.bars.map(b => b.val), 1);
+  document.getElementById('barChart').innerHTML = ds.bars.map(b => `
+    <div class="bar-col">
+      <span class="bar-val">${b.val}</span>
+      <div class="bar" style="height:${Math.max(12, Math.round((b.val/maxVal)*120))}px"
+           onclick="barClicked('${b.lbl}', ${b.val})"></div>
+      <span class="bar-lbl">${b.lbl}</span>
+    </div>`).join('');
+
+  document.getElementById('insightsList').innerHTML = ds.insights.map((ins, i) => `
+    <div style="padding:8px 10px; border-radius:8px; background:rgba(30,41,59,0.55); border:1px solid var(--border); font-size:12px;">
+      <strong style="color:#22d3ee;">#${i+1}</strong> ${ins}
+    </div>`).join('');
+
+  document.getElementById('previewTable').innerHTML = `
+    <thead><tr>${ds.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${ds.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+  document.getElementById('codeBlock').textContent = ds.code;
+}
+
+function selectDataset(key, el) {
+  currentKey = key;
+  document.querySelectorAll('.source-item').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderDataset(DATASETS[key]);
+  addMsg('ai', `Loaded <strong>${DATASETS[key].name}</strong> and refreshed local Ollama context.`);
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['charts','table','code','arch'].forEach(id => {
+    document.getElementById('tab-'+id).style.display = id === name ? 'block' : 'none';
+  });
+}
+
+function rerunCleaning() {
+  const score = document.getElementById('cleanScore');
+  score.textContent = 'Running...';
+  setTimeout(() => {
+    score.textContent = '99.8%';
+    addMsg('ai', 'Python preprocessing complete: nulls imputed, duplicates dropped, and schema validated for Excel/SQL/Power BI.');
+  }, 450);
+}
+
+function handleCSVUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const lines = String(reader.result).trim().split(/\r?\n/).slice(0, 6);
+    const parsed = lines.map(l => l.split(',').map(c => c.trim()));
+    const headers = parsed[0] || ['Col1'];
+    const rows = parsed.slice(1);
+    DATASETS.custom = {
+      ...DATASETS.sales,
+      name: file.name,
+      kpis: [
+        { label: 'Uploaded File', val: file.name.slice(0, 14), delta: 'Local CSV' },
+        { label: 'Columns Detected', val: String(headers.length), delta: 'Auto-typed' },
+        { label: 'Preview Rows', val: String(rows.length), delta: 'Parsed cleanly' },
+        { label: 'Privacy Mode', val: '100% Local', delta: 'No cloud upload' }
+      ],
+      headers,
+      rows: rows.length ? rows : [headers.map(() => '—')]
+    };
+    currentKey = 'custom';
+    renderDataset(DATASETS.custom);
+    addMsg('ai', `Uploaded <strong>${file.name}</strong> (${headers.length} columns). Ready for cleaning, charts, and local Ollama Q&amp;A!`);
+  };
+  reader.readAsText(file);
+}
+
+function addMsg(role, html) {
+  const log = document.getElementById('chatLog');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = role === 'ai' ? `<strong>Jarvis:</strong> ${html}` : html;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function barClicked(lbl, val) {
+  addMsg('ai', `Focused on <strong>${lbl}</strong> (value: <strong>${val}</strong>). This period outperformed the 6-period baseline — click <em>Export PPTX Deck</em> to include this breakdown.`);
+}
+
+function askPreset(type) {
+  const lang = document.getElementById('langSelect').value;
+  const model = document.getElementById('modelSelect').value;
+  const ds = DATASETS[currentKey];
+  if (type === 'hinglish') {
+    addMsg('user', 'Is dataset ka short Hinglish summary do');
+    addMsg('ai', `<em>[${model}]</em> <strong>${ds.name}</strong> ka summary: ${ds.kpis[0].label} <strong>${ds.kpis[0].val}</strong> (${ds.kpis[0].delta}) hai. Auto-cleaning ne saare nulls aur duplicates fix kar diye hain. Main recommendation: ${ds.insights[0]}`);
+  } else if (type === 'growth') {
+    addMsg('user', lang === 'hi' ? 'सबसे बड़ा ग्रोथ ड्राइवर क्या है?' : 'What is the top growth driver?');
+    const reply = lang === 'hi'
+      ? `<em>[${model}]</em> मुख्य निष्कर्ष: ${ds.insights[0]} कुल KPI: ${ds.kpis[0].val} (${ds.kpis[0].delta})।`
+      : `<em>[${model}]</em> Top driver in <strong>${ds.name}</strong>: ${ds.insights[0]} Overall KPI stands at <strong>${ds.kpis[0].val}</strong> (${ds.kpis[0].delta}).`;
+    addMsg('ai', reply);
+  } else if (type === 'sql') {
+    addMsg('user', 'Generate SQL + Python/DAX for this dataset');
+    addMsg('ai', `<em>[${model}]</em> Ready-to-run snippet:<pre>${ds.code.slice(0, 320)}...</pre>`);
+  } else {
+    addMsg('user', 'Detect anomalies in current dataset');
+    addMsg('ai', `<em>[${model}]</em> Anomaly scan complete: ${ds.insights[1] || ds.insights[0]}`);
+  }
+}
+
+function handleChat(e) {
+  e.preventDefault();
+  const input = document.getElementById('chatField');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  addMsg('user', q);
+  const model = document.getElementById('modelSelect').value;
+  const lang = document.getElementById('langSelect').value;
+  const ds = DATASETS[currentKey];
+  setTimeout(() => {
+    if (lang === 'hi') {
+      addMsg('ai', `<em>[${model}]</em> <strong>${ds.name}</strong> के आधार पर: ${ds.insights[0]} आप इसे PDF या PPTX में सीधे एक्सपोर्ट कर सकते हैं।`);
+    } else if (lang === 'hinglish') {
+      addMsg('ai', `<em>[${model}]</em> <strong>${ds.name}</strong> ke data ke hisaab se: ${ds.insights[0]} Agar chahein toh main iska SQL query ya Power BI DAX bhi generate kar doon.`);
+    } else {
+      addMsg('ai', `<em>[${model}]</em> Based on <strong>${ds.name}</strong> (${ds.kpis[0].label}: ${ds.kpis[0].val}): ${ds.insights[0]}`);
+    }
+  }, 260);
+}
+
+function openPPTModal() {
+  const ds = DATASETS[currentKey];
+  const slides = [
+    ['Slide 1 · Executive Summary', `${ds.name} — ${ds.kpis.map(k => k.label+': '+k.val).join(' | ')}`],
+    ['Slide 2 · Data Quality & Auto-Cleaning', ds.cleanSteps.map(([a,b]) => a+' ('+b+')').join(' · ')],
+    ['Slide 3 · Key Visual Trend', `${ds.chartTitle} — peak at ${Math.max(...ds.bars.map(b=>b.val))}`],
+    ['Slide 4 · AI Recommendations (EN/Hinglish)', ds.insights.join(' ')]
+  ];
+  document.getElementById('pptSlides').innerHTML = slides.map(([t, b]) =>
+    `<div class="slide-card"><strong>${t}</strong><p style="color:var(--muted); font-size:12px; margin-top:3px;">${b}</p></div>`
+  ).join('');
+  document.getElementById('pptModal').classList.add('open');
+}
+
+function downloadDeckSummary() {
+  const ds = DATASETS[currentKey];
+  const txt = [
+    'JARVIS AI ANALYTICS ASSISTANT — PPTX DECK OUTLINE',
+    'Dataset: ' + ds.name,
+    '',
+    'KPIs:',
+    ...ds.kpis.map(k => '- ' + k.label + ': ' + k.val + ' (' + k.delta + ')'),
+    '',
+    'Insights:',
+    ...ds.insights.map((x, i) => (i+1) + '. ' + x)
+  ].join('\n');
+  const blob = new Blob([txt], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jarvis-deck-outline.txt';
+  a.click();
+}
+
+function exportPDF() { window.print(); }
+
+renderDataset(DATASETS.sales);
+</script>
+</body>
+</html>
