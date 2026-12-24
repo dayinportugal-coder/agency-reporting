@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Multi-Agent B2B Outreach Control Center — AHM GEARS Demo</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: rgba(17, 24, 39, 0.86);
+    --panel-2: rgba(24, 33, 52, 0.72);
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, rgba(56,189,248,0.12), transparent 60%),
+                radial-gradient(900px 500px at 95% 0%, rgba(99,102,241,0.12), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 800; color: #0b0f17; font-size: 16px;
+  }
+  h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; background: rgba(52,211,153,0.12);
+    color: var(--ok); border: 1px solid rgba(52,211,153,0.28);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    backdrop-filter: blur(10px);
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-val { font-size: 26px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+  .kpi-meta { font-size: 12px; color: var(--ok); margin-top: 3px; }
+  .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 20px; }
+  @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .sec-title { font-size: 15px; font-weight: 650; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #08101c; border: none;
+  }
+  .btn-primary:hover { opacity: 0.92; color: #08101c; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 11.5px; }
+  td { padding: 10px; border-bottom: 1px solid rgba(148,163,184,0.09); vertical-align: middle; }
+  tr:hover td { background: rgba(56,189,248,0.04); }
+  .status {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .st-active { background: rgba(52,211,153,0.14); color: var(--ok); }
+  .st-paused { background: rgba(251,191,36,0.14); color: var(--warn); }
+  .controls { display: grid; gap: 12px; }
+  .field label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .field input[type="range"], .field select {
+    width: 100%; accent-color: var(--accent); background: #0f172a; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px;
+  }
+  .cost-box {
+    background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 12px; padding: 14px; margin-top: 6px;
+  }
+  .cost-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+  .cost-row.total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; font-weight: 700; color: var(--accent); }
+  .email-preview {
+    background: #0d1424; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    font-size: 13px; white-space: pre-wrap; color: #dbeafe;
+  }
+  .arch { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .arch-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12.5px; }
+  .arch-item strong { display: block; color: var(--accent); margin-bottom: 4px; font-size: 13px; }
+  footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">AG</div>
+      <div>
+        <h1>Parent + 10 Child Agents — B2B Outreach Control Center</h1>
+        <div class="sub">Interactive Architecture Demo tailored for AHM GEARS (Manufacturing &amp; Export)</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <span class="pill"><span class="dot"></span>Parent Orchestrator Online</span>
+      <button class="btn btn-primary" onclick="exportReport()">Export Daily CSV Report</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card">
+      <div class="kpi-label">Active Child Agents</div>
+      <div class="kpi-val" id="kpiActive">10 / 10</div>
+      <div class="kpi-meta">Independent SMTP/IMAP mailboxes</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Verified Buyers (Today)</div>
+      <div class="kpi-val" id="kpiLeads">186</div>
+      <div class="kpi-meta">42 duplicates blocked automatically</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Personalized Emails Sent</div>
+      <div class="kpi-val" id="kpiSent">148</div>
+      <div class="kpi-meta">Follow-ups paused on 11 replies</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Interested Replies Flagged</div>
+      <div class="kpi-val" style="color:var(--ok);">9</div>
+      <div class="kpi-meta">Instant alert sent to management</div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">10 Independent Child AI Agents (Click to Pause / Resume)</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="toggleAll(true)">Resume All</button>
+          <button class="btn" onclick="toggleAll(false)">Pause All</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>Connected Mailbox</th>
+              <th>Target Market</th>
+              <th>Sent / Cap</th>
+              <th>Replies</th>
+              <th>Status</th>
+              <th>Control</th>
+            </tr>
+          </thead>
+          <tbody id="agentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">Parent Agent Cost &amp; Routing Simulator</div>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label><span>Daily Emails per Child Agent</span><strong id="lblVol">20 / day</strong></label>
+          <input type="range" id="volRange" min="5" max="50" value="20" oninput="recalc()" />
+        </div>
+        <div class="field">
+          <label><span>LLM Routing Strategy</span></label>
+          <select id="modelSelect" onchange="recalc()">
+            <option value="hybrid" selected>Hybrid: DeepSeek (research) + GPT-4o-mini (copy)</option>
+            <option value="deepseek">DeepSeek API Only (lowest cost)</option>
+            <option value="openai">OpenAI GPT-4o-mini Only</option>
+          </select>
+        </div>
+        <div class="cost-box">
+          <div class="cost-row"><span>Monthly Outreach Volume (22 workdays)</span><strong id="cVol">4,400 emails</strong></div>
+          <div class="cost-row"><span>Estimated LLM API Cost / month</span><strong id="cLlm">€6.80</strong></div>
+          <div class="cost-row"><span>Email Verification + DB Hosting (est.)</span><strong id="cInfra">€29.00</strong></div>
+          <div class="cost-row total"><span>Total Estimated Monthly Run Cost</span><span id="cTotal">€35.80 / mo</span></div>
+        </div>
+        <div class="sec-head" style="margin-top:8px;margin-bottom:4px;">
+          <div class="sec-title">Sample Personalized Outreach (Auto-Generated)</div>
+        </div>
+        <div class="email-preview" id="previewBox">Subject: OEM gear &amp; precision apparel supply for NordTech Industrial
+
+Hello Marcus,
+
+I noticed NordTech expanded its European industrial distribution catalog this quarter. At AHM GEARS, we manufacture and export custom technical gear with strict QC and flexible MOQ for wholesale partners.
+
+Would it be helpful if I shared our 2026 spec sheet and sample lead times by email?
+
+Best regards,
+Export Desk — AHM GEARS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <div class="sec-title">Core Production Architecture (Python + PostgreSQL + Queue Workers)</div>
+    </div>
+    <div class="arch">
+      <div class="arch-item"><strong>1. Centralized PostgreSQL DB</strong>Global domain &amp; email lock prevents any two child agents from researching or contacting the same buyer twice.</div>
+      <div class="arch-item"><strong>2. IMAP Reply Watcher</strong>Monitors all 10 mailboxes in real time, classifies replies (Interested / Not Now / OOO), stops follow-ups immediately, and alerts management.</div>
+      <div class="arch-item"><strong>3. API Budget Guardrails</strong>Hard daily token/spend caps per child agent plus automatic fallback between DeepSeek and OpenAI APIs.</div>
+      <div class="arch-item"><strong>4. Written Handover &amp; Docs</strong>Full Docker deployment, configuration guide, and written management handbook for pausing, editing prompts, and reading daily reports.</div>
+    </div>
+  </section>
+
+  <footer>Interactive prototype built by Pedro Carvalho — Python, API Integration &amp; AI Automation</footer>
+</div>
+
+<script>
+const agents = [
+  { id: 1, name: "Agent-01", email: "eu-north@ahmgears-outreach.com", market: "Germany / DACH", sent: 18, cap: 20, replies: 2, active: true },
+  { id: 2, name: "Agent-02", email: "uk-trade@ahmgears-outreach.com", market: "United Kingdom", sent: 16, cap: 20, replies: 1, active: true },
+  { id: 3, name: "Agent-03", email: "us-west@ahmgears-outreach.com", market: "USA Distributors", sent: 19, cap: 20, replies: 2, active: true },
+  { id: 4, name: "Agent-04", email: "us-east@ahmgears-outreach.com", market: "USA Importers", sent: 15, cap: 20, replies: 1, active: true },
+  { id: 5, name: "Agent-05", email: "fr-benelux@ahmgears-outreach.com", market: "France & Benelux", sent: 14, cap: 20, replies: 1, active: true },
+  { id: 6, name: "Agent-06", email: "nordics@ahmgears-outreach.com", market: "Nordic Retailers", sent: 12, cap: 20, replies: 0, active: true },
+  { id: 7, name: "Agent-07", email: "mena-b2b@ahmgears-outreach.com", market: "UAE & Gulf", sent: 17, cap: 20, replies: 1, active: true },
+  { id: 8, name: "Agent-08", email: "au-nz@ahmgears-outreach.com", market: "Australia / NZ", sent: 13, cap: 20, replies: 0, active: true },
+  { id: 9, name: "Agent-09", email: "canada@ahmgears-outreach.com", market: "Canada Wholesale", sent: 11, cap: 20, replies: 1, active: true },
+  { id: 10, name: "Agent-10", email: "iberia@ahmgears-outreach.com", market: "Spain & Portugal", sent: 13, cap: 20, replies: 0, active: true },
+];
+
+function render() {
+  const tbody = document.getElementById("agentsBody");
+  tbody.innerHTML = agents.map(a => `
+    <tr>
+      <td><strong>${a.name}</strong></td>
+      <td style="color:#94a3b8">${a.email}</td>
+      <td>${a.market}</td>
+      <td>${a.sent} / ${a.cap}</td>
+      <td>${a.replies}</td>
+      <td><span class="status ${a.active ? 'st-active' : 'st-paused'}">${a.active ? 'Running' : 'Paused'}</span></td>
+      <td><button class="btn" onclick="toggleAgent(${a.id})">${a.active ? 'Pause' : 'Resume'}</button></td>
+    </tr>
+  `).join("");
+  const activeCount = agents.filter(a => a.active).length;
+  document.getElementById("kpiActive").textContent = activeCount + " / 10";
+  recalc();
+}
+
+function toggleAgent(id) {
+  const a = agents.find(x => x.id === id);
+  if (a) a.active = !a.active;
+  render();
+}
+
+function toggleAll(state) {
+  agents.forEach(a => a.active = state);
+  render();
+}
+
+function recalc() {
+  const perDay = Number(document.getElementById("volRange").value);
+  const mode = document.getElementById("modelSelect").value;
+  const activeCount = agents.filter(a => a.active).length;
+  document.getElementById("lblVol").textContent = perDay + " / day";
+  const monthlyEmails = perDay * activeCount * 22;
+  const costPer1k = mode === "deepseek" ? 0.95 : mode === "hybrid" ? 1.55 : 2.80;
+  const llmCost = (monthlyEmails / 1000) * costPer1k;
+  const infra = activeCount > 0 ? 29.0 : 12.0;
+  document.getElementById("cVol").textContent = monthlyEmails.toLocaleString() + " emails";
+  document.getElementById("cLlm").textContent = "€" + llmCost.toFixed(2);
+  document.getElementById("cInfra").textContent = "€" + infra.toFixed(2);
+  document.getElementById("cTotal").textContent = "€" + (llmCost + infra).toFixed(2) + " / mo";
+}
+
+function exportReport() {
+  const rows = [["Agent","Email","Market","Sent","Cap","Replies","Status"], ...agents.map(a => [a.name,a.email,a.market,a.sent,a.cap,a.replies,a.active?"Running":"Paused"])];
+  const csv = rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "ahm-gears-daily-agent-report.csv"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+render();
+</script>
+</body>
+</html>

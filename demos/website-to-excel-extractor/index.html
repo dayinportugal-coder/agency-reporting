@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Website-to-Excel Structured Extractor — Interactive Demo</title>
+<style>
+  :root {
+    --bg: #0c111b;
+    --panel: rgba(18, 26, 41, 0.9);
+    --panel-2: rgba(27, 38, 59, 0.72);
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-2: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1000px 500px at 5% 0%, rgba(16,185,129,0.12), transparent 55%),
+                radial-gradient(900px 500px at 95% 0%, rgba(56,189,248,0.1), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 800; color: #08131d; font-size: 15px;
+  }
+  h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06131a; border: none;
+  }
+  .btn-primary:hover { opacity: 0.92; color: #06131a; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-val { font-size: 25px; font-weight: 700; margin-top: 4px; }
+  .kpi-meta { font-size: 12px; color: var(--accent); margin-top: 3px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  }
+  .tab.active { background: rgba(16,185,129,0.16); border-color: var(--accent); color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+  td { padding: 10px; border-bottom: 1px solid rgba(148,163,184,0.09); vertical-align: top; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    background: rgba(56,189,248,0.15); color: #7dd3fc;
+  }
+  .audit { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+  .audit-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12.5px; }
+  .audit-box strong { display: block; color: var(--accent); margin-bottom: 4px; }
+  footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">XL</div>
+      <div>
+        <h1>Website-to-Excel Structured Content Extractor</h1>
+        <div class="sub">Interactive Workbook Preview — One Clean Worksheet per Webpage + Completeness Audit</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="downloadWorkbook()">Download Sample Multi-Sheet Excel (.xls)</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card">
+      <div class="kpi-label">Pages Crawled</div>
+      <div class="kpi-val">6</div>
+      <div class="kpi-meta">100% HTTP 200 verified</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Excel Worksheets</div>
+      <div class="kpi-val">7</div>
+      <div class="kpi-meta">Index + 1 tab per webpage</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Extracted Text Blocks</div>
+      <div class="kpi-val">34</div>
+      <div class="kpi-meta">Zero truncated or missing nodes</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Encoding &amp; Format</div>
+      <div class="kpi-val">UTF-8</div>
+      <div class="kpi-meta">Clean headings, lists &amp; tables</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:15px;">Live Excel Worksheet Preview (Click a tab to inspect)</strong>
+      <span id="sheetMeta" style="font-size:12px;color:var(--muted);"></span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">Row</th>
+            <th style="width:140px;">Element Type</th>
+            <th>Extracted Visible Content</th>
+            <th style="width:90px;">Words</th>
+          </tr>
+        </thead>
+        <tbody id="sheetBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="audit">
+    <div class="audit-box"><strong>1. Full Site Discovery</strong>Crawls sitemap.xml plus internal links (including dynamic JS pages via headless rendering when needed) so no page is missed.</div>
+    <div class="audit-box"><strong>2. Clean Text Normalization</strong>Preserves logical reading order (H1/H2/H3, paragraphs, bullet lists, tables, buttons, and footer text) without broken HTML tags.</div>
+    <div class="audit-box"><strong>3. One Sheet per Webpage</strong>Valid Excel tab names (&le;31 chars, deduplicated) plus an Index sheet linking every URL, page title, word count, and verification status.</div>
+    <div class="audit-box"><strong>4. Quality Check Included</strong>Automated diff check comparing visible DOM text against Excel cells before delivery.</div>
+  </section>
+
+  <footer>Interactive prototype built by Pedro Carvalho — Python Automation &amp; Data Extraction</footer>
+</div>
+
+<script>
+const sheets = [
+  {
+    name: "00_Index",
+    url: "Summary of all crawled pages",
+    rows: [
+      ["Summary", "Sheet: 01_Home — https://example-client.com/ — 6 blocks — 100% verified", 12],
+      ["Summary", "Sheet: 02_About — https://example-client.com/about — 5 blocks — 100% verified", 12],
+      ["Summary", "Sheet: 03_Services — https://example-client.com/services — 6 blocks — 100% verified", 12],
+      ["Summary", "Sheet: 04_Pricing — https://example-client.com/pricing — 5 blocks — 100% verified", 12],
+      ["Summary", "Sheet: 05_FAQ — https://example-client.com/faq — 6 blocks — 100% verified", 12],
+      ["Summary", "Sheet: 06_Contact — https://example-client.com/contact — 6 blocks — 100% verified", 12],
+    ]
+  },
+  {
+    name: "01_Home",
+    url: "https://example-client.com/",
+    rows: [
+      ["H1", "Precision Supply Chain Solutions for Modern Teams", 7],
+      ["Paragraph", "We help growing companies streamline inventory, vendor coordination, and global fulfillment from one workspace.", 15],
+      ["CTA Button", "Request a Custom Quote", 4],
+      ["H2", "Why Operations Leaders Choose Us", 5],
+      ["Bullet List", "• 99.4% on-time dispatch rate | • Real-time warehouse visibility | • Dedicated account support", 14],
+      ["Footer", "© 2026 Example Client Ltd. All rights reserved. Privacy Policy | Terms of Service.", 13],
+    ]
+  },
+  {
+    name: "02_About",
+    url: "https://example-client.com/about",
+    rows: [
+      ["H1", "About Our Company", 3],
+      ["Paragraph", "Founded in 2018, our team brings together logistics engineers and software specialists across three regional hubs.", 16],
+      ["H2", "Core Values", 2],
+      ["Bullet List", "Transparency in every milestone • Zero hidden surcharges • Measurable SLA compliance", 11],
+      ["Paragraph", "Over 240 B2B clients rely on our network every month.", 10],
+    ]
+  },
+  {
+    name: "03_Services",
+    url: "https://example-client.com/services",
+    rows: [
+      ["H1", "Our Services", 2],
+      ["H2", "1. Freight & Customs Coordination", 5],
+      ["Paragraph", "End-to-end documentation, tariff classification, and port clearance for air and sea shipments.", 13],
+      ["H2", "2. Regional Warehousing", 3],
+      ["Paragraph", "Temperature-controlled storage with barcode-level SKU tracking and same-day order picking.", 11],
+      ["CTA Button", "Download Service Brochure", 3],
+    ]
+  },
+  {
+    name: "04_Pricing",
+    url: "https://example-client.com/pricing",
+    rows: [
+      ["H1", "Transparent Pricing Plans", 3],
+      ["Table Row", "Starter Plan | Up to 500 orders/mo | Email support | €290/month", 10],
+      ["Table Row", "Growth Plan | Up to 2,500 orders/mo | Priority SLA | €690/month", 11],
+      ["Table Row", "Enterprise | Unlimited volume | Custom API integration | Custom quote", 9],
+      ["Note", "All plans include onboarding documentation and monthly usage exports.", 9],
+    ]
+  },
+  {
+    name: "05_FAQ",
+    url: "https://example-client.com/faq",
+    rows: [
+      ["H1", "Frequently Asked Questions", 3],
+      ["Q&A", "Q: How fast can we onboard? A: Standard onboarding takes 3 to 5 business days.", 15],
+      ["Q&A", "Q: Do you support multi-currency invoicing? A: Yes, EUR, USD, and GBP are supported natively.", 15],
+      ["Q&A", "Q: Can we export all data? A: Yes, full CSV and Excel exports are available anytime.", 16],
+    ]
+  },
+  {
+    name: "06_Contact",
+    url: "https://example-client.com/contact",
+    rows: [
+      ["H1", "Contact Our Team", 3],
+      ["Paragraph", "Reach our operations desk Monday to Friday, 08:30–18:00 CET.", 9],
+      ["Contact Info", "Email: operations@example-client.com | Office: Amsterdam, NL", 7],
+      ["Form Labels", "Full Name | Company | Work Email | Message | Submit Inquiry", 9],
+    ]
+  }
+];
+
+let activeIdx = 0;
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = sheets.map((s, i) => `
+    <button class="tab ${i === activeIdx ? 'active' : ''}" onclick="selectTab(${i})">${s.name}</button>
+  `).join("");
+  const s = sheets[activeIdx];
+  document.getElementById("sheetMeta").textContent = "Source: " + s.url + " (" + s.rows.length + " rows)";
+  document.getElementById("sheetBody").innerHTML = s.rows.map((r, idx) => `
+    <tr>
+      <td style="color:var(--muted)">${idx + 1}</td>
+      <td><span class="badge">${r[0]}</span></td>
+      <td>${r[1]}</td>
+      <td style="color:var(--muted)">${r[2]}</td>
+    </tr>
+  `).join("");
+}
+
+function selectTab(i) { activeIdx = i; renderTabs(); }
+
+function escXml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function downloadWorkbook() {
+  const wsXml = sheets.map(s => `
+    <Worksheet ss:Name="${escXml(s.name)}">
+      <Table>
+        <Row>
+          <Cell><Data ss:Type="String">Row</Data></Cell>
+          <Cell><Data ss:Type="String">Element Type</Data></Cell>
+          <Cell><Data ss:Type="String">Visible Content</Data></Cell>
+          <Cell><Data ss:Type="String">Word Count</Data></Cell>
+        </Row>
+        ${s.rows.map((r, i) => `
+          <Row>
+            <Cell><Data ss:Type="Number">${i + 1}</Data></Cell>
+            <Cell><Data ss:Type="String">${escXml(r[0])}</Data></Cell>
+            <Cell><Data ss:Type="String">${escXml(r[1])}</Data></Cell>
+            <Cell><Data ss:Type="Number">${r[2]}</Data></Cell>
+          </Row>
+        `).join("")}
+      </Table>
+    </Worksheet>
+  `).join("");
+  const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+${wsXml}
+</Workbook>`;
+  const blob = new Blob([xml], { type: "application/vnd.ms-excel" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "website-content-sample-workbook.xls"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderTabs();
+</script>
+</body>
+</html>
