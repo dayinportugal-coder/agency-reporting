@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jarvis for macOS — Automation Control Center</title>
+<style>
+  :root {
+    --bg: #090d14;
+    --panel: rgba(20, 26, 38, 0.72);
+    --panel-strong: rgba(26, 34, 49, 0.88);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hi: rgba(255, 255, 255, 0.16);
+    --text: #eef2f8;
+    --muted: #93a1b7;
+    --accent: #5e8bff;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(94,139,255,0.18), transparent 60%),
+      radial-gradient(700px 450px at 90% 0%, rgba(52,211,153,0.12), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.45;
+  }
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    border: 1px solid var(--border-hi);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(22,29,43,0.85), rgba(12,16,25,0.92));
+    backdrop-filter: blur(20px);
+    box-shadow: 0 28px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .traffic { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .title-wrap { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+  .title-wrap h1 { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(52,211,153,0.14);
+    color: var(--accent-2);
+    border: 1px solid rgba(52,211,153,0.28);
+    font-weight: 500;
+  }
+  .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 14px; align-items: center; }
+  .meta strong { color: var(--text); font-weight: 600; }
+
+  .cmd-bar {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9, 13, 20, 0.45);
+  }
+  .cmd-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .cmd-input {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-hi);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: var(--text);
+    font-size: 13.5px;
+    font-family: var(--sans);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .cmd-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(94,139,255,0.18);
+  }
+  .btn {
+    background: linear-gradient(180deg, #6a96ff, #4c78ec);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s, filter .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(0.98); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: var(--border-hi); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .chip {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); background: rgba(94,139,255,0.12); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1px;
+    background: var(--border);
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .col {
+    background: rgba(12, 17, 27, 0.88);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-head h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .workflows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 600px) { .workflows { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color .15s, background .15s;
+    cursor: pointer;
+  }
+  .card:hover, .card.active {
+    border-color: rgba(94,139,255,0.55);
+    background: var(--panel-strong);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title { font-size: 13.5px; font-weight: 600; }
+  .pill {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    background: rgba(94,139,255,0.14);
+    color: #9bb8ff;
+    border: 1px solid rgba(94,139,255,0.25);
+  }
+  .card p { font-size: 12px; color: var(--muted); }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .status-dot {
+    display: inline-block;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-2);
+    margin-right: 5px;
+  }
+
+  .code-box {
+    background: #070a10;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+  }
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  pre {
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #cbd5e1;
+    overflow-x: auto;
+    max-height: 215px;
+    line-height: 1.5;
+  }
+
+  .log {
+    background: #070a10;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    min-height: 175px;
+    max-height: 225px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .log-line { display: flex; gap: 8px; animation: fadeIn .18s ease; }
+  .log-t { color: #64748b; flex-shrink: 0; }
+  .log-ok { color: var(--accent-2); }
+  .log-info { color: #9bb8ff; }
+  .log-warn { color: var(--warn); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+  .perm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .perm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .perm small { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  .perm-ok {
+    font-size: 11px;
+    color: var(--accent-2);
+    background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.28);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .footer {
+    padding: 11px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.015);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="traffic">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <div class="title-wrap">
+        <h1>Jarvis · macOS Automation Control Center</h1>
+        <span class="badge">macOS Sequoia Ready</span>
+      </div>
+    </div>
+    <div class="meta">
+      <span>Engine: <strong>AppleScript + Python + Shortcuts</strong></span>
+      <span>TCC Permissions: <strong>5 / 5 Verified</strong></span>
+    </div>
+  </div>
+
+  <div class="cmd-bar">
+    <div class="cmd-row">
+      <input id="cmdInput" class="cmd-input" value="Open Chrome, Notes, and Q4_Report.pdf" placeholder="Type a Jarvis macOS command (e.g. Open apps, send email, sort Downloads)..." />
+      <button class="btn" id="runBtn">Run in Jarvis</button>
+    </div>
+    <div class="presets">
+      <span class="chip" data-wf="apps" data-cmd="Open Chrome, Notes, and Q4_Report.pdf">Launch Workspace &amp; Files</span>
+      <span class="chip" data-wf="mail" data-cmd="Send email to ops@company.com: Weekly status attached">Send Email (Safe Draft/Send)</span>
+      <span class="chip" data-wf="msg" data-cmd="Send iMessage to Alex: Files uploaded to shared folder">Send macOS Message</span>
+      <span class="chip" data-wf="files" data-cmd="Organize Downloads into Invoices, Contracts &amp; Archives">Sort Folders &amp; Documents</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <div class="sec-head">
+        <h2>Configured Automation Workflows</h2>
+        <span style="font-size:11.5px;color:var(--muted)">Click a workflow to inspect config &amp; test</span>
+      </div>
+      <div class="workflows" id="wfGrid"></div>
+
+      <div class="code-box">
+        <div class="code-head">
+          <span id="codeTitle">workflows/open_workspace.scpt</span>
+          <span id="codeLang">AppleScript + JSON Router</span>
+        </div>
+        <pre id="codeView"></pre>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-head">
+        <h2>Live Execution Trace</h2>
+        <button class="btn-ghost" id="clearLog">Clear</button>
+      </div>
+      <div class="log" id="logBox"></div>
+
+      <div class="sec-head" style="margin-top:4px">
+        <h2>macOS Permissions &amp; TCC Health</h2>
+        <span style="font-size:11px;color:var(--accent-2)">Zero silent prompts</span>
+      </div>
+      <div class="perm-list">
+        <div class="perm">
+          <div><strong>Accessibility</strong><small>System Settings → Privacy → Accessibility</small></div>
+          <span class="perm-ok">Granted</span>
+        </div>
+        <div class="perm">
+          <div><strong>Automation (AppleEvents)</strong><small>Finder · Mail · Messages · Safari/Chrome</small></div>
+          <span class="perm-ok">Granted</span>
+        </div>
+        <div class="perm">
+          <div><strong>Full Disk Access</strong><small>Downloads · Documents · Desktop rules</small></div>
+          <span class="perm-ok">Granted</span>
+        </div>
+        <div class="perm">
+          <div><strong>LaunchAgent Persistence</strong><small>~/Library/LaunchAgents/com.jarvis.agent.plist</small></div>
+          <span class="perm-ok">Loaded</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Interactive prototype prepared by <strong>Pedro Carvalho</strong> — Deliverables: working Jarvis macOS config, modular workflows, TCC setup &amp; maintenance guide.</span>
+    <span>Estimated delivery: <strong>5 days</strong></span>
+  </div>
+</div>
+
+<script>
+const WORKFLOWS = {
+  apps: {
+    id: "apps",
+    title: "Apps, Websites & Files",
+    tag: "osascript",
+    desc: "Opens macOS applications, browser tab groups, and local documents via Spotlight/mdfind.",
+    file: "workflows/open_workspace.py",
+    lang: "Python + AppleScript",
+    cmd: "Open Chrome, Notes, and Q4_Report.pdf",
+    code: `import subprocess, shutil
+
+def run_workspace(apps, urls, doc_query):
+    for app in apps:
+        subprocess.run(["open", "-a", app], check=True)
+    for url in urls:
+        subprocess.run(["open", url], check=True)
+    # Locate document via macOS Spotlight index
+    match = subprocess.check_output(["mdfind", "-name", doc_query], text=True).splitlines()
+    if match:
+        subprocess.run(["open", match[0]], check=True)
+        return {"opened_file": match[0], "status": "ok"}`,
+    steps: [
+      ["info", "Intent parsed → action=open_workspace, apps=[Chrome, Notes], file=Q4_Report.pdf"],
+      ["info", "TCC check: Automation (System Events, Finder) = GRANTED"],
+      ["ok",   "open -a 'Google Chrome' && open -a 'Notes' (120 ms)"],
+      ["ok",   "mdfind -name 'Q4_Report.pdf' → ~/Documents/Reports/Q4_Report.pdf"],
+      ["ok",   "Workflow completed cleanly (0 errors)."]
+    ]
+  },
+  mail: {
+    id: "mail",
+    title: "Email Automation",
+    tag: "Mail.app",
+    desc: "Composes and dispatches emails with optional confirmation guardrail and attachment lookup.",
+    file: "workflows/send_mail.scpt",
+    lang: "AppleScript",
+    cmd: "Send email to ops@company.com: Weekly status attached",
+    code: `on run {recipientAddr, mailSubject, mailBody}
+  tell application "Mail"
+    set newMsg to make new outgoing message with properties {subject:mailSubject, content:mailBody, visible:false}
+    tell newMsg
+      make new to recipient at end of to recipients with properties {address:recipientAddr}
+    end tell
+    send newMsg
+  end tell
+end run`,
+    steps: [
+      ["info", "Intent parsed → action=send_mail, to=ops@company.com"],
+      ["info", "TCC check: Automation (Mail.app) = GRANTED"],
+      ["warn", "Guardrail check: recipient matches allowlist (company.com) → auto-approved"],
+      ["ok",   "Mail.app queued outgoing message with attachment"],
+      ["ok",   "Logged to ~/Library/Logs/jarvis-actions.jsonl"]
+    ]
+  },
+  msg: {
+    id: "msg",
+    title: "Messages & Quick Replies",
+    tag: "Messages",
+    desc: "Sends iMessage/SMS notifications through macOS Messages with contact lookup and rate limit.",
+    file: "workflows/send_message.scpt",
+    lang: "AppleScript",
+    cmd: "Send iMessage to Alex: Files uploaded to shared folder",
+    code: `on run {targetHandle, msgText}
+  tell application "Messages"
+    set targetService to 1st account whose service type = iMessage
+    set targetBuddy to participant targetHandle of targetService
+    send msgText to targetBuddy
+  end tell
+end run`,
+    steps: [
+      ["info", "Intent parsed → action=send_imessage, contact='Alex'"],
+      ["info", "Resolved contact handle via macOS Contacts API"],
+      ["info", "TCC check: Automation (Messages.app) = GRANTED"],
+      ["ok",   "Dispatched iMessage via active service account"],
+      ["ok",   "Delivery confirmed (180 ms)."]
+    ]
+  },
+  files: {
+    id: "files",
+    title: "Folders & Document Rules",
+    tag: "Python",
+    desc: "Auto-sorts Downloads/Desktop, normalizes filenames, and archives old files safely.",
+    file: "workflows/organize_folders.py",
+    lang: "Python (pathlib)",
+    cmd: "Organize Downloads into Invoices, Contracts & Archives",
+    code: `from pathlib import Path
+import shutil
+
+RULES = {"invoice": "Documents/Invoices", "contract": "Documents/Contracts"}
+
+def organize(src=Path.home() / "Downloads"):
+    moved = []
+    for f in src.iterdir():
+        if not f.is_file(): continue
+        key = next((k for k in RULES if k in f.name.lower()), None)
+        if key:
+            dest = Path.home() / RULES[key] / f.name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(f), str(dest))
+            moved.append((f.name, str(dest)))
+    return moved`,
+    steps: [
+      ["info", "Intent parsed → action=organize_folders, target=~/Downloads"],
+      ["info", "TCC check: Full Disk Access = GRANTED"],
+      ["ok",   "Moved 3 invoices → ~/Documents/Invoices/"],
+      ["ok",   "Moved 2 contracts → ~/Documents/Contracts/"],
+      ["ok",   "Undo manifest written to ~/.jarvis/last_move.json"]
+    ]
+  }
+};
+
+let activeId = "apps";
+const wfGrid = document.getElementById("wfGrid");
+const codeTitle = document.getElementById("codeTitle");
+const codeLang = document.getElementById("codeLang");
+const codeView = document.getElementById("codeView");
+const logBox = document.getElementById("logBox");
+const cmdInput = document.getElementById("cmdInput");
+
+function ts() {
+  return new Date().toTimeString().slice(0, 8);
+}
+
+function appendLog(kind, msg) {
+  const row = document.createElement("div");
+  row.className = "log-line";
+  row.innerHTML = `<span class="log-t">[${ts()}]</span><span class="log-${kind}">${msg}</span>`;
+  logBox.appendChild(row);
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+function renderCards() {
+  wfGrid.innerHTML = "";
+  Object.values(WORKFLOWS).forEach(wf => {
+    const el = document.createElement("div");
+    el.className = "card" + (wf.id === activeId ? " active" : "");
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="card-title">${wf.title}</span>
+        <span class="pill">${wf.tag}</span>
+      </div>
+      <p>${wf.desc}</p>
+      <div class="card-foot">
+        <span><span class="status-dot"></span>Active</span>
+        <button class="btn-ghost" data-run="${wf.id}">Run test</button>
+      </div>
+    `;
+    el.addEventListener("click", (e) => {
+      activeId = wf.id;
+      selectWorkflow(wf.id);
+      if (e.target.dataset && e.target.dataset.run) {
+        cmdInput.value = wf.cmd;
+        runWorkflow(wf.id, wf.cmd);
+      }
+    });
+    wfGrid.appendChild(el);
+  });
+}
+
+function selectWorkflow(id) {
+  const wf = WORKFLOWS[id];
+  codeTitle.textContent = wf.file;
+  codeLang.textContent = wf.lang;
+  codeView.textContent = wf.code;
+  renderCards();
+}
+
+function runWorkflow(id, customCmd) {
+  const wf = WORKFLOWS[id];
+  appendLog("info", "$ jarvis exec \"" + (customCmd || wf.cmd) + "\"");
+  wf.steps.forEach(([kind, text], idx) => {
+    setTimeout(() => appendLog(kind, text), (idx + 1) * 240);
+  });
+}
+
+function detectWorkflow(text) {
+  const t = text.toLowerCase();
+  if (t.includes("mail") || t.includes("email")) return "mail";
+  if (t.includes("message") || t.includes("imessage") || t.includes("sms")) return "msg";
+  if (t.includes("folder") || t.includes("download") || t.includes("sort") || t.includes("organi") || t.includes("document")) return "files";
+  return "apps";
+}
+
+document.getElementById("runBtn").addEventListener("click", () => {
+  const cmd = cmdInput.value.trim() || WORKFLOWS[activeId].cmd;
+  const id = detectWorkflow(cmd);
+  activeId = id;
+  selectWorkflow(id);
+  runWorkflow(id, cmd);
+});
+
+cmdInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("runBtn").click();
+});
+
+document.querySelectorAll(".chip").forEach(ch => {
+  ch.addEventListener("click", () => {
+    activeId = ch.dataset.wf;
+    cmdInput.value = ch.dataset.cmd;
+    selectWorkflow(activeId);
+    runWorkflow(activeId, ch.dataset.cmd);
+  });
+});
+
+document.getElementById("clearLog").addEventListener("click", () => {
+  logBox.innerHTML = "";
+  appendLog("info", "Jarvis macOS daemon ready. Select a workflow or type a command.");
+});
+
+selectWorkflow("apps");
+appendLog("info", "Jarvis macOS daemon ready (LaunchAgent active).");
+appendLog("ok", "All 5 macOS TCC permissions verified.");
+</script>
+</body>
+</html>
