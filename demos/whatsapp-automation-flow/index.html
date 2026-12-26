@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>WhatsApp Automation Flow — Live Demo | Pedro Carvalho</title>
+<style>
+:root{--bg:#0a1014;--s1:#10181f;--s2:#152029;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.14);--t:#eaf1f6;--m:#8b9cad;--g:#25d366;--gd:rgba(37,211,102,.14);--bl:#60a5fa;--am:#f59e0b;--r:14px;--f:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--t);background:radial-gradient(1100px 560px at 10% -10%,rgba(37,211,102,.09),transparent 60%),radial-gradient(900px 480px at 95% 0,rgba(96,165,250,.08),transparent 55%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.45}
+.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(10,16,20,.8);border-bottom:1px solid var(--b);padding:11px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#25d366,#128c7e);display:grid;place-items:center;font-weight:800;color:#04210f;box-shadow:0 4px 16px rgba(37,211,102,.3)}
+.brand b{font-size:14.5px;font-weight:650}.brand span{display:block;font-size:11.5px;color:var(--m)}
+.chip{font-size:11.5px;color:#a7f3d0;background:var(--gd);border:1px solid rgba(37,211,102,.28);padding:4px 10px;border-radius:99px;display:inline-flex;gap:6px;align-items:center}.dot{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.wrap{max-width:1220px;margin:0 auto;padding:20px 22px 44px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.k{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--b);border-radius:var(--r);padding:13px 15px}.k small{color:var(--m);font-size:11.5px}.k div{font-size:21px;font-weight:680;letter-spacing:-.02em;margin-top:3px}.k em{font-style:normal;font-size:11px;color:#86efac}
+.grid{display:grid;grid-template-columns:1.05fr 380px .9fr;gap:14px}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:var(--r);overflow:hidden}
+.ch{padding:11px 14px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:620}.ch span{font-weight:450;color:var(--m);font-size:11.5px}
+.flow{padding:12px;display:flex;flex-direction:column;gap:7px}
+.node{border:1px solid var(--b);background:var(--s2);border-radius:11px;padding:9px 11px;font-size:12.5px;transition:all .2s ease;position:relative}
+.node .ty{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--m)}
+.node.on{border-color:rgba(37,211,102,.55);box-shadow:0 0 0 3px rgba(37,211,102,.12);background:linear-gradient(180deg,rgba(37,211,102,.09),var(--s2))}
+.node.done{opacity:.72}.node.done::after{content:"✓";position:absolute;right:10px;top:9px;color:var(--g);font-size:12px}
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.phone{background:#0b141a;height:560px;display:flex;flex-direction:column}
+.ph{background:#1f2c34;padding:10px 12px;display:flex;gap:9px;align-items:center;font-size:13px}.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:grid;place-items:center;font-size:12px;font-weight:700}
+.ph small{display:block;color:#8696a0;font-size:11px}
+.msgs{flex:1;overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.02),transparent 40%)}
+.m{max-width:82%;padding:7px 9px 5px;border-radius:9px;font-size:13px;white-space:pre-line;animation:pop .22s ease}.m.in{background:#202c33;align-self:flex-start;border-top-left-radius:2px}.m.out{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.m i{display:block;text-align:right;font-style:normal;font-size:10px;color:rgba(255,255,255,.55);margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.btns button{flex:1;background:#2a3942;border:0;color:#53bdeb;font-size:12px;padding:6px 8px;border-radius:7px;cursor:pointer}.btns button:hover{background:#33454f}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.comp{display:flex;gap:6px;padding:8px;background:#1f2c34}.comp input{flex:1;background:#2a3942;border:0;border-radius:18px;padding:8px 12px;color:var(--t);font-size:13px;outline:none}.comp button{background:var(--g);border:0;border-radius:50%;width:34px;height:34px;color:#04210f;font-weight:800;cursor:pointer}
+.side{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--b);font-size:12.5px}.row:last-child{border:0}.row span{color:var(--m)}
+.log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#a9b7c4;padding:10px 12px;max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:3px}.log b{color:#86efac;font-weight:500}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:99px;background:rgba(96,165,250,.14);color:#bfdbfe;border:1px solid rgba(96,165,250,.25)}
+.stack{padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.foot{margin-top:16px;color:var(--m);font-size:11.5px;text-align:center}
+.reset{background:var(--s2);border:1px solid var(--b2);color:var(--t);border-radius:8px;padding:5px 10px;font-size:11.5px;cursor:pointer}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="top"><div class="brand"><div class="logo">W</div><div><b>WhatsApp Automation — Flow Console</b><span>Demo built for project #40883640 · Pedro Carvalho</span></div></div><div style="display:flex;gap:8px;align-items:center"><span class="chip"><span class="dot"></span>Cloud API · sandbox</span><button class="reset" onclick="start()">↺ Restart demo</button></div></div>
+<div class="wrap">
+<div class="kpis"><div class="k"><small>Conversations today</small><div id="kc">148</div><em>+12% vs last week</em></div><div class="k"><small>Resolved by bot</small><div>71%</div><em>no human needed</em></div><div class="k"><small>Avg. first reply</small><div>2.1s</div><em>24/7</em></div><div class="k"><small>Leads captured</small><div id="kl">23</div><em>synced to Google Sheets</em></div></div>
+<div class="grid">
+<div class="card"><div class="ch">Flow (editable after delivery)<span>JSON-defined, no code needed to change texts</span></div>
+<div class="flow">
+<div class="node" id="n0"><div class="ty">Trigger</div>Incoming message (webhook) → contact created / updated</div>
+<div class="node" id="n1"><div class="ty">Welcome + menu</div>Greeting with 3 quick-reply buttons</div>
+<div class="br"><div class="node" id="n2"><div class="ty">Branch</div>Prices / FAQ</div><div class="node" id="n3"><div class="ty">Branch</div>Book / order</div><div class="node" id="n4"><div class="ty">Branch</div>Talk to a human</div></div>
+<div class="node" id="n5"><div class="ty">Collect data</div>Name + request, validated</div>
+<div class="node" id="n6"><div class="ty">Action</div>Save lead → Google Sheet / CRM · notify owner</div>
+<div class="node" id="n7"><div class="ty">Fallback</div>Unknown text → AI answer from your FAQ, else handoff</div>
+</div></div>
+<div class="card phone"><div class="ph"><div class="av">C</div><div>Customer<small id="st">online</small></div></div><div class="msgs" id="msgs"></div>
+<div class="comp"><input id="inp" placeholder="Type any message…" onkeydown="if(event.key==='Enter')send()"/><button onclick="send()">➤</button></div></div>
+<div class="side">
+<div class="card"><div class="ch">Event log<span>what runs behind the chat</span></div><div class="log" id="log"></div></div>
+<div class="card"><div class="ch">Handover package</div>
+<div class="row"><span>Number</span>WhatsApp Business (Cloud API)</div><div class="row"><span>Hosting</span>your account, low/no monthly cost</div><div class="row"><span>Edit texts</span>one simple config file / sheet</div><div class="row"><span>Docs</span>step-by-step guide (written)</div><div class="row"><span>Support</span>14 days after delivery</div></div>
+<div class="card"><div class="ch">Possible stack</div><div class="stack"><span class="tag">Meta Cloud API</span><span class="tag">Python / Node webhook</span><span class="tag">n8n (optional)</span><span class="tag">Google Sheets</span><span class="tag">OpenAI (optional)</span></div></div>
+</div></div>
+<div class="foot">Interactive mock-up with sample data — no real messages are sent. Click the buttons or type freely in the chat.</div>
+</div>
+<script>
+const M=document.getElementById('msgs'),L=document.getElementById('log');let lead={},step=null,leads=23;
+const t=()=>new Date().toTimeString().slice(0,5);
+function log(s){const d=document.createElement('div');d.innerHTML='<b>'+t()+'</b> '+s;L.prepend(d)}
+function act(id){document.querySelectorAll('.node.on').forEach(n=>{n.classList.remove('on');n.classList.add('done')});const n=document.getElementById(id);n.classList.remove('done');n.classList.add('on')}
+function msg(txt,dir,btns){const d=document.createElement('div');d.className='m '+dir;d.textContent=txt;const i=document.createElement('i');i.textContent=t()+(dir==='out'?' ✓✓':'');d.appendChild(i);if(btns){const b=document.createElement('div');b.className='btns';btns.forEach(x=>{const e=document.createElement('button');e.textContent=x;e.onclick=()=>choose(x);b.appendChild(e)});d.appendChild(b)}M.appendChild(d);M.scrollTop=M.scrollHeight}
+function bot(txt,btns,delay=650){document.getElementById('st').textContent='typing…';setTimeout(()=>{document.getElementById('st').textContent='online';msg(txt,'in',btns)},delay)}
+function menu(){act('n1');log('send interactive message: welcome_menu');bot('Hi! 👋 Thanks for contacting us. How can I help?',['Prices / FAQ','Book / order','Talk to a human'])}
+function choose(x){msg(x,'out');log('button_reply: "'+x+'"');
+ if(x==='Prices / FAQ'){act('n2');bot('Our most asked questions:\n• Opening hours: Mon–Sat 9:00–19:00\n• Delivery: 24–48h\n• Prices from £15\nAnything else?',['Book / order','Talk to a human','Back to menu'])}
+ else if(x==='Book / order'){act('n3');step='name';bot('Great! What is your name?')}
+ else if(x==='Talk to a human'){act('n4');log('handoff → owner notified (email + WhatsApp)');bot('Sure — I have notified the team. A person will reply here shortly. 🙂')}
+ else if(x==='Back to menu'){menu()}}
+function send(){const i=document.getElementById('inp'),v=i.value.trim();if(!v)return;i.value='';msg(v,'out');log('webhook: text message received');
+ if(step==='name'){act('n5');lead.name=v;step='req';bot('Thanks, '+v+'! What would you like to book or order?');return}
+ if(step==='req'){lead.req=v;step=null;act('n6');leads++;document.getElementById('kl').textContent=leads;log('append row → Google Sheet: {name:"'+lead.name+'", request:"'+v+'"}');log('notify owner: new lead #'+leads);bot('Done ✅ Your request is registered. We will confirm here soon.',['Back to menu']);return}
+ if(/^(hi|hello|hey|ola|olá|menu|start)\b/i.test(v)){menu();return}
+ act('n7');log('no keyword match → AI fallback using FAQ context');bot('Good question! Based on our FAQ: we usually reply within the same day and deliveries take 24–48h. Want to place an order or talk to a person?',['Book / order','Talk to a human'])}
+function start(){M.innerHTML='';L.innerHTML='';step=null;lead={};document.querySelectorAll('.node').forEach(n=>n.classList.remove('on','done'));act('n0');log('webhook verified · listening');setTimeout(()=>{msg('Hello','out');log('webhook: text message received');menu()},500)}
+start();
+</script></body></html>
