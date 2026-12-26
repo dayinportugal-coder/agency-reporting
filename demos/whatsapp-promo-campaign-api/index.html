@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WhatsApp Cloud API — Promotional Campaign Console | Demo by Pedro Carvalho</title>
+<style>
+  :root {
+    --bg: #0b1116;
+    --surface: #111921;
+    --surface-2: #16212c;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #eef3f7;
+    --muted: #8ea0b2;
+    --accent: #25d366;
+    --accent-dim: rgba(37,211,102,0.14);
+    --accent-glow: rgba(37,211,102,0.28);
+    --blue: #3b82f6;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(37,211,102,0.09), transparent 60%),
+                radial-gradient(900px 500px at 90% 0%, rgba(59,130,246,0.08), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    backdrop-filter: blur(14px);
+    background: rgba(11,17,22,0.78);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    display: grid; place-items: center; font-weight: 800; color: #052014; font-size: 15px;
+    box-shadow: 0 4px 18px var(--accent-glow);
+  }
+  .brand h1 { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .brand span { font-size: 11.5px; color: var(--muted); display: block; }
+  .nav-pills { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .nav-pill {
+    border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 550;
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all .18s ease;
+  }
+  .nav-pill.active { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .nav-pill:hover:not(.active) { color: var(--text); }
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; color: #a7f3d0; background: var(--accent-dim);
+    border: 1px solid rgba(37,211,102,0.28); padding: 5px 11px; border-radius: 999px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 22px 24px 48px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .kpi {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px;
+    transition: border-color .2s;
+  }
+  .kpi:hover { border-color: var(--border-strong); }
+  .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+  .kpi-sub { font-size: 12px; color: #6ee7b7; margin-top: 4px; }
+  .kpi-sub.muted { color: var(--muted); }
+
+  .workspace { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 18px; align-items: start; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+  .card-head h2 { font-size: 14.5px; font-weight: 650; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: rgba(59,130,246,0.14); color: #93c5fd; border: 1px solid rgba(59,130,246,0.28);
+  }
+  .badge.green { background: var(--accent-dim); color: #86efac; border-color: rgba(37,211,102,0.3); }
+  .badge.amber { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+
+  .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .seg-btn {
+    text-align: left; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px 14px; cursor: pointer; color: var(--text);
+    transition: all .18s ease;
+  }
+  .seg-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .seg-btn.selected {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(37,211,102,0.12), rgba(18,140,126,0.06));
+    box-shadow: 0 0 0 1px rgba(37,211,102,0.22);
+  }
+  .seg-title { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; }
+  .seg-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+  .field { margin-bottom: 13px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+  .field input, .field textarea, .field select {
+    width: 100%; background: #0c131a; border: 1px solid var(--border-strong);
+    color: var(--text); border-radius: 9px; padding: 9px 12px; font-size: 13px;
+    font-family: inherit; outline: none; transition: border-color .15s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+  .field textarea { resize: vertical; min-height: 86px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .flyer-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .flyer-opt {
+    border: 1px solid var(--border); background: #0c131a; border-radius: 9px;
+    padding: 8px; cursor: pointer; text-align: center; font-size: 11.5px; color: var(--muted);
+    transition: all .16s;
+  }
+  .flyer-opt.active { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .check-item {
+    display: flex; align-items: center; gap: 8px; font-size: 12px;
+    background: rgba(255,255,255,0.025); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .check-ok { color: var(--accent); font-weight: 700; }
+  .check-warn { color: var(--amber); font-weight: 700; }
+
+  .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .btn-primary {
+    background: linear-gradient(135deg, #25d366, #16a34a); color: #041d10;
+    border: none; border-radius: 10px; padding: 10px 18px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-ghost {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.28); }
+
+  /* WhatsApp Phone Preview */
+  .phone-frame {
+    background: #0a0f14; border: 1px solid var(--border-strong);
+    border-radius: 26px; padding: 12px; max-width: 370px; margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .wa-header {
+    background: #1f2c34; border-radius: 16px 16px 0 0; padding: 11px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .wa-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #25d366, #0d9488);
+    display: grid; place-items: center; font-weight: 800; color: #052014; font-size: 13px;
+  }
+  .wa-name { font-size: 13.5px; font-weight: 650; display: flex; align-items: center; gap: 5px; }
+  .wa-verified { color: #25d366; font-size: 13px; }
+  .wa-sub { font-size: 11px; color: #8696a0; }
+  .wa-chat {
+    background: #0b141a;
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 18px 18px;
+    padding: 16px 12px 18px; border-radius: 0 0 16px 16px; min-height: 360px;
+  }
+  .wa-bubble {
+    background: #202c33; border-radius: 12px; border-top-left-radius: 3px;
+    overflow: hidden; max-width: 96%; box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+  }
+  .wa-media {
+    width: 100%; height: 158px; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 14px; position: relative;
+  }
+  .wa-media-tag {
+    align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+    background: rgba(0,0,0,0.42); color: #fff; padding: 3px 8px; border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .wa-media-title { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+  .wa-media-sub { font-size: 11.5px; color: rgba(255,255,255,0.9); margin-top: 3px; }
+  .wa-body { padding: 11px 13px 8px; font-size: 13px; color: #e9edef; white-space: pre-wrap; word-break: break-word; }
+  .wa-footer { padding: 0 13px 9px; font-size: 11px; color: #8696a0; display: flex; justify-content: space-between; }
+  .wa-cta {
+    border-top: 1px solid rgba(255,255,255,0.08); padding: 10px; text-align: center;
+    color: #53bdeb; font-size: 13px; font-weight: 600;
+  }
+
+  /* Progress & Logs */
+  .prog-bar-wrap { background: #0c131a; border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid var(--border); margin: 10px 0 14px; }
+  .prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #25d366, #34d399); transition: width .22s ease; }
+  .stat-mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-mini { background: #0c131a; border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; }
+  .stat-mini span { font-size: 10.5px; color: var(--muted); display: block; }
+  .stat-mini strong { font-size: 15px; }
+  .log-box {
+    background: #080d12; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; color: #a7b8c9; max-height: 155px; overflow-y: auto;
+  }
+  .log-line { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,0.04); }
+  .log-ok { color: #4ade80; }
+  .log-info { color: #60a5fa; }
+  .log-warn { color: #fbbf24; }
+
+  .tab-view { display: none; }
+  .tab-view.active { display: block; }
+  .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .arch-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .arch-card h3 { font-size: 13.5px; margin-bottom: 6px; color: #86efac; }
+  .arch-card p, .arch-card li { font-size: 12.5px; color: var(--muted); }
+  .arch-card ul { padding-left: 16px; margin-top: 6px; display: grid; gap: 4px; }
+
+  .footer-note {
+    text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .workspace { grid-template-columns: 1fr; }
+    .arch-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">WA</div>
+      <div>
+        <h1>WhatsApp Cloud API — Campaign Console</h1>
+        <span>Policy-Compliant Promotional Dispatch (10,000+ Opt-In Contacts)</span>
+      </div>
+    </div>
+    <nav class="nav-pills" role="tablist">
+      <button class="nav-pill active" data-tab="campaign">Campaign Builder</button>
+      <button class="nav-pill" data-tab="architecture">API Architecture & Compliance</button>
+    </nav>
+    <div class="status-chip"><span class="dot"></span> Quality Rating: High (Green)</div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Verified Opt-In Audience</div>
+        <div class="kpi-val" id="kpiAudience">10,420</div>
+        <div class="kpi-sub">100% E.164 validated · 0 duplicates</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Messaging Tier & Pacing</div>
+        <div class="kpi-val" id="kpiTier">Tier 2 (10K/24h)</div>
+        <div class="kpi-sub muted" id="kpiPace">Auto-throttled · 45 msg/sec safe cap</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Suppressed Opt-Outs</div>
+        <div class="kpi-val">318</div>
+        <div class="kpi-sub muted">Auto-blocked via STOP webhook</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Est. Delivery Rate</div>
+        <div class="kpi-val">98.4%</div>
+        <div class="kpi-sub">Official Meta Cloud API / 360dialog</div>
+      </div>
+    </section>
+
+    <div id="tab-campaign" class="tab-view active">
+      <div class="workspace">
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Select Verified Opt-In Segment</h2>
+              <span class="badge green">Opt-In Ledger Active</span>
+            </div>
+            <div class="seg-grid" id="segGrid">
+              <button class="seg-btn selected" data-count="10420" data-name="All Verified Opt-Ins">
+                <div class="seg-title"><span>All Verified Opt-Ins</span><strong>10,420</strong></div>
+                <div class="seg-meta">Existing customers + consented new leads</div>
+              </button>
+              <button class="seg-btn" data-count="8150" data-name="Existing Customers">
+                <div class="seg-title"><span>Existing Customers</span><strong>8,150</strong></div>
+                <div class="seg-meta">Purchased in last 12 months · opt-in recorded</div>
+              </button>
+              <button class="seg-btn" data-count="2270" data-name="New Consented Leads">
+                <div class="seg-title"><span>New Consented Leads</span><strong>2,270</strong></div>
+                <div class="seg-meta">Shared contact details via web/social form</div>
+              </button>
+              <button class="seg-btn" data-count="1840" data-name="VIP Repeat Buyers">
+                <div class="seg-title"><span>VIP Repeat Buyers</span><strong>1,840</strong></div>
+                <div class="seg-meta">Ideal for Tier 1 warm-up batch first</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. Promotional Template & Flyer Composer</h2>
+              <span class="badge">Category: MARKETING</span>
+            </div>
+            <div class="field">
+              <label>Header Image / Promotional Flyer</label>
+              <div class="flyer-picker" id="flyerPicker">
+                <button class="flyer-opt active" data-flyer="flash">Seasonal Flash Offer</button>
+                <button class="flyer-opt" data-flyer="bundle">New Product Bundle</button>
+                <button class="flyer-opt" data-flyer="vip">VIP Early Access</button>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>Sample Customer Name ({{1}})</label>
+                <input id="varName" value="Alex" />
+              </div>
+              <div class="field">
+                <label>Promo Code / Offer ({{2}})</label>
+                <input id="varOffer" value="SAVE25" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Message Body (Meta Template Syntax)</label>
+              <textarea id="msgBody">Hi {{1}}, our seasonal promotion is live!
+
+Enjoy 25% off featured products this week with code {{2}} — exclusively for our registered customers.
+
+Tap below to view the full catalogue and claim your offer before Sunday.</textarea>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>CTA Button Label</label>
+                <input id="ctaLabel" value="View Offer & Shop Now" />
+              </div>
+              <div class="field">
+                <label>Batch Pacing Strategy</label>
+                <select id="pacingSel">
+                  <option value="smart">Smart Tier Ramp (Safe for 10K+)</option>
+                  <option value="steady">Steady Wave (2,500 / 2h)</option>
+                  <option value="instant">Full Approved Tier 2 (10K / 24h)</option>
+                </select>
+              </div>
+            </div>
+            <div class="checks" id="policyChecks">
+              <div class="check-item"><span class="check-ok">✓</span> Opt-in consent timestamp verified</div>
+              <div class="check-item"><span class="check-ok">✓</span> Marketing template category set</div>
+              <div class="check-item"><span class="check-ok">✓</span> One-tap STOP opt-out footer active</div>
+              <div class="check-item"><span class="check-ok">✓</span> Image flyer under 5 MB (JPEG/PNG)</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" id="btnDispatch">Simulate Batch Dispatch</button>
+              <button class="btn-ghost" id="btnReset">Reset Simulation</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>3. Live Dispatch Queue & Webhook Monitor</h2>
+              <span class="badge amber" id="queueStatus">Ready</span>
+            </div>
+            <div class="prog-bar-wrap"><div class="prog-bar" id="progBar"></div></div>
+            <div class="stat-mini-grid">
+              <div class="stat-mini"><span>Sent</span><strong id="stSent">0</strong></div>
+              <div class="stat-mini"><span>Delivered</span><strong id="stDeliv">0</strong></div>
+              <div class="stat-mini"><span>Read</span><strong id="stRead">0</strong></div>
+              <div class="stat-mini"><span>Opt-Out Auto-Blocked</span><strong id="stOptOut">0</strong></div>
+            </div>
+            <div class="log-box" id="logBox">
+              <div class="log-line log-info">[READY] Connected to Meta WhatsApp Business Cloud API v21.0 (sandbox simulator).</div>
+              <div class="log-line">[GUARD] Automatic opt-out webhook listener active (STOP / UNSUBSCRIBE).</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Live WhatsApp Preview</h2>
+              <span class="badge green">Approved Template</span>
+            </div>
+            <div class="phone-frame">
+              <div class="wa-header">
+                <div class="wa-avatar">CO</div>
+                <div>
+                  <div class="wa-name">Your Brand Store <span class="wa-verified">●</span></div>
+                  <div class="wa-sub">Official Business Account</div>
+                </div>
+              </div>
+              <div class="wa-chat">
+                <div class="wa-bubble">
+                  <div class="wa-media" id="waMedia" style="background: linear-gradient(135deg, #0f766e, #064e3b);">
+                    <span class="wa-media-tag" id="waTag">SEASONAL PROMO</span>
+                    <div>
+                      <div class="wa-media-title" id="waTitle">25% OFF Featured Collection</div>
+                      <div class="wa-media-sub" id="waSub">Product Flyer · High-Res Media Header</div>
+                    </div>
+                  </div>
+                  <div class="wa-body" id="waBody"></div>
+                  <div class="wa-footer">
+                    <span>Reply STOP to opt out</span>
+                    <span>10:15 AM</span>
+                  </div>
+                  <div class="wa-cta" id="waCta">↗ View Offer & Shop Now</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-architecture" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <h2>Production Stack & WhatsApp Policy Architecture</h2>
+          <span class="badge green">Zero Ban Risk Design</span>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-card">
+            <h3>1. Official API Setup</h3>
+            <p>Built on the official Meta WhatsApp Business Cloud API (or 360dialog / Twilio if preferred).</p>
+            <ul>
+              <li>Verified Business Manager & phone number</li>
+              <li>Pre-approved Marketing templates with image/flyer headers</li>
+              <li>Automatic Tier scaling (1K → 10K → 100K/day)</li>
+            </ul>
+          </div>
+          <div class="arch-card">
+            <h3>2. Audience & Opt-In Pipeline</h3>
+            <p>Python / FastAPI ingestion service for CSV, Excel, or CRM sync of 10,000+ contacts.</p>
+            <ul>
+              <li>E.164 phone validation & duplicate removal</li>
+              <li>Consent source & timestamp stored per contact</li>
+              <li>Instant suppression list on STOP / UNSUBSCRIBE</li>
+            </ul>
+          </div>
+          <div class="arch-card">
+            <h3>3. Throttled Queue & Reporting</h3>
+            <p>Redis-backed batch worker with live delivery, read, and click analytics.</p>
+            <ul>
+              <li>Safe rate-limiting to protect Quality Rating</li>
+              <li>Retry logic with exponential backoff on transient errors</li>
+              <li>Exportable CSV/Dashboard campaign reports</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">Interactive prototype prepared by <strong>Pedro Carvalho</strong> · WhatsApp Business Cloud API & Messaging Automation</p>
+  </main>
+
+<script>
+  const flyers = {
+    flash: {
+      bg: "linear-gradient(135deg, #0f766e, #064e3b 65%, #115e59)",
+      tag: "SEASONAL PROMO",
+      title: "25% OFF Featured Collection",
+      sub: "Product Flyer · Valid Through Sunday"
+    },
+    bundle: {
+      bg: "linear-gradient(135deg, #1d4ed8, #1e3a8a 65%, #0f172a)",
+      tag: "NEW ARRIVAL BUNDLE",
+      title: "Buy 2 Get 1 Free — New Arrivals",
+      sub: "Promotional Product Visual · Limited Stock"
+    },
+    vip: {
+      bg: "linear-gradient(135deg, #b45309, #78350f 65%, #451a03)",
+      tag: "VIP EARLY ACCESS",
+      title: "Exclusive Customer-Only Deals",
+      sub: "Priority Access Flyer · Opt-In Members"
+    }
+  };
+
+  let selectedCount = 10420;
+  let selectedSeg = "All Verified Opt-Ins";
+  let timer = null;
+
+  const el = id => document.getElementById(id);
+
+  function updatePreview() {
+    const name = el("varName").value.trim() || "Customer";
+    const offer = el("varOffer").value.trim() || "SAVE25";
+    const raw = el("msgBody").value;
+    el("waBody").textContent = raw.replaceAll("{{1}}", name).replaceAll("{{2}}", offer);
+    el("waCta").textContent = "↗ " + (el("ctaLabel").value.trim() || "Shop Now");
+  }
+
+  document.querySelectorAll(".nav-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-view").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      el("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedCount = Number(btn.dataset.count);
+      selectedSeg = btn.dataset.name;
+      el("kpiAudience").textContent = selectedCount.toLocaleString("en-US");
+    });
+  });
+
+  document.querySelectorAll(".flyer-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".flyer-opt").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = flyers[btn.dataset.flyer];
+      el("waMedia").style.background = f.bg;
+      el("waTag").textContent = f.tag;
+      el("waTitle").textContent = f.title;
+      el("waSub").textContent = f.sub;
+    });
+  });
+
+  ["varName", "varOffer", "msgBody", "ctaLabel"].forEach(id => el(id).addEventListener("input", updatePreview));
+  updatePreview();
+
+  function addLog(msg, cls = "") {
+    const d = document.createElement("div");
+    d.className = "log-line " + cls;
+    d.textContent = msg;
+    el("logBox").prepend(d);
+  }
+
+  function resetSim() {
+    if (timer) { clearInterval(timer); timer = null; }
+    el("progBar").style.width = "0%";
+    el("stSent").textContent = "0";
+    el("stDeliv").textContent = "0";
+    el("stRead").textContent = "0";
+    el("stOptOut").textContent = "0";
+    el("queueStatus").textContent = "Ready";
+    el("queueStatus").className = "badge amber";
+    el("btnDispatch").disabled = false;
+  }
+
+  el("btnReset").addEventListener("click", () => {
+    resetSim();
+    el("logBox").innerHTML = '<div class="log-line log-info">[READY] Simulator reset. Ready for next campaign batch.</div>';
+  });
+
+  el("btnDispatch").addEventListener("click", () => {
+    resetSim();
+    el("btnDispatch").disabled = true;
+    el("queueStatus").textContent = "Dispatching…";
+    el("queueStatus").className = "badge";
+    const total = selectedCount;
+    let step = 0;
+    const steps = 20;
+    addLog(`[START] Queuing ${total.toLocaleString("en-US")} opted-in contacts (${selectedSeg}) via Meta Cloud API.`, "log-info");
+    addLog("[POLICY] Pre-flight passed: template approved, media header cached, 318 opt-outs suppressed.", "log-ok");
+
+    timer = setInterval(() => {
+      step++;
+      const pct = Math.min(100, Math.round((step / steps) * 100));
+      const sent = Math.round(total * (pct / 100));
+      const deliv = Math.round(sent * 0.984);
+      const read = Math.round(deliv * 0.74);
+      const optout = Math.round(sent * 0.004);
+      el("progBar").style.width = pct + "%";
+      el("stSent").textContent = sent.toLocaleString("en-US");
+      el("stDeliv").textContent = deliv.toLocaleString("en-US");
+      el("stRead").textContent = read.toLocaleString("en-US");
+      el("stOptOut").textContent = optout.toLocaleString("en-US");
+
+      if (step === 6) addLog("[WEBHOOK] Batch 1 delivered (98.5%) — Quality Rating steady: GREEN.", "log-ok");
+      if (step === 12) addLog("[WEBHOOK] Auto-suppressed STOP replies immediately in opt-out ledger.", "log-warn");
+      if (step >= steps) {
+        clearInterval(timer);
+        timer = null;
+        el("queueStatus").textContent = "Completed";
+        el("queueStatus").className = "badge green";
+        el("btnDispatch").disabled = false;
+        addLog(`[DONE] Campaign finished: ${deliv.toLocaleString("en-US")} delivered, ${read.toLocaleString("en-US")} read.`, "log-ok");
+      }
+    }, 180);
+  });
+</script>
+</body>
+</html>
