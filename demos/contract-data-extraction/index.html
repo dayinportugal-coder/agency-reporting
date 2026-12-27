@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contract register — Power Automate extraction demo</title>
+<meta name="description" content="Interactive demo of a Power Automate and AI Builder workflow that extracts contract and report data into SharePoint or Excel." />
+<style>
+:root{
+ --bg:#f5f6f8;--surface:#fff;--surface2:#f7f8fa;--border:#e5e7eb;--text:#1c2330;--muted:#667085;
+ --accent:#3157d5;--accent-soft:#eef2ff;--ok:#087f5b;--ok-bg:#e9f7f0;--warn:#a15c07;--warn-bg:#fff5df;
+ --err:#c03636;--err-bg:#fdeeee;--radius:12px;--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.035);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 12% 0%,#e9eefb 0,transparent 45%),radial-gradient(ellipse at 95% 12%,#edf3f1 0,transparent 35%),var(--bg);color:var(--text);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(255,255,255,.84);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#4266e8,#2c43ad);display:grid;place-items:center;color:white;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.logo svg{width:16px;height:16px}
+.crumb{color:#98a0ad;font-weight:400;margin:0 3px}
+.crumb-end{font-weight:450;color:var(--muted)}
+.topnav{display:flex;gap:4px}
+.topnav a{color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:7px;font-size:12.5px}
+.topnav a:hover{background:var(--surface2);color:var(--text)}
+.demo-tag{font-size:11px;color:#596273;border:1px solid var(--border);background:#fff;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.wrap{max-width:1440px;margin:auto;padding:24px 28px 32px}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 6px;font-weight:650}
+.heading p{margin:0;color:var(--muted);font-size:13px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #dfe3e9;background:linear-gradient(#fff,#fafbfc);color:var(--text);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:550;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap;box-shadow:0 1px 1px rgba(16,24,40,.04)}
+.btn:hover:not(:disabled){background:#f1f3f7;border-color:#cbd1dc}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.primary{background:linear-gradient(#3c60df,#2e50c8);border-color:#2e50c8;color:#fff;box-shadow:0 1px 2px rgba(30,60,160,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.primary:hover:not(:disabled){background:linear-gradient(#3458d5,#2948b8);border-color:#2948b8}
+.small{padding:4px 8px;font-size:11px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.card-hd{min-height:46px;padding:10px 15px;border-bottom:1px solid #edf0f3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-hd h2{font-size:13px;font-weight:620;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.muted{color:var(--muted);font-size:11.5px}
+.count{font-size:11px;background:#f0f2f5;color:#596273;padding:1px 6px;border-radius:5px;font-weight:550}
+.flowcard{margin-bottom:16px}
+.flow{padding:16px 15px 12px;background:linear-gradient(180deg,#fff,#fbfcfe)}
+.flow-main{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;align-items:stretch}
+.node{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:#fff;text-align:left;display:flex;gap:10px;align-items:center;transition:all .18s;color:var(--text);min-width:0}
+.node:hover{border-color:#aab8e8}
+.node.selected{box-shadow:0 0 0 2px rgba(49,87,213,.13);border-color:#8da2e8}
+.icon{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;flex:none;font-size:11px;font-weight:700}
+.sp{background:#e7f4f3;color:#087e78}.ai{background:#f0ecff;color:#7250c7}.val{background:#edf1ff;color:#3157d5}.store{background:#e9f5ed;color:#217a43}.erri{background:var(--err-bg);color:var(--err)}
+.node b{display:block;font-size:12px;font-weight:600}
+.node small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.arrow{display:grid;place-items:center;color:#a0a8b5;font-size:16px}
+.node.done{background:linear-gradient(180deg,#fff,#f5fbf8);border-color:#cce6d9}
+.node.running{border-color:var(--accent);background:var(--accent-soft);animation:pulse .8s ease infinite alternate}
+.node.hold{border-color:#efcf91;background:#fffaf0}
+.node.fail{border-color:#efb7b7;background:#fff5f5}
+@keyframes pulse{to{box-shadow:0 0 0 3px rgba(49,87,213,.16)}}
+.branches{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #e5e8ee;flex-wrap:wrap}
+.branch{display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;color:#596273;font-size:11.5px;padding:4px 7px;border-radius:6px;text-align:left}
+.branch:hover,.branch.selected{background:#f3f4f7;border-color:var(--border)}
+.branch.active-warn{background:var(--warn-bg);color:var(--warn)}
+.branch.active-err{background:var(--err-bg);color:var(--err)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.flow-detail{padding:9px 15px;border-top:1px solid #edf0f3;color:#596273;font-size:12px;background:#fcfcfd}
+.stats{display:flex;gap:18px;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.stats strong{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#475063;cursor:pointer}
+.switch input{accent-color:var(--accent);margin:0;width:14px;height:14px}
+.workspace{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+.filters{display:flex;gap:2px;padding:8px;border-bottom:1px solid #edf0f3}
+.filter{white-space:nowrap;border:0;background:none;color:var(--muted);padding:5px 8px;border-radius:6px;font-size:11.5px;flex:1}
+.filter.active{background:#f0f2f6;color:var(--text);font-weight:600}
+.queue{max-height:690px;overflow:auto}
+.doc{display:flex;width:100%;text-align:left;gap:10px;padding:12px 13px;border:0;border-bottom:1px solid #f0f1f4;background:#fff;color:var(--text);transition:background .15s;position:relative}
+.doc:hover{background:#f8f9fc}
+.doc.active{background:linear-gradient(90deg,#eef2ff,#f7f8ff);box-shadow:inset 3px 0 0 var(--accent)}
+.fileicon{width:27px;height:32px;border:1px solid #eadbda;background:#fff8f7;color:#b4514d;border-radius:4px;display:grid;place-items:center;font-size:8px;font-weight:750;flex:none;margin-top:1px}
+.fileicon.docx{border-color:#d9e2f8;background:#f3f6ff;color:#3c60df}
+.docbody{min-width:0;flex:1}
+.docname{display:block;font-size:12px;font-weight:580;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docmeta{white-space:nowrap;display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:6px;color:var(--muted);font-size:10.5px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:5px;white-space:nowrap;background:#f0f2f5;color:#596273}
+.saved{background:var(--ok-bg);color:var(--ok)}
+.review{background:var(--warn-bg);color:var(--warn)}
+.error{background:var(--err-bg);color:var(--err)}
+.processing{background:var(--accent-soft);color:var(--accent)}
+.settings{padding:14px 15px;background:#fbfcfd}
+.settings label{display:flex;justify-content:space-between;font-size:12px;font-weight:550;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0 0 7px}
+.main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.doc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid #edf0f3}
+.doc-toolbar h2{font-size:14px;margin:0 0 2px;font-weight:620;overflow-wrap:anywhere}
+.detail{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.4fr)}
+.paper-wrap{background:#eff1f4;padding:16px;border-right:1px solid #e8eaee;min-width:0}
+.paper{background:#fff;border:1px solid #e2e4e8;box-shadow:0 2px 5px rgba(16,24,40,.05);padding:22px 20px;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:#343945;font-size:12px;line-height:1.65}
+.paper-top{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;display:flex;justify-content:space-between;gap:8px;font-size:9.5px;color:#7a8190;border-bottom:1px solid #eceef1;padding-bottom:10px;margin-bottom:17px;letter-spacing:.03em}
+.paper h3{font-size:17px;line-height:1.25;margin:0 0 14px;font-weight:600;color:#202633}
+.clause{padding:5px 6px;margin:0 -6px 5px;border-radius:4px;cursor:pointer;transition:background .15s;outline:none}
+.clause:hover{background:#f6f7fa}
+.clause.hl{background:#eaf0ff;box-shadow:0 0 0 1px #d6e0ff}
+.clause.low{background:#fff5df}
+.clause.low.hl{background:#ffedc5;box-shadow:0 0 0 1px #f0d49c}
+.clause strong{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:10.5px;display:block;color:#4c5463;font-weight:650;margin-bottom:1px}
+.paper-foot{border-top:1px solid #eceef1;margin-top:16px;padding-top:10px;font-family:Inter,sans-serif;font-size:9.5px;color:#8a909c}
+.mapping{min-width:0}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+th{font-size:10.5px;font-weight:550;color:var(--muted);background:#fafbfc;padding:8px 10px;border-bottom:1px solid #edf0f3;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #f0f1f4;vertical-align:middle}
+.map td{cursor:pointer;transition:background .15s}
+.map tr:hover td,.map tr.hl td{background:#f5f7ff}
+.map tr.low td{background:#fffbf1}
+.map tr.low.hl td{background:#fff3d9}
+.fieldname{font-weight:550;white-space:nowrap}
+.value{color:#3e4655;margin-top:2px;font-size:11.5px;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+select,.edit{border:1px solid #e1e4ea;background:#fff;border-radius:6px;padding:5px 6px;color:#394252;font-size:11px;max-width:100%}
+.map select{width:100%;min-width:112px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.conf{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:11px;font-weight:550}
+.bar{height:3px;width:42px;background:#eceef2;border-radius:3px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#21966f;border-radius:3px}
+.low .bar i{background:#d99a2b}
+.low .conf{color:var(--warn)}
+.notice{margin:12px 15px;padding:10px 12px;border-radius:8px;font-size:12px;background:#f5f6f8;color:#515a69;border:1px solid #e9ebef}
+.notice.review{background:#fff9ec;border-color:#f2e2bf;color:#80500c}
+.notice.error{background:#fff4f3;border-color:#f4d6d3;color:#a33333}
+.notice.saved{background:#f0faf5;border-color:#d4eddf;color:#167454}
+.notice .actions{margin-top:9px}
+.review-edit{display:grid;gap:8px;margin-top:10px}
+.review-edit label{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;color:var(--text);font-size:11.5px}
+.edit{width:100%;padding:6px 8px;font-size:12px}
+.mapping-foot{padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.output{margin-top:16px}
+.tabs{display:flex;background:#f0f2f5;padding:3px;border-radius:7px;gap:2px}
+.tab{border:0;background:transparent;padding:4px 10px;border-radius:5px;font-size:11.5px;color:var(--muted)}
+.tab.active{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.output td{white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.output tr.current td{background:#f5f7ff}
+.output tr.pending td{color:#737b89;background:#fffdf7}
+.output td:first-child,.output th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.output th:first-child{background:#fafbfc;z-index:2}
+.output tr.current td:first-child{background:#f0f3ff}
+.excel th{background:#f0f7f2;color:#246b45}
+.output.excel th:first-child{background:#f0f7f2}
+.output-foot{padding:10px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+pre{margin:0;padding:14px 15px;background:#fbfcfd;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;max-height:300px;color:#3d4656}
+.log{list-style:none;margin:0;padding:5px 15px;max-height:300px;overflow:auto}
+.log li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #f0f1f4;font-size:11.5px;color:#4b5463}
+.log li:last-child{border:0}
+.log time{color:#8a919e;font-variant-numeric:tabular-nums;flex:none;font-family:ui-monospace,monospace;font-size:10.5px}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:22px;color:var(--muted);font-size:11.5px;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#202735;color:white;padding:10px 16px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+.failure{padding:35px 12px;text-align:center;font-family:Inter,sans-serif}
+.failure .icon{margin:0 auto 12px;width:40px;height:40px}
+@media(max-width:1150px){.workspace{grid-template-columns:225px minmax(0,1fr)}.detail{grid-template-columns:1fr}.paper-wrap{border-right:0;border-bottom:1px solid var(--border)}.paper{max-height:360px;overflow:auto;min-height:0}.topnav{display:none}}
+@media(max-width:760px){.topbar{padding:0 14px}.crumb,.crumb-end{display:none}.wrap{padding:16px 12px 24px}.heading{align-items:flex-start;flex-direction:column}.workspace,.lower{grid-template-columns:1fr}.queue{max-height:300px}.flow-main{grid-template-columns:1fr;gap:0}.arrow{height:20px;transform:rotate(90deg)}.card-hd{flex-wrap:wrap}.doc-toolbar{align-items:flex-start;flex-direction:column}.stats{gap:8px}.paper-wrap{padding:10px}.review-edit label{grid-template-columns:1fr;gap:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Contract register <span class="crumb">/</span><span class="crumb-end">Document intake</span></div>
+ <nav class="topnav" aria-label="Page sections"><a href="#workspace">Documents</a><a href="#workflow">Workflow</a><a href="#output">Saved records</a></nav>
+ <span class="demo-tag">Demo · fictional documents</span>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <div><h1>Contract and report extraction</h1><p>Read incoming documents with AI Builder, check the fields, and save a structured record.</p></div>
+  <div class="actions"><button class="btn" id="reset">Reset demo</button><button class="btn" id="incoming">+ Simulate new document</button><button class="btn primary" id="runAll">Process queue</button></div>
+ </div>
+
+ <section class="card flowcard" id="workflow" aria-label="Power Automate workflow">
+  <div class="card-hd"><h2>Power Automate flow <span class="count">Continuous intake</span></h2><div class="stats" id="stats"></div></div>
+  <div class="flow">
+   <div class="flow-main" id="flow"></div>
+   <div class="branches" id="branches"></div>
+  </div>
+  <div class="flow-detail" id="flowDetail"></div>
+ </section>
+
+ <div class="workspace" id="workspace">
+  <aside class="card">
+   <div class="card-hd"><h2>Document queue <span class="count" id="queueCount"></span></h2><label class="switch" title="Automatically simulate a new incoming document every 12 seconds"><input type="checkbox" id="auto"> Auto intake</label></div>
+   <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="attention">Needs attention</button>
+    <button class="filter" data-filter="queued">Queued</button>
+   </div>
+   <div class="queue" id="queue"></div>
+   <div class="settings">
+    <label for="threshold">Minimum confidence <strong id="thresholdVal">85%</strong></label>
+    <input type="range" id="threshold" min="60" max="99" value="85">
+    <div class="muted">Applies to documents processed from now on. Saved records stay unchanged.</div>
+   </div>
+  </aside>
+  <div class="main">
+   <section class="card">
+    <div class="doc-toolbar" id="docToolbar"></div>
+    <div class="detail">
+     <div class="paper-wrap"><article class="paper" id="paper"></article></div>
+     <div class="mapping">
+      <div class="card-hd"><h2>Field mapping</h2><button class="btn small" id="resetMap">Reset mapping</button></div>
+      <div id="notice"></div>
+      <div class="table-scroll"><table class="map"><thead><tr><th>Extracted field</th><th id="destHead">SharePoint column</th><th>Confidence</th></tr></thead><tbody id="mapping"></tbody></table></div>
+      <div class="mapping-foot"><span class="muted">Select a field to see where it appears in the document.</span><span class="muted" id="mapCount"></span></div>
+     </div>
+    </div>
+   </section>
+  </div>
+ </div>
+
+ <section class="card output" id="output">
+  <div class="card-hd">
+   <h2><span id="outputTitle">SharePoint list · Contract Register</span></h2>
+   <div class="actions"><div class="tabs" role="group" aria-label="Output destination"><button class="tab active" data-dest="sharepoint">SharePoint</button><button class="tab" data-dest="excel">Excel</button></div><button class="btn small" id="csv">Download CSV</button></div>
+  </div>
+  <div class="table-scroll"><table><thead id="outHead"></thead><tbody id="outBody"></tbody></table></div>
+  <div class="output-foot"><span class="muted" id="outNote"></span><span class="muted">Scroll horizontally to see all columns →</span></div>
+ </section>
+
+ <div class="lower">
+  <section class="card"><div class="card-hd"><h2>Processing log</h2><span class="muted">Current session</span></div><ul class="log" id="log"></ul></section>
+  <section class="card"><div class="card-hd"><h2>Record payload</h2><span class="muted" id="payloadState"></span></div><pre id="payload"></pre></section>
+ </div>
+ <footer><span>Interactive prototype by <strong>Pedro Carvalho</strong>. All documents and confidence scores are simulated; nothing is sent to Microsoft 365.</span><span>Power Automate · AI Builder · SharePoint · Excel</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const FIELDS = [
+ {key:"parties",label:"Parties",sp:"Title",xl:"Parties",type:"Text"},
+ {key:"start",label:"Start date",sp:"StartDate",xl:"Start date",type:"Date"},
+ {key:"end",label:"End date",sp:"EndDate",xl:"End date",type:"Date"},
+ {key:"value",label:"Contract value",sp:"ContractValueEUR",xl:"Value (EUR)",type:"Number"},
+ {key:"renewal",label:"Automatic renewal",sp:"AutoRenewal",xl:"Auto-renewal",type:"Text"},
+ {key:"notice",label:"Notice period",sp:"NoticePeriodDays",xl:"Notice (days)",type:"Number"},
+ {key:"law",label:"Governing law",sp:"GoverningLaw",xl:"Governing law",type:"Text"},
+ {key:"penalties",label:"Penalty clauses",sp:"PenaltyClauses",xl:"Penalties",type:"Text"}
+];
+const DESTINATIONS = {
+ sharepoint:["Title","StartDate","EndDate","ContractValueEUR","AutoRenewal","NoticePeriodDays","GoverningLaw","PenaltyClauses","Notes"],
+ excel:["Parties","Start date","End date","Value (EUR)","Auto-renewal","Notice (days)","Governing law","Penalties","Notes"]
+};
+const defaultMap = dest => Object.fromEntries(FIELDS.map(f=>[f.key,dest==="sharepoint"?f.sp:f.xl]));
+const LABELS={saved:"Saved",review:"Needs review",error:"Failed",queued:"Queued",processing:"Processing"};
+
+function contract(o){
+ const values={parties:o.a+" / "+o.b,start:o.start,end:o.end,value:o.value,renewal:o.renewal,notice:o.notice,law:o.law,penalties:o.penalties};
+ const conf=Object.fromEntries(FIELDS.map((f,i)=>[f.key,(o.conf||[98,97,96,99,95,94,98,92])[i]]));
+ const clauses={
+  parties:o.a+" (the Client) and "+o.b+" (the Supplier) enter into this agreement.",
+  start:"This agreement takes effect on "+dateText(o.start)+".",
+  end:"Unless terminated earlier, this agreement ends on "+dateText(o.end)+".",
+  value:"The Client shall pay a total fee of "+eur(o.value)+" for the initial term.",
+  renewal:o.renewal==="No"?"This agreement expires at the end of its term and does not renew automatically.":"This agreement renews automatically for successive periods of 12 months.",
+  notice:"Either party may give written notice of non-renewal at least "+o.notice+" days before the end of the current term.",
+  law:"This agreement is governed by the laws of "+o.law+".",
+  penalties:o.penaltyText||"Late payments incur interest of 1% per month. The Supplier's total liability shall not exceed the fees paid under this agreement."
+ };
+ return {id:o.id,name:o.name,title:o.title||"Master Services Agreement",type:"Contract",source:o.source||"SharePoint",time:o.time||"08:12",status:o.status||"queued",values,conf,clauses,attempts:0,reviewed:false};
+}
+function dateText(s){
+ if(!s)return "—";
+ const d=new Date(s+"T00:00:00Z");
+ return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+}
+function eur(n){return n===""||n==null?"—":new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(Number(n));}
+function seed(){
+ const docs=[
+ contract({id:"DOC-1041",name:"Northbridge_Services_2027.pdf",a:"Northbridge Retail Ltd",b:"Harbour Systems Ltd",start:"2027-01-01",end:"2027-12-31",value:48000,renewal:"Yes — 12 months",notice:60,law:"Ireland",penalties:"1% monthly late interest; liability capped at fees paid",status:"saved",time:"08:12"}),
+ contract({id:"DOC-1042",name:"Westfield_Lease_scan.pdf",title:"Commercial Lease Agreement",a:"Westfield Properties Ltd",b:"Northbridge Retail Ltd",start:"2027-02-01",end:"2029-01-31",value:72000,renewal:"Yes — 12 months",notice:30,law:"England and Wales",penalties:"€150 per day for holding over after expiry",penaltyText:"If the tenant remains in occupation after expiry, it shall pay €150 for each day of continued occupation.",conf:[96,93,91,95,89,62,94,71],status:"review",source:"Outlook",time:"08:16"}),
+ contract({id:"DOC-1043",name:"Supplier_Audit_Q4.docx",title:"Quarterly Supplier Audit Report",a:"Northbridge Retail Ltd",b:"Harbour Systems Ltd",start:"2026-10-01",end:"2026-12-31",value:12000,renewal:"Not applicable",notice:0,law:"Ireland",penalties:"Service credit of €600 recommended",status:"saved",time:"08:19"}),
+ contract({id:"DOC-1044",name:"Elmwood_Maintenance.pdf",title:"Maintenance Agreement",a:"Northbridge Retail Ltd",b:"Elmwood Facilities Ltd",start:"2027-01-15",end:"2028-01-14",value:18600,renewal:"No",notice:30,law:"Ireland",penalties:"€200 for each missed maintenance visit",penaltyText:"The Supplier shall credit the Client €200 for each missed maintenance visit.",status:"error",source:"Outlook",time:"08:23"}),
+ contract({id:"DOC-1045",name:"Cedar_Logistics_Agreement.pdf",title:"Logistics Services Agreement",a:"Northbridge Retail Ltd",b:"Cedar Logistics Ltd",start:"2027-03-01",end:"2028-02-29",value:36000,renewal:"Yes — 12 months",notice:90,law:"Netherlands",penalties:"2% of monthly fees per delayed delivery, capped at 10%",penaltyText:"For each delayed delivery, the Supplier shall pay 2% of the monthly fees, up to a maximum of 10% of those fees.",time:"08:27"}),
+ contract({id:"DOC-1046",name:"Northbridge_Services_copy.pdf",a:"Northbridge Retail Ltd",b:"Harbour Systems Ltd",start:"2027-01-01",end:"2027-12-31",value:48000,renewal:"Yes — 12 months",notice:60,law:"Ireland",penalties:"1% monthly late interest; liability capped at fees paid",source:"Outlook",time:"08:31"})
+ ];
+ const report=docs[2];
+ report.type="Report";
+ report.clauses={
+ parties:"This audit covers services provided to Northbridge Retail Ltd by Harbour Systems Ltd.",
+ start:"The reporting period began on 1 October 2026.",
+ end:"The reporting period ended on 31 December 2026.",
+ value:"Total service charges for the quarter were €12,000.",
+ renewal:"Renewal terms are not assessed in this report.",
+ notice:"No notice period is specified in this report.",
+ law:"The underlying services agreement is governed by Irish law.",
+ penalties:"Two response-time breaches were recorded. A service credit of €600 is recommended."
+ };
+ report.values.notice="Not applicable";
+ docs[1].clauses.notice="Either party may terminate by giving [unclear scan] days' written notice. Extraction reads this as 30 days.";
+ docs[1].clauses.penalties="If the tenant remains after expiry, a daily charge of €150 applies. The scanned text in this section is partially faded.";
+ docs[1].corrected={notice:90,penalties:"€150 per day for holding over after expiry"};
+ docs[3].transient=true;docs[3].attempts=3;docs[3].error="SharePoint returned 429 (throttled). Three attempts failed.";
+ docs[5].duplicateOf="DOC-1041";
+ docs.forEach(d=>{if(d.status==="saved")snapshot(d,true);});
+ return docs;
+}
+let docs,selected,filter,threshold,dest,maps,logs,highlight,busy,autoTimer,generation=0,incomingCount,flowChoice,toastTimer;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const current=()=>docs.find(d=>d.id===selected);
+function snapshot(d,initial=false){
+ d.saved={values:{...d.values},maps:initial?{sharepoint:defaultMap("sharepoint"),excel:defaultMap("excel")}:JSON.parse(JSON.stringify(maps))};
+}
+function log(message){
+ logs.unshift({time:new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Lisbon"}),message});
+ logs=logs.slice(0,40);
+}
+function toast(msg){
+ const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),2800);
+}
+function init(){
+ generation++;clearInterval(autoTimer);autoTimer=null;$("auto").checked=false;
+ docs=seed();selected=docs[0].id;filter="all";threshold=85;dest="sharepoint";
+ maps={sharepoint:defaultMap("sharepoint"),excel:defaultMap("excel")};
+ logs=[];highlight=null;busy=false;incomingCount=0;flowChoice=null;
+ $("threshold").value=85;$("thresholdVal").textContent="85%";
+ log("DOC-1041 saved to Contract Register.");
+ log("DOC-1042 sent to human review: notice period 62%, penalty clauses 71%.");
+ log("DOC-1043 report saved to Contract Register.");
+ log("DOC-1044 failed after 3 attempts (429). Alert sent to the document owner.");
+ render();
+}
+function mappingErrors(){
+ const vals=Object.values(maps[dest]).filter(v=>v!=="__skip");
+ const other=dest==="sharepoint"?"excel":"sharepoint";
+ const errs=[];
+ [dest,other].forEach(k=>{
+  const a=Object.values(maps[k]).filter(v=>v!=="__skip");
+  if(new Set(a).size!==a.length)errs.push((k==="sharepoint"?"SharePoint":"Excel")+" has two fields mapped to the same column.");
+ });
+ if(!vals.length)errs.push("Map at least one field before saving.");
+ return errs;
+}
+function lowFields(d){return FIELDS.filter(f=>d.conf[f.key]<threshold);}
+function displayValue(key,v){
+ if(v===""||v==null)return "—";
+ if(key==="value")return eur(v);
+ if(key==="notice"&&typeof v==="number")return v+" days";
+ return String(v);
+}
+const FLOW=[
+ {id:"trigger",icon:"SP",cls:"sp",name:"New document",sub:"SharePoint folder / Outlook",detail:"Trigger: SharePoint “When a file is created” or Outlook “When a new email arrives”. The flow collects PDF and DOCX files, stores email attachments in SharePoint, and uses the file identifier to avoid processing the same file twice."},
+ {id:"ai",icon:"AI",cls:"ai",name:"AI Builder extraction",sub:"Contracts and reports",detail:"AI Builder extracts the parties, dates, value, renewal terms, notice period, governing law and penalties. A separate report prompt maps reporting periods and findings into the same register. Confidence scores shown here are illustrative."},
+ {id:"validate",icon:"✓",cls:"val",name:"Validate and map",sub:"Confidence, dates, duplicates",detail:"The flow checks required fields, date order, confidence against the chosen threshold and duplicate contract references. It then maps each extracted value to the configured SharePoint column or Excel table column."},
+ {id:"save",icon:"XL",cls:"store",name:"Save record",sub:"SharePoint list / Excel table",detail:"Valid documents create a SharePoint item or add a row to an Excel table, together with the source document reference. Excel writes run sequentially to reduce conflicts. The original file is moved to the Processed folder."}
+];
+function renderFlow(){
+ const d=current();
+ let states=["done","done","done","done"];
+ if(d.status==="queued")states=["","","",""];
+ if(d.status==="processing")states=[0,1,2,3].map(i=>i<(d.step||0)?"done":i===(d.step||0)?"running":"");
+ if(d.status==="review")states=["done","done","hold",""];
+ if(d.status==="error")states=["done","done","done","fail"];
+ $("flow").innerHTML=FLOW.map((f,i)=>(i?'<span class="arrow" aria-hidden="true">→</span>':"")+
+ '<button class="node '+states[i]+(flowChoice===f.id?" selected":"")+'" data-flow="'+f.id+'"><span class="icon '+f.cls+'">'+f.icon+'</span><span><b>'+f.name+'</b><small>'+f.sub+'</small></span></button>').join("");
+ $("branches").innerHTML=
+ '<span class="muted" style="padding-left:7px">Exception branches</span>'+
+ '<button class="branch '+(d.status==="review"?"active-warn ":"")+(flowChoice==="review"?"selected":"")+'" data-flow="review"><i class="dot"></i>Validation → Human review → Save after approval</button>'+
+ '<button class="branch '+(d.status==="error"?"active-err ":"")+(flowChoice==="error"?"selected":"")+'" data-flow="error"><i class="dot"></i>Any failure → Retry 3 times → Alert owner</button>';
+ const details={
+ review:"Low-confidence fields, missing values and possible duplicates are held for human review. A reviewer corrects the values and approves the record in writing through the review task. Nothing is written to the register before approval.",
+ error:"Transient errors are retried with increasing delays. If all attempts fail, the flow writes the error to a log, alerts the document owner and leaves the file in the Errors folder for another attempt. Other documents continue through the queue."
+ };
+ const f=FLOW.find(f=>f.id===flowChoice);
+ $("flowDetail").textContent=f?f.detail:details[flowChoice]||"Select any step to see how it works. The diagram follows the selected document.";
+}
+function renderQueue(){
+ const list=docs.filter(d=>filter==="all"||(filter==="attention"?(d.status==="review"||d.status==="error"):d.status==="queued"));
+ $("queueCount").textContent=docs.length;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+ $("queue").innerHTML=list.length?list.map(d=>{
+ const ext=d.name.endsWith(".docx")?"docx":"pdf";
+ return '<button class="doc '+(d.id===selected?"active":"")+'" data-doc="'+d.id+'" aria-pressed="'+(d.id===selected)+'"><span class="fileicon '+ext+'">'+ext.toUpperCase()+'</span><span class="docbody"><span class="docname" title="'+esc(d.name)+'">'+esc(d.name)+'</span><span class="docmeta"><span>'+esc(d.source)+' · '+esc(d.time)+'</span><span class="badge '+d.status+'">'+LABELS[d.status]+'</span></span></span></button>';
+ }).join(""):'<div class="empty">No documents in this view.</div>';
+}
+function renderDetail(){
+ const d=current(), dis=busy?" disabled":"";
+ let action="";
+ if(d.status==="queued")action='<button class="btn primary" data-action="process"'+dis+'>Process document</button>';
+ if(d.status==="error")action='<button class="btn primary" data-action="retry"'+dis+'>Retry saving</button>';
+ if(d.status==="processing")action='<button class="btn" disabled>Processing…</button>';
+ $("docToolbar").innerHTML='<div><h2>'+esc(d.name)+'</h2><span class="muted">'+d.id+' · '+d.type+' · Received via '+esc(d.source)+'</span></div><div class="actions"><span class="badge '+d.status+'">'+LABELS[d.status]+'</span>'+action+'</div>';
+ let paper='<div class="paper-top"><span>'+d.id+'</span><span>FICTIONAL SAMPLE</span></div><h3>'+esc(d.title)+'</h3>';
+ if(d.type==="Report")paper+='<div class="muted" style="margin-bottom:12px">Supplier performance · Q4 2026</div>';
+ paper+=FIELDS.map((f,i)=>{
+ const low=d.status!=="queued"&&!d.reviewed&&d.conf[f.key]<threshold;
+ return '<div class="clause '+(highlight===f.key?"hl ":"")+(low?"low":"")+'" data-field="'+f.key+'" tabindex="0" role="button"><strong>'+(i+1)+'. '+f.label+'</strong>'+esc(d.clauses[f.key])+'</div>';
+ }).join("");
+ paper+='<div class="paper-foot">Sample document for demonstration only.</div>';
+ $("paper").innerHTML=paper;
+
+ let notice="";
+ if(d.status==="queued")notice='<div class="notice">Waiting for processing. Run this document or process the whole queue.</div>';
+ if(d.status==="processing")notice='<div class="notice processing">Running: '+FLOW[d.step||0].name+'…</div>';
+ if(d.status==="error")notice='<div class="notice error"><strong>Saving failed after '+d.attempts+' attempts.</strong><br>'+esc(d.error)+' The owner has been alerted and the remaining queue can continue.<br>Retrying this sample simulates recovery.</div>';
+ if(d.status==="saved")notice='<div class="notice saved">'+(d.reviewed?"Approved by reviewer and saved.":"All checks passed. Record saved automatically.")+'</div>';
+ if(d.status==="review"){
+ const lows=lowFields(d);
+ const editKeys=d.duplicateOf?[]:[...new Set([...lows.map(f=>f.key),...(d.flagged||[])])];
+ if(!d.duplicateOf&&!editKeys.length)editKeys.push(...FIELDS.filter(f=>d.conf[f.key]<85).map(f=>f.key));
+ notice='<div class="notice review"><strong>'+(d.duplicateOf?"Possible duplicate of "+d.duplicateOf:"Human review required")+'</strong><br>'+
+ (d.duplicateOf?"The parties, dates and value match an existing contract. Saving this file would create a second record.":"Check the highlighted fields against the original document before saving.")+
+ (d.duplicateOf?'<div class="actions"><button class="btn small" data-action="duplicate"'+dis+'>Keep existing record</button><button class="btn small" data-action="approve"'+dis+'>Save as separate record</button></div>':
+ '<div class="review-edit">'+editKeys.map(k=>{const f=FIELDS.find(f=>f.key===k);return '<label>'+f.label+'<input class="edit" data-edit="'+k+'" value="'+esc(d.draft?.[k]??d.values[k])+'"'+dis+'></label>';}).join("")+'</div><div class="actions">'+
+ (d.corrected?'<button class="btn small" data-action="correct"'+dis+'>Use values from clear copy</button>':"")+
+ '<button class="btn small primary" data-action="approve"'+dis+'>Approve and save</button></div>')+'</div>';
+ }
+ const errs=mappingErrors();
+ if(errs.length)notice+='<div class="notice error">'+errs.map(esc).join("<br>")+'</div>';
+ $("notice").innerHTML=notice;
+ $("destHead").textContent=dest==="sharepoint"?"SharePoint column":"Excel column";
+ const extracted=d.status!=="queued"&&!(d.status==="processing"&&(d.step||0)<2);
+ $("mapping").innerHTML=FIELDS.map(f=>{
+ const low=extracted&&!d.reviewed&&d.conf[f.key]<threshold;
+ const m=maps[dest][f.key];
+ return '<tr data-field="'+f.key+'" class="'+(low?"low ":"")+(highlight===f.key?"hl":"")+'"><td><div class="fieldname">'+f.label+'</div><div class="value">'+ (extracted?esc(displayValue(f.key,d.values[f.key])):"—")+'</div></td><td><select aria-label="Map '+f.label+'" data-map="'+f.key+'"'+dis+'>'+
+ DESTINATIONS[dest].map(c=>'<option value="'+esc(c)+'"'+(m===c?" selected":"")+'>'+esc(c)+'</option>').join("")+
+ '<option value="__skip"'+(m==="__skip"?" selected":"")+'>Do not save</option></select></td><td><div class="conf">'+(extracted?(d.reviewed&&d.reviewedFields?.includes(f.key)?"Reviewed":d.conf[f.key]+"%"):"—")+
+ (extracted?'<div class="bar"><i style="width:'+d.conf[f.key]+'%"></i></div>':"")+'</div></td></tr>';
+ }).join("");
+ $("mapCount").textContent=Object.values(maps[dest]).filter(v=>v!=="__skip").length+" of 8 fields mapped";
+}
+function record(d,k=dest){
+ const saved=d.status==="saved";
+ const values=saved?d.saved.values:d.values;
+ const mapping=saved?d.saved.maps[k]:maps[k];
+ const out={DocumentID:d.id,DocumentType:d.type};
+ FIELDS.forEach(f=>{if(mapping[f.key]!=="__skip")out[mapping[f.key]]=values[f.key];});
+ out.SourceFile=d.name;
+ out.ReviewStatus=saved?(d.reviewed?"Approved by reviewer":"Automatically validated"):"Not saved";
+ return out;
+}
+function outputData(){
+ const cols=["DocumentID","DocumentType",...DESTINATIONS[dest],"SourceFile","ReviewStatus"];
+ const rows=docs.filter(d=>d.status==="saved");
+ const d=current();
+ const preview=d.status!=="saved"&&d.status!=="queued"&&d.status!=="processing";
+ return {cols,rows,preview,d};
+}
+function renderOutput(){
+ const {cols,rows,preview,d}=outputData();
+ $("output").classList.toggle("excel",dest==="excel");
+ $("outputTitle").textContent=dest==="sharepoint"?"SharePoint list · Contract Register":"Excel table · ContractRegister";
+ document.querySelectorAll("[data-dest]").forEach(b=>{b.classList.toggle("active",b.dataset.dest===dest);b.setAttribute("aria-pressed",b.dataset.dest===dest);});
+ const used=cols.filter(c=>rows.some(r=>Object.hasOwn(record(r),c))||(preview&&Object.hasOwn(record(d),c)));
+ $("outHead").innerHTML="<tr>"+used.map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr>";
+ const row=(doc,pending=false)=>{
+ const r=record(doc);
+ return '<tr class="'+(doc.id===selected?"current ":"")+(pending?"pending":"")+'">'+used.map(c=>{
+ let v=r[c];
+ const mapping=doc.status==="saved"?doc.saved.maps[dest]:maps[dest];
+ if(mapping.value===c&&v!==undefined)v=eur(v);
+ if(mapping.notice===c&&typeof v==="number")v=v+" days";
+ return '<td title="'+esc(v??"")+'">'+esc(v??"—")+'</td>';
+ }).join("")+"</tr>";
+ };
+ $("outBody").innerHTML=rows.map(r=>row(r)).join("")+(preview?row(d,true):"");
+ $("outNote").textContent=rows.length+" saved records"+(preview?" · The shaded preview for "+d.id+" has not been saved.":"")+" · Mapping changes apply only to new records.";
+ const extracted=d.status!=="queued"&&d.status!=="processing";
+ $("payloadState").textContent=d.status==="saved"?"Saved record":"Not saved";
+ $("payload").textContent=extracted?JSON.stringify({destination:dest==="sharepoint"?"SharePoint / Contract Register":"Excel / ContractRegister",...record(d)},null,2):"The payload will appear after extraction.";
+}
+function render(){
+ const count=s=>docs.filter(d=>d.status===s).length;
+ $("stats").innerHTML='<span><strong>'+count("saved")+'</strong> saved</span><span><strong>'+count("review")+'</strong> in review</span><span><strong>'+count("error")+'</strong> failed</span><span><strong>'+count("queued")+'</strong> queued</span>';
+ $("runAll").disabled=busy||count("queued")===0;
+ $("runAll").textContent=busy?"Processing…":"Process queue"+(count("queued")?" ("+count("queued")+")":"");
+ $("incoming").disabled=busy;
+ renderFlow();renderQueue();renderDetail();renderOutput();
+ $("log").innerHTML=logs.map(l=>"<li><time>"+l.time+"</time><span>"+esc(l.message)+"</span></li>").join("");
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function processDocs(ids){
+ if(busy)return;
+ const errs=mappingErrors();if(errs.length){toast(errs[0]);return;}
+ busy=true;const gen=generation;
+ for(const id of ids){
+ const d=docs.find(x=>x.id===id);if(!d||d.status!=="queued")continue;
+ selected=id;highlight=null;d.status="processing";
+ for(let step=0;step<3;step++){
+ d.step=step;render();await wait(380);if(gen!==generation)return;
+ }
+ const lows=lowFields(d);
+ if(d.duplicateOf||lows.length){
+ d.status="review";d.flagged=lows.map(f=>f.key);
+ log(d.id+(d.duplicateOf?" held as a possible duplicate of "+d.duplicateOf+".":" sent to human review: "+lows.map(f=>f.label).join(", ")+"."));
+ }else{
+ d.step=3;render();await wait(380);if(gen!==generation)return;
+ snapshot(d);d.status="saved";log(d.id+" saved to Contract Register.");
+ }
+ render();
+ }
+ busy=false;render();
+}
+function addIncoming(){
+ if(busy)return;
+ incomingCount++;
+ const n=incomingCount;
+ const d=contract({id:"DOC-"+(1046+n),name:"Support_Agreement_"+(1046+n)+".pdf",title:"IT Support Agreement",a:"Northbridge Retail Ltd",b:"Juniper Support Ltd",start:"2027-04-01",end:"2028-03-31",value:15000+n*1000,renewal:"Yes — 12 months",notice:30,law:"Ireland",penalties:"€100 service credit per missed response target",penaltyText:"The Supplier shall provide a €100 service credit for each missed response target.",source:n%2?"Outlook":"SharePoint",time:new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Lisbon"})});
+ docs.unshift(d);log(d.id+" received via "+d.source+".");
+ if($("auto").checked){processDocs([d.id]);}
+ else{selected=d.id;highlight=null;render();toast("New document added to the queue.");}
+}
+async function retry(d){
+ if(busy)return;
+ const errs=mappingErrors();if(errs.length){toast(errs[0]);return;}
+ busy=true;const gen=generation;d.status="processing";d.step=3;d.attempts++;
+ log(d.id+" retrying save.");render();await wait(700);if(gen!==generation)return;
+ const lows=lowFields(d);
+ if(lows.length){d.status="review";d.flagged=lows.map(f=>f.key);log(d.id+" sent to human review after retry.");}
+ else{snapshot(d);d.status="saved";log(d.id+" saved successfully on retry.");toast("Retry successful. Record saved.");}
+ busy=false;render();
+}
+function approve(d){
+ const errs=mappingErrors();if(errs.length){toast(errs[0]);return;}
+ const changes={};
+ for(const input of document.querySelectorAll("[data-edit]")){
+ const k=input.dataset.edit;let v=input.value.trim();
+ if(!v){toast("Complete all review fields before approving.");input.focus();return;}
+ if(k==="notice"||k==="value"){
+ if(!(k==="notice"&&d.type==="Report"&&v==="Not applicable")){
+ if(!/^\d+(\.\d+)?$/.test(v)){toast((k==="notice"?"Notice period":"Contract value")+" must be a non-negative number.");input.focus();return;}
+ v=Number(v);
+ }
+ }
+ if(k==="start"||k==="end"){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||isNaN(new Date(v))){toast("Use YYYY-MM-DD for dates.");return;}
+ }
+ changes[k]=v;
+ }
+ const next={...d.values,...changes};
+ if(next.end<next.start){toast("End date must be after the start date.");return;}
+ d.values=next;d.reviewed=true;d.reviewedFields=Object.keys(changes);delete d.draft;
+ snapshot(d);d.status="saved";log(d.id+" approved by reviewer and saved.");render();toast("Approved record saved.");
+}
+document.addEventListener("click",e=>{
+ const doc=e.target.closest("[data-doc]");
+ if(doc){if(busy){toast("Wait for the current processing run to finish.");return;}selected=doc.dataset.doc;highlight=null;render();return;}
+ const fl=e.target.closest("[data-filter]");if(fl){filter=fl.dataset.filter;renderQueue();return;}
+ const flow=e.target.closest("[data-flow]");if(flow){flowChoice=flowChoice===flow.dataset.flow?null:flow.dataset.flow;renderFlow();return;}
+ const tab=e.target.closest("[data-dest]");if(tab){dest=tab.dataset.dest;render();return;}
+ const act=e.target.closest("[data-action]");
+ if(act){
+ if(busy)return;const d=current();
+ switch(act.dataset.action){
+ case "process":processDocs([d.id]);break;
+ case "retry":retry(d);break;
+ case "approve":approve(d);break;
+ case "correct":
+ d.draft={...d.corrected};render();toast("Clear copy shows a 90-day notice period. Approve to save.");break;
+ case "duplicate":
+ docs=docs.filter(x=>x.id!==d.id);selected=d.duplicateOf;highlight=null;
+ log(d.id+" discarded as duplicate; existing record "+selected+" retained.");render();toast("Duplicate discarded. Existing record kept.");break;
+ }
+ return;
+ }
+ if(e.target.closest("select,input,button"))return;
+ const field=e.target.closest("[data-field]");
+ if(field){highlight=highlight===field.dataset.field?null:field.dataset.field;renderDetail();}
+});
+document.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".clause")){e.preventDefault();e.target.click();}
+});
+document.addEventListener("change",e=>{
+ if(e.target.matches("[data-map]")){maps[dest][e.target.dataset.map]=e.target.value;render();}
+});
+document.addEventListener("input",e=>{
+ if(e.target.matches("[data-edit]")){const d=current();d.draft={...(d.draft||{}),[e.target.dataset.edit]:e.target.value};}
+});
+$("threshold").addEventListener("input",e=>{threshold=Number(e.target.value);$("thresholdVal").textContent=threshold+"%";renderDetail();});
+$("reset").onclick=init;
+$("resetMap").onclick=()=>{if(busy)return;maps[dest]=defaultMap(dest);render();};
+$("runAll").onclick=()=>processDocs(docs.filter(d=>d.status==="queued").map(d=>d.id));
+$("incoming").onclick=addIncoming;
+$("auto").onchange=e=>{
+ clearInterval(autoTimer);autoTimer=null;
+ if(e.target.checked){
+ if(mappingErrors().length){e.target.checked=false;toast(mappingErrors()[0]);return;}
+ autoTimer=setInterval(()=>{if(!busy)addIncoming();},12000);
+ toast("Auto intake is on. A sample document arrives every 12 seconds.");
+ }
+};
+$("csv").onclick=()=>{
+ const {cols,rows}=outputData();
+ const records=rows.map(r=>record(r));
+ const used=cols.filter(c=>records.some(r=>Object.hasOwn(r,c)));
+ const cell=v=>{let s=String(v??"");if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const csv="\uFEFF"+[used,...records.map(r=>used.map(c=>r[c]??""))].map(r=>r.map(cell).join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="contract-register-"+dest+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+init();
+</script>
+</body>
+</html>
