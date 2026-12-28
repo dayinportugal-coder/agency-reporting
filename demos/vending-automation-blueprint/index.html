@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Task 1 Blueprint — Vending Automation Stack | Pedro Carvalho</title>
+<style>
+:root{--bg:#0b0f14;--s1:#111821;--s2:#16202b;--b:rgba(255,255,255,.08);--b2:rgba(255,255,255,.15);--t:#e9eff5;--m:#8d9bab;--p:#f472b6;--pd:rgba(244,114,182,.13);--bl:#60a5fa;--g:#34d399;--am:#fbbf24;--r:14px;--f:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--t);background:radial-gradient(1000px 520px at 8% -12%,rgba(244,114,182,.10),transparent 60%),radial-gradient(900px 480px at 96% 0,rgba(96,165,250,.08),transparent 55%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
+.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(11,15,20,.82);border-bottom:1px solid var(--b);padding:11px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#f472b6,#a855f7);display:grid;place-items:center;font-weight:800;color:#1d0717;font-size:13px}
+.brand b{font-size:14.5px;font-weight:650}.brand span{display:block;font-size:11.5px;color:var(--m)}
+.chip{font-size:11.5px;color:#fbcfe8;background:var(--pd);border:1px solid rgba(244,114,182,.3);padding:4px 10px;border-radius:99px}
+main{max-width:1060px;margin:0 auto;padding:26px 20px 60px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em}.lead{color:var(--m);font-size:14.5px;margin-top:6px;max-width:760px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.kpi{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--b);border-radius:12px;padding:12px 14px}.kpi small{color:var(--m);font-size:11.5px}.kpi b{display:block;font-size:19px;margin-top:2px}
+.tabs{display:flex;gap:4px;background:var(--s1);border:1px solid var(--b);padding:4px;border-radius:11px;width:max-content;max-width:100%;overflow:auto}
+.tabs button{all:unset;cursor:pointer;font-size:13px;padding:7px 13px;border-radius:8px;color:var(--m);transition:.15s;white-space:nowrap}
+.tabs button.on{background:var(--s2);color:var(--t);box-shadow:inset 0 0 0 1px var(--b2)}
+.pane{display:none;margin-top:16px;animation:f .22s ease}.pane.on{display:block}@keyframes f{from{opacity:0;transform:translateY(4px)}}
+.card{background:var(--s1);border:1px solid var(--b);border-radius:var(--r);padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+pre{font-family:var(--mono);font-size:12.5px;color:#cbd5e1;line-height:1.65;white-space:pre;overflow:auto}
+pre .d{color:var(--p)}pre .c{color:#64748b}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--m);margin-bottom:10px;font-weight:600}
+.tbls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tb{background:var(--s2);border:1px solid var(--b);border-radius:11px;overflow:hidden;cursor:pointer;transition:.15s}.tb:hover{border-color:var(--b2);transform:translateY(-1px)}
+.tb h4{font-size:13px;padding:9px 12px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between}.tb h4 i{font-style:normal;color:var(--m);font-weight:400;font-size:11.5px}
+.tb ul{list-style:none;padding:8px 12px;font-family:var(--mono);font-size:11.8px;color:#b6c2cf}.tb li{padding:1.5px 0}.tb li em{color:var(--am);font-style:normal}.tb li u{color:var(--bl);text-decoration:none}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.node{background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:11px;cursor:pointer;transition:.15s;position:relative}.node:hover,.node.on{border-color:rgba(244,114,182,.5);box-shadow:0 0 0 3px rgba(244,114,182,.08)}
+.node small{font-size:10.5px;color:var(--m);text-transform:uppercase;letter-spacing:.05em}.node b{display:block;font-size:13px;margin-top:3px}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:var(--m);font-size:13px}
+.det{margin-top:12px;min-height:84px;font-size:13.5px;color:#cfd8e2}
+.lanes{margin-top:14px;display:grid;gap:8px}.lane{display:flex;gap:10px;align-items:center;font-size:13px;background:var(--s1);border:1px solid var(--b);border-radius:10px;padding:9px 12px}.lane span{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(96,165,250,.13);color:#bfdbfe;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--b)}th{color:var(--m);font-weight:500;font-size:12px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:650;border-bottom:0}
+.sl{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:13px;color:var(--m)}input[type=range]{flex:1;accent-color:#f472b6}
+.note{font-size:12px;color:var(--m);margin-top:10px}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.ph div{background:var(--s1);border:1px solid var(--b);border-radius:11px;padding:11px 12px;font-size:12.5px;color:#cbd5e1}.ph b{display:block;font-size:12px;color:var(--p);margin-bottom:3px}
+footer{margin-top:30px;color:var(--m);font-size:12px;text-align:center}
+@media(max-width:800px){.kpis,.tbls,.ph{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.node::after{display:none}}
+</style></head><body>
+<div class="top"><div class="brand"><div class="logo">BB</div><div><b>Task 1 · Structure & Blueprint</b><span>Vending business automation — sample deliverable</span></div></div><span class="chip">Demo by Pedro Carvalho</span></div>
+<main>
+<h1>Your whole stack, mapped before a single workflow is built</h1>
+<p class="lead">This is what Task 1 looks like when delivered: folder structure, database design, the end-to-end flow of the AI agents, and a running-cost estimate — all on open-source tools on your own VPS. Click around: tables, flow steps and the cost slider are interactive. Data below is example data.</p>
+<div class="kpis"><div class="kpi"><small>Core tables</small><b>9</b></div><div class="kpi"><small>n8n workflows (later tasks)</small><b>7</b></div><div class="kpi"><small>Channels</small><b>WhatsApp · Email · Web</b></div><div class="kpi"><small>Hosting</small><b>1 VPS, Docker</b></div></div>
+<div class="tabs" id="tabs"><button class="on" data-p="s">Folder structure</button><button data-p="d">Database</button><button data-p="f">Flowchart</button><button data-p="c">Costs</button><button data-p="r">Roadmap</button></div>
+
+<section class="pane on" id="s"><div class="grid2"><div class="card"><h3>/opt/bb-automation (VPS)</h3><pre><span class="d">bb-automation/</span>
+├─ <span class="d">docker/</span>            <span class="c"># docker-compose: n8n, Postgres, Caddy, backups</span>
+│  ├─ docker-compose.yml
+│  └─ .env.example
+├─ <span class="d">n8n/workflows/</span>     <span class="c"># exported JSON, versioned in Git</span>
+│  ├─ 01-whatsapp-inbound.json
+│  ├─ 02-email-inbound.json
+│  ├─ 03-faq-agent.json
+│  ├─ 04-lead-capture-crm.json
+│  ├─ 05-brochure-pdf.json
+│  ├─ 06-social-scheduler.json
+│  └─ 07-weekly-finance-report.json
+├─ <span class="d">db/</span>
+│  ├─ schema.sql
+│  └─ seed/products.csv
+├─ <span class="d">content/</span>
+│  ├─ faqs.md            <span class="c"># source for the FAQ agent</span>
+│  ├─ brochures/         <span class="c"># PDF templates</span>
+│  └─ brand/
+├─ <span class="d">website/</span>           <span class="c"># static site + lead form</span>
+└─ <span class="d">docs/</span>
+   ├─ flowchart.png
+   ├─ runbook.md          <span class="c"># restart, backup, restore</span>
+   └─ costs.xlsx</pre></div>
+<div class="card"><h3>Why this layout</h3><div class="lanes">
+<div class="lane"><span>Ownership</span>Everything lives on your VPS and in your Git repo — no lock-in.</div>
+<div class="lane"><span>Safety</span>Workflows exported as JSON, nightly Postgres dumps, one-command restore.</div>
+<div class="lane"><span>Approval</span>Each later task lands in its own folder, so you can approve task by task in writing.</div>
+<div class="lane"><span>Handover</span>runbook.md explains how to restart, update and back up without a developer.</div>
+</div></div></div></section>
+
+<section class="pane" id="d"><div class="card"><h3>Database design — PostgreSQL (click a table)</h3><div class="tbls" id="tbls"></div><div class="det" id="tdet">Select a table to see what it powers.</div></div></section>
+
+<section class="pane" id="f"><div class="card"><h3>Customer message → answer → CRM (click a step)</h3><div class="flow" id="flow"></div><div class="det" id="fdet"></div></div></section>
+
+<section class="pane" id="c"><div class="card"><h3>Monthly running cost — indicative</h3>
+<div class="sl">Customer conversations / month <input type="range" id="conv" min="100" max="3000" step="100" value="600"/><b id="convv">600</b></div>
+<table><thead><tr><th>Item</th><th>Notes</th><th>£ / month</th></tr></thead><tbody id="ct"></tbody></table>
+<p class="note">Illustrative figures for planning only; the final Task 1 cost sheet uses the current price pages of each provider and your real volumes.</p></div></section>
+
+<section class="pane" id="r"><div class="card"><h3>Task-by-task delivery, approved in writing</h3><div class="ph">
+<div><b>Task 1 · now</b>Folders, DB schema, flowchart, cost sheet.</div>
+<div><b>Task 2</b>Product database + FAQ content loaded.</div>
+<div><b>Task 3</b>WhatsApp & email assistant with human hand-off.</div>
+<div><b>Task 4+</b>CRM, brochures, website form, social posts.</div></div></div></section>
+<footer>Sample deliverable prepared by Pedro Carvalho · all names and figures are example data</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+const T=[
+["products","catalogue",["<em>id</em>","name","category","price","allergens","image_url"],"Single source for the FAQ agent, brochures and the website — change a price once, it updates everywhere."],
+["machines","locations",["<em>id</em>","site_name","postcode","status","last_restock"],"Where each vending machine is and whether it is live — lets the assistant answer 'where can I buy?'."],
+["stock","per machine",["<em>id</em>","<u>machine_id</u>","<u>product_id</u>","qty","updated_at"],"Stock levels per machine; feeds restock alerts and the weekly report."],
+["customers","CRM",["<em>id</em>","name","phone","email","source","consent"],"Everyone who contacts you, with marketing consent stored (GDPR)."],
+["leads","B2B sites",["<em>id</em>","<u>customer_id</u>","company","stage","next_action"],"Offices, gyms and venues that want a machine — the sales pipeline."],
+["conversations","WhatsApp / email",["<em>id</em>","<u>customer_id</u>","channel","last_msg","handoff"],"Every chat thread; handoff=true sends it to a human."],
+["faqs","knowledge",["<em>id</em>","question","answer","tags"],"Approved answers the AI agent is allowed to use — it never invents policies."],
+["orders","sales / events",["<em>id</em>","<u>customer_id</u>","total","status","created_at"],"Custom-cake and event orders taken through chat or the website."],
+["finance_daily","reporting",["<em>date</em>","<u>machine_id</u>","revenue","costs","margin"],"Daily takings per machine for the finance & marketing dashboard."]];
+$('#tbls').innerHTML=T.map((t,i)=>'<div class="tb" data-i="'+i+'"><h4>'+t[0]+'<i>'+t[1]+'</i></h4><ul>'+t[2].map(c=>'<li>'+c+'</li>').join('')+'</ul></div>').join('');
+document.querySelectorAll('.tb').forEach(e=>e.onclick=()=>{const t=T[e.dataset.i];$('#tdet').innerHTML='<b>'+t[0]+'</b> — '+t[3]});
+const F=[["Trigger","WhatsApp / email in","n8n receives the message via the WhatsApp Cloud API webhook or IMAP, and finds or creates the customer row."],["Classify","AI intent check","A small AI step labels it: product question, order, B2B lead, complaint or other."],["Answer","FAQ agent","Answers only from the faqs + products tables. If confidence is low, it says a person will reply."],["Record","CRM update","Conversation, lead stage and order saved in Postgres; brochure PDF sent if requested."],["Hand-off","Human when needed","Complaints and big orders are flagged to you on WhatsApp/email with the full thread."]];
+$('#flow').innerHTML=F.map((n,i)=>'<div class="node'+(i?'':' on')+'" data-i="'+i+'"><small>'+(i+1)+' · '+n[0]+'</small><b>'+n[1]+'</b></div>').join('');
+const sf=i=>{document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.i==i));$('#fdet').innerHTML='<b>'+F[i][1]+'</b> — '+F[i][2]};sf(0);
+document.querySelectorAll('.node').forEach(n=>n.onclick=()=>sf(n.dataset.i));
+const ct=()=>{const v=+$('#conv').value;$('#convv').textContent=v;const ai=Math.max(2,Math.round(v*0.004*10)/10),wa=Math.round(v*0.02);const R=[["VPS (4 GB RAM)","n8n + Postgres + Caddy in Docker",6],["n8n","self-hosted community edition",0],["PostgreSQL","on the same VPS",0],["AI model usage","~1 short call per message (estimate)",ai],["WhatsApp Cloud API","service replies; template messages are charged per Meta pricing",wa],["Backups","off-site storage",2]];const tot=R.reduce((a,r)=>a+r[2],0);$('#ct').innerHTML=R.map(r=>'<tr><td>'+r[0]+'</td><td style="color:var(--m)">'+r[1]+'</td><td>£'+r[2].toFixed(2)+'</td></tr>').join('')+'<tr class="tot"><td>Total</td><td></td><td>£'+tot.toFixed(2)+'</td></tr>'};
+$('#conv').oninput=ct;ct();
+</script></body></html>
