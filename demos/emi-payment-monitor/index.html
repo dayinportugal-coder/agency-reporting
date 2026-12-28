@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI Payment Monitor — Demo by Pedro Carvalho</title>
+<meta name="description" content="Interactive demo of a Python + Playwright monitor that checks loan EMI status every 15 minutes, skips duplicates and sends WhatsApp alerts. Sample data only.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--surface2:#f7f9fb;--border:#e3e8ee;--text:#1b2633;--muted:#647184;--accent:#126b9f;--accent-soft:#eaf4fa;--ok:#087f5b;--ok-bg:#e8f6ef;--warn:#9b6106;--warn-bg:#fff4dc;--err:#be3c3c;--err-bg:#fceeee;--wa:#1f8f5f;--radius:12px;--shadow:0 1px 2px rgba(16,32,48,.04),0 5px 18px rgba(16,32,48,.035);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 8% 0%,#e5f0f7 0,transparent 42%),radial-gradient(ellipse at 95% 8%,#e8f3ee 0,transparent 35%),var(--bg);color:var(--text);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:16px;height:16px;flex:none}
+.mono{font-family:var(--mono);font-size:11.5px}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(255,255,255,.86);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#258cba,#125e91);display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.crumb{font-weight:450;color:var(--muted);padding-left:10px;border-left:1px solid var(--border)}
+.topnav{display:flex;gap:3px}.topnav a{color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:7px;font-size:12.5px;white-space:nowrap}.topnav a:hover{background:var(--surface2);color:var(--text)}
+.demo-tag{font-size:11px;color:#805b13;border:1px solid #eadbb8;background:#fff9eb;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.wrap{max-width:1480px;margin:auto;padding:23px 28px 30px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 6px;font-weight:650}
+.heading p{margin:0;color:var(--muted);font-size:13px;max-width:820px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dce3ea;background:linear-gradient(#fff,#fafbfc);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:550;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap;box-shadow:0 1px 1px rgba(16,24,40,.04)}
+.btn:hover:not(:disabled){background:#eef3f7;border-color:#c4d0db}.btn:active:not(:disabled){transform:translateY(1px)}
+.primary{background:linear-gradient(#187bae,#11658f);border-color:#11658f;color:#fff;box-shadow:0 1px 2px rgba(17,101,143,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.primary:hover:not(:disabled){background:linear-gradient(#146e9e,#0e587d);border-color:#0e587d}
+.small{padding:4px 8px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px}
+.stat{padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-right:1px solid #edf0f3}.stat:last-child{border:0}
+.stat span{color:var(--muted);font-size:12px}.stat strong{font-size:22px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stat small{display:block;color:var(--muted);font-size:10.5px;margin-top:1px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.card-hd{min-height:46px;padding:10px 15px;border-bottom:1px solid #edf0f3;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-hd h2{font-size:13px;font-weight:620;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.muted{color:var(--muted);font-size:11.5px}
+.count{font-size:11px;background:#f0f2f5;color:#596273;padding:1px 6px;border-radius:5px;font-weight:550}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.035em;color:#6c7888;font-weight:550;background:#fafbfc;padding:8px 10px;white-space:nowrap;border-bottom:1px solid #edf0f3}
+td{padding:9px 10px;border-bottom:1px solid #f0f2f5;vertical-align:middle;font-size:12px}
+th:first-child,td:first-child{padding-left:15px}th:last-child,td:last-child{padding-right:15px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}tbody tr:hover{background:#fafcfd}
+.num{text-align:right}th.num{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:5px;white-space:nowrap;background:#f0f2f5;color:#596273}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.err{background:var(--err-bg);color:var(--err)}.info{background:var(--accent-soft);color:var(--accent)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.foot{padding:10px 15px;border-top:1px solid #edf0f3;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fcfdfe}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
+.two>.card{display:flex;flex-direction:column}
+.tabs{display:inline-flex;gap:2px;padding:2px;background:#f0f2f5;border-radius:7px}
+.tab{border:0;background:transparent;color:var(--muted);padding:3px 9px;border-radius:5px;font-size:11px;font-weight:550;transition:all .15s}
+.tab.active{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(16,24,40,.1)}
+pre{margin:0;font-family:var(--mono);font-size:11px;line-height:1.65;tab-size:2;white-space:pre;overflow:auto}
+.k{color:#8ec8ed}.s{color:#b9d9a6}.n{color:#f0c987}.c{color:#8d9bab;font-style:italic}.kw{color:#d4b5f0}
+.scroll-table{max-height:330px;overflow:auto}.scroll-table th{position:sticky;top:0;z-index:1}
+.progress{height:3px;background:#edf1f4}.progress div{height:100%;width:0;background:linear-gradient(90deg,#4ba6cf,#126b9f);transition:width .2s}
+.log{height:300px;overflow:auto;background:#17212c;color:#d5dfe8;padding:10px 0;font-family:var(--mono);font-size:10.8px;line-height:1.75}
+.logline{display:grid;grid-template-columns:57px 52px minmax(0,1fr);gap:7px;padding:1px 14px;overflow-wrap:anywhere}
+.logline:hover{background:rgba(255,255,255,.035)}
+.logline .time{color:#8190a1}.logline .lvl{font-weight:600;color:#9bbbd0}
+.logline.l-ok .lvl{color:#8bd0ae}.logline.l-warn .lvl{color:#f0c77e}.logline.l-err .lvl{color:#ff9b94}
+.logline.l-warn{color:#f3d9ad}.logline.l-err{color:#ffb5af}
+.logline.l-new{background:rgba(80,190,140,.07)}
+.runbar{display:flex;align-items:center;gap:14px;padding:11px 15px;border-bottom:1px solid #edf0f3;flex-wrap:wrap;background:linear-gradient(#fff,#fafcfd)}
+.clock{display:flex;align-items:baseline;gap:8px}
+.clock b{font-size:20px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sched{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tick{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:5px;border:1px solid var(--border);color:var(--muted);background:#fff}
+.tick.done{background:var(--ok-bg);border-color:#cfe9dc;color:var(--ok)}
+.tick.next{background:var(--accent-soft);border-color:#cfe3f0;color:var(--accent)}
+.drop{margin:12px 15px;border:1.5px dashed #c9d5e0;border-radius:9px;padding:12px 14px;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fbfdfe,#f6f9fb);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop .ficon{width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,#2aa36f,#1b7a52);color:#fff;display:grid;place-items:center;font-size:9.5px;font-weight:700;letter-spacing:.02em;flex:none}
+.drop b{display:block;font-size:12px;font-weight:600}.drop small{display:block;color:var(--muted);font-size:10.5px}
+.drop .actions{margin-left:auto}
+.sheetbar{display:flex;align-items:center;gap:6px;padding:7px 15px;border-top:1px solid #edf0f3;background:#f6f8fa}
+.sheet{font-size:11px;padding:3px 10px;border-radius:5px 5px 0 0;border:1px solid transparent;color:var(--muted);background:transparent}
+.sheet.active{background:#fff;border-color:#dfe5eb;border-bottom-color:#fff;color:var(--text);font-weight:600;box-shadow:0 -1px 0 #1b7a52 inset}
+.side{position:sticky;top:70px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.wa{border-radius:13px;overflow:hidden}
+.wa-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(#0a7a6c,#08695d);color:#fff}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff}
+.avatar svg{width:18px;height:18px}
+.wa-head b{display:block;font-size:13px;font-weight:620}.wa-head small{font-size:11px;color:rgba(255,255,255,.78)}
+.chat{height:470px;overflow:auto;padding:14px 11px;background-color:#e7efe9;background-image:radial-gradient(rgba(70,110,100,.09) 1px,transparent 1px),linear-gradient(160deg,#dfeae4,#e9efe6 55%,#dde8ea);background-size:18px 18px,100% 100%;display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;background:rgba(255,255,255,.85);color:#4b5f5a;font-size:10.5px;padding:3px 10px;border-radius:8px;margin-bottom:3px;box-shadow:0 1px 1px rgba(30,60,50,.08)}
+.msg{align-self:flex-start;background:#fff;max-width:92%;padding:7px 9px 5px;border-radius:8px 8px 8px 2px;box-shadow:0 1px 1px rgba(30,60,50,.12);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.msg .tpl{font-size:10px;color:#7a8794;font-family:var(--mono);margin-bottom:3px}
+.msg .mt{font-weight:650;margin-bottom:4px}
+.msg dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0}
+.msg dt{color:var(--muted)}.msg dd{margin:0;font-weight:550;font-variant-numeric:tabular-nums}
+.msgtime{display:block;text-align:right;color:#8a959c;font-size:9.5px;margin-top:3px}
+.msgtime .ticks{color:#53bdeb;font-weight:700;margin-left:3px}
+.wa-foot{padding:9px 12px;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.payload{background:#17212c;color:#dce5ee;padding:11px 13px;max-height:230px;border-top:1px solid var(--border)}
+.architecture{margin-top:24px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.section-title h2{font-size:18px;letter-spacing:-.025em;margin:0 0 3px;font-weight:650}.section-title p{margin:0;color:var(--muted)}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:15px}
+.step{position:relative;padding:12px;margin-right:18px;border:1px solid var(--border);border-radius:9px;background:linear-gradient(180deg,#fff,#f9fbfc)}
+.step:last-child{margin-right:0}.step:not(:last-child):after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:#91a0af;font-size:12px}
+.step b{display:block;font-size:12px;margin-bottom:4px}.step p{margin:0;color:var(--muted);font-size:11.5px}.step .tech{display:block;color:var(--accent);font-family:var(--mono);font-size:10.5px;margin-bottom:5px}
+.arch-bottom{display:grid;grid-template-columns:.8fr 1.2fr;border-top:1px solid var(--border)}
+.ops{padding:16px 18px}.ops h3{font-size:12.5px;margin:0 0 4px;font-weight:620}.ops p{font-size:12px;color:var(--muted);margin:0 0 13px}.ops p:last-child{margin:0}
+.codewrap{min-width:0;background:#17212c}.codebar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);gap:8px}
+.darktabs{background:rgba(255,255,255,.06)}.darktabs .tab{color:#a9b7c5}.darktabs .tab.active{background:#304050;color:#fff}
+.darkbtn{background:transparent;border-color:rgba(255,255,255,.16);color:#dce5ee;box-shadow:none}.darkbtn:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+#snippet{min-height:300px;max-height:430px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:20px 0 0}
+.empty{padding:22px 15px;text-align:center;color:var(--muted);font-size:12px}
+.fresh{animation:arrive .35s ease both}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#1e2b38;color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:all .18s;z-index:50;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.15)}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1180px){.layout{grid-template-columns:minmax(0,1fr) 320px}.topnav{display:none}}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static}.chat{height:400px}.two{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr;gap:10px}.step{margin:0}.step:after{display:none!important}.arch-bottom{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{border-bottom:1px solid #edf0f3}}
+@media(max-width:640px){.topbar{padding:0 14px}.crumb{display:none}.wrap{padding:16px 12px 24px}.heading{align-items:flex-start;flex-direction:column;gap:12px}h1{font-size:22px}.stats{grid-template-columns:1fr 1fr}.drop{flex-wrap:wrap}.drop .actions{margin-left:0}.pipeline{grid-template-columns:1fr}.logline{grid-template-columns:51px 44px minmax(0,1fr);gap:4px;padding:1px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/></svg></span>EMI Payment Monitor<span class="crumb">Demo by Pedro Carvalho</span></div>
+ <nav class="topnav" aria-label="Page sections"><a href="#input">Loan IDs</a><a href="#runs">Runs</a><a href="#payments">Payments</a><a href="#whatsapp">WhatsApp</a><a href="#architecture">Architecture</a></nav>
+ <span class="demo-tag">Demo · sample data</span>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <div><h1>EMI payment monitoring, every 15 minutes</h1><p>Reads loan IDs from Excel, signs in to the official portal, checks each loan’s overdue amount and payment time, records newly paid loans in a second sheet and sends a WhatsApp alert with the loan ID, payment time and paid amount. Everything on this page is simulated with sample data.</p></div>
+  <div class="actions"><button class="btn" id="reset">Reset demo</button><button class="btn" id="auto">Auto-run</button><button class="btn" id="rerun" title="Runs the same check again 4 minutes later, to show that payments already alerted are skipped">Re-run last cycle</button><button class="btn primary" id="run"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><span>Run next cycle</span></button></div>
+ </div>
+
+ <section class="stats" aria-label="Summary of sample data">
+  <div class="stat"><div><span>Loan IDs loaded</span><small id="stLoansSub">loans_input.xlsx · sample</small></div><strong id="stLoans">0</strong></div>
+  <div class="stat"><div><span>Cycles completed</span><small id="stCyclesSub">Every 15 min</small></div><strong id="stCycles">0</strong></div>
+  <div class="stat"><div><span>New payments found</span><small>Overdue 0, paid in window</small></div><strong id="stNew">0</strong></div>
+  <div class="stat"><div><span>Duplicates skipped</span><small>Matched by payment hash</small></div><strong id="stDup">0</strong></div>
+  <div class="stat"><div><span>WhatsApp alerts sent</span><small>Simulated in this session</small></div><strong id="stSent">0</strong></div>
+ </section>
+
+ <div class="layout">
+ <div class="stack">
+  <section class="card" id="input">
+   <div class="card-hd"><h2>Input workbook <span class="count" id="loanCount"></span></h2><div class="tabs" role="tablist"><button class="tab active" data-sheet="in">Sheet 1 · Loan IDs</button><button class="tab" data-sheet="out">Sheet 2 · Newly paid</button></div></div>
+   <div id="sheetIn">
+    <div class="drop" id="drop">
+     <span class="ficon">XLSX</span>
+     <div><b id="fileName">loans_input.xlsx</b><small id="fileMeta">Sample workbook · column A “Loan ID” · drop your own .xlsx or .csv here to preview it</small></div>
+     <div class="actions"><button class="btn small" id="sampleBtn">Load sample</button><button class="btn small" id="pickBtn">Choose file</button><input type="file" id="file" accept=".xlsx,.csv" hidden></div>
+    </div>
+    <div class="table-scroll scroll-table"><table>
+     <thead><tr><th style="width:44px">#</th><th>Loan ID</th><th>Customer (sample)</th><th class="num">EMI amount</th><th class="num">Overdue amount</th><th>Payment time</th><th>Status on portal</th><th>Last checked</th></tr></thead>
+     <tbody id="loanRows"></tbody>
+    </table></div>
+    <div class="foot"><span class="muted">Portal rule: an overdue amount of <b>0</b> means the EMI is paid. The payment date and time come from the portal.</span><span class="badge warn">Sample data</span></div>
+   </div>
+   <div id="sheetOut" hidden>
+    <div class="table-scroll scroll-table"><table>
+     <thead><tr><th style="width:44px">#</th><th>Loan ID</th><th>Payment time</th><th class="num">Paid amount</th><th>Detected at</th><th>WhatsApp</th></tr></thead>
+     <tbody id="outRows"></tbody>
+    </table></div>
+    <div class="sheetbar"><button class="sheet">Loan IDs</button><button class="sheet active">Newly paid</button><span class="muted" style="margin-left:auto">paid_loans.xlsx · written with openpyxl</span></div>
+    <div class="foot"><span class="muted">Each newly paid loan is appended once. The WhatsApp sender reads rows that are not marked as sent.</span><span class="badge warn">Sample data</span></div>
+   </div>
+  </section>
+
+  <section class="card" id="runs">
+   <div class="card-hd"><h2>Scheduled runs <span class="muted" id="runLabel"></span></h2><span class="muted">Python 3.12 · Playwright (Chromium, headless) · cron <span class="mono">*/15 * * * *</span></span></div>
+   <div class="runbar">
+    <div class="clock"><span class="muted">Simulated clock</span><b id="clock">10:00</b><span class="muted">IST</span></div>
+    <div class="sched" id="sched"></div>
+    <span class="badge" id="runState" style="margin-left:auto">Idle</span>
+   </div>
+   <div class="progress"><div id="prog"></div></div>
+   <div class="log" id="log" aria-live="polite"></div>
+   <div class="foot"><span class="muted">Credentials are read from environment variables or the OS keyring and never written to the log.</span><span class="muted" id="logCount"></span></div>
+  </section>
+
+  <section class="card" id="payments">
+   <div class="card-hd"><h2>Detected payments <span class="count" id="payCount"></span></h2><div class="tabs"><button class="tab active" data-view="all">All checks</button><button class="tab" data-view="new">New</button><button class="tab" data-view="dup">Duplicates</button></div></div>
+   <div class="table-scroll scroll-table"><table>
+    <thead><tr><th>Cycle</th><th>Loan ID</th><th>Payment time</th><th class="num">Paid amount</th><th>Age at check</th><th>Dedup hash</th><th>Result</th></tr></thead>
+    <tbody id="payRows"></tbody>
+   </table></div>
+   <div class="foot"><span class="muted">Hash = SHA-256(loan ID + payment date/time + amount). Stored as the primary key in SQLite, so the same payment is never alerted twice, even after a restart.</span><span class="badge info">emi_monitor.sqlite</span></div>
+  </section>
+ </div>
+
+ <aside class="side" id="whatsapp">
+  <section class="card wa">
+   <div class="wa-head"><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><b>EMI Alerts</b><small id="waSub">Business account · preview</small></div><div class="tabs" style="margin-left:auto;background:rgba(255,255,255,.16)"><button class="tab active" data-prov="cloud" style="color:#fff">Cloud API</button><button class="tab" data-prov="twilio" style="color:#fff">Twilio</button></div></div>
+   <div class="chat" id="chat"><div class="day">Today · sample</div><div class="empty" style="color:#4b5f5a" id="chatEmpty">No alerts yet. Run a cycle to see the messages.</div></div>
+   <div class="wa-foot"><span class="muted" id="waNote">Template message · utility category</span><button class="btn small" id="payloadBtn">Show API payload</button></div>
+   <pre class="payload" id="payload" hidden></pre>
+  </section>
+  <section class="card">
+   <div class="card-hd"><h2>SQLite · processed payments</h2><span class="count" id="dbCount">0 rows</span></div>
+   <div class="table-scroll scroll-table" style="max-height:230px"><table>
+    <thead><tr><th>hash</th><th>loan_id</th><th>notified</th></tr></thead>
+    <tbody id="dbRows"></tbody>
+   </table></div>
+  </section>
+ </aside>
+ </div>
+
+ <section class="architecture" id="architecture">
+  <div class="section-title"><div><h2>How it fits together</h2><p>Two small Python processes sharing one SQLite file and the output workbook.</p></div></div>
+  <div class="card">
+   <div class="pipeline">
+    <div class="step"><span class="tech">openpyxl</span><b>1 · Read loan IDs</b><p>Load the IDs from sheet 1 of the input workbook at the start of each cycle.</p></div>
+    <div class="step"><span class="tech">Playwright</span><b>2 · Sign in and check</b><p>Log in once, reuse the saved session, open each loan and read overdue amount and payment time.</p></div>
+    <div class="step"><span class="tech">SQLite</span><b>3 · Filter and dedupe</b><p>Keep payments with overdue 0 made in the last 15 minutes. Skip hashes already stored.</p></div>
+    <div class="step"><span class="tech">openpyxl</span><b>4 · Write sheet 2</b><p>Append new loan IDs, payment time and amount to the “Newly paid” sheet.</p></div>
+    <div class="step"><span class="tech">WhatsApp API</span><b>5 · Send alerts</b><p>A second process sends one message per unsent row and marks it as notified.</p></div>
+   </div>
+   <div class="arch-bottom">
+    <div class="ops">
+     <div><h3>Reliable intervals</h3><p>Scheduled with cron, Windows Task Scheduler or a systemd timer every 15 minutes. A lock file stops two runs from overlapping.</p></div>
+     <div><h3>Login handling</h3><p>The session is saved with Playwright’s storage state and reused. If it expires, the script signs in again. If the portal asks for an OTP, the run stops and sends an error notice instead of guessing.</p></div>
+     <div><h3>Excel safety</h3><p>Workbooks are written to a temporary file and swapped in, with a backup copy, so a crash cannot leave a half-written sheet.</p></div>
+     <div><h3>Records</h3><p>Every check is logged with the loan ID, result and timestamp, and the SQLite table keeps the list of checked and notified payments.</p></div>
+    </div>
+    <div class="codewrap">
+     <div class="codebar"><div class="tabs darktabs"><button class="tab active" data-code="check">check_payments.py</button><button class="tab" data-code="notify">send_whatsapp.py</button><button class="tab" data-code="schema">schema.sql</button></div><button class="btn small darkbtn" id="copy">Copy</button></div>
+     <pre id="snippet"></pre>
+    </div>
+   </div>
+  </div>
+ </section>
+ <footer><span>Demo prepared by Pedro Carvalho · Day in Portugal. All loan IDs, names, amounts and portal responses are fictional sample data.</span><span>No real website is accessed and no messages are sent.</span></footer>
+</main>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const SAMPLE=[
+ {id:"LN-48213",name:"A. Sharma",emi:4250},
+ {id:"LN-48257",name:"R. Iyer",emi:6800},
+ {id:"LN-48302",name:"S. Patel",emi:3120},
+ {id:"LN-48366",name:"M. Khan",emi:5500},
+ {id:"LN-48410",name:"P. Nair",emi:2990},
+ {id:"LN-48477",name:"K. Reddy",emi:7350},
+ {id:"LN-48521",name:"D. Gupta",emi:4800},
+ {id:"LN-48590",name:"V. Singh",emi:3650},
+ {id:"LN-48634",name:"N. Das",emi:6100},
+ {id:"LN-48702",name:"T. Joshi",emi:5200},
+ {id:"LN-48755",name:"L. Mehta",emi:3900},
+ {id:"LN-48819",name:"H. Rao",emi:8450}
+];
+// Portal responses per cycle (minutes from 10:00). paid = minutes when payment happened; amount defaults to EMI.
+const SCRIPT=[
+ {paid:{"LN-48257":-8,"LN-48521":-4,"LN-48302":-96}},
+ {paid:{"LN-48257":-8,"LN-48521":-4,"LN-48302":-96,"LN-48477":9,"LN-48634":13}},
+ {paid:{"LN-48257":-8,"LN-48521":-4,"LN-48302":-96,"LN-48477":9,"LN-48634":13,"LN-48702":21,"LN-48819":27},retry:"LN-48410"},
+ {paid:{"LN-48257":-8,"LN-48521":-4,"LN-48302":-96,"LN-48477":9,"LN-48634":13,"LN-48702":21,"LN-48819":27,"LN-48366":38}}
+];
+const START=10*60;
+let loans=[],file={name:"loans_input.xlsx",sample:true},cycle=0,running=false,autoTimer=null;
+let checks=[],outSheet=[],db=[],msgs=[],dupCount=0,logLines=0,provider="cloud",view="all";
+
+const fmtT=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hash(s){ // compact non-crypto digest for the demo display (the real script uses hashlib.sha256)
+ let h1=0x811c9dc5,h2=0x01000193,out="";
+ for(let r=0;r<4;r++){for(let i=0;i<s.length;i++){h1^=s.charCodeAt(i)+r;h1=Math.imul(h1,16777619)>>>0;h2=(Math.imul(h2^s.charCodeAt(i),2246822519)+r)>>>0}out+=(h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")}
+ return out}
+let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2200)}
+const sleep=ms=>new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?Math.min(ms,40):ms));
+
+function log(time,lvl,text,cls){const d=document.createElement("div");d.className="logline l-"+lvl+(cls?" "+cls:"");d.innerHTML='<span class="time">'+time+'</span><span class="lvl">'+lvl.toUpperCase()+'</span><span>'+esc(text)+'</span>';$("#log").appendChild(d);$("#log").scrollTop=$("#log").scrollHeight;logLines++;$("#logCount").textContent=logLines+" lines"}
+
+function renderLoans(){
+ const tb=$("#loanRows");tb.innerHTML="";
+ loans.forEach((l,i)=>{
+  let st='<span class="badge">Not checked</span>',od="—",pt="—";
+  if(l.checked){
+   od=l.overdue===0?'<span style="color:var(--ok);font-weight:600">₹0</span>':inr(l.overdue);
+   pt=l.paidAt!=null?"28 Dec, "+fmtT(l.paidAt):"—";
+   st=l.overdue===0?'<span class="badge ok"><span class="dot"></span>Paid</span>':'<span class="badge warn"><span class="dot"></span>Overdue</span>';
+  }
+  const tr=document.createElement("tr");if(l.fresh){tr.className="fresh";l.fresh=false}
+  tr.innerHTML='<td class="muted">'+(i+1)+'</td><td class="mono">'+esc(l.id)+'</td><td>'+esc(l.name||"—")+'</td><td class="num">'+(l.emi?inr(l.emi):"—")+'</td><td class="num">'+od+'</td><td>'+pt+'</td><td>'+st+'</td><td class="muted">'+(l.checked?fmtT(l.checked):"—")+'</td>';
+  tb.appendChild(tr)});
+ $("#loanCount").textContent=loans.length+" IDs";$("#stLoans").textContent=loans.length;
+ $("#fileName").textContent=file.name;
+ $("#fileMeta").textContent=file.sample?"Sample workbook · column A “Loan ID” · drop your own .xlsx or .csv here to preview it":"Loaded from your file · preview only, portal results are simulated · "+loans.length+" IDs";
+ $("#stLoansSub").textContent=file.name+(file.sample?" · sample":" · your file");
+}
+function renderOut(){
+ const tb=$("#outRows");
+ tb.innerHTML=outSheet.length?"":'<tr><td colspan="6" class="empty">No rows yet. Newly paid loans are appended here after each cycle.</td></tr>';
+ outSheet.forEach((r,i)=>{const tr=document.createElement("tr");if(r.fresh){tr.className="fresh";r.fresh=false}
+  tr.innerHTML='<td class="muted">'+(i+1)+'</td><td class="mono">'+esc(r.id)+'</td><td>28 Dec 2026, '+fmtT(r.paidAt)+'</td><td class="num">'+inr(r.amount)+'</td><td class="muted">'+fmtT(r.detected)+'</td><td>'+(r.sent?'<span class="badge ok">Sent '+fmtT(r.detected)+'</span>':'<span class="badge warn">Queued</span>')+'</td>';tb.appendChild(tr)});
+}
+function renderChecks(){
+ const rows=checks.filter(c=>view==="all"||(view==="new"?c.result==="new":c.result==="dup"));
+ const tb=$("#payRows");
+ tb.innerHTML=rows.length?"":'<tr><td colspan="7" class="empty">Nothing to show yet.</td></tr>';
+ rows.forEach(c=>{const tr=document.createElement("tr");if(c.fresh){tr.className="fresh";c.fresh=false}
+  const res=c.result==="new"?'<span class="badge ok">New · added to sheet 2</span>':c.result==="dup"?'<span class="badge info">Duplicate · skipped</span>':'<span class="badge">Older than 15 min · ignored</span>';
+  tr.innerHTML='<td class="muted">#'+c.cycle+' · '+fmtT(c.at)+'</td><td class="mono">'+esc(c.id)+'</td><td>28 Dec, '+fmtT(c.paidAt)+'</td><td class="num">'+inr(c.amount)+'</td><td>'+c.age+' min</td><td class="mono muted" title="'+c.hash+'">'+c.hash.slice(0,12)+'…</td><td>'+res+'</td>';tb.appendChild(tr)});
+ $("#payCount").textContent=checks.length+" paid loans seen";
+}
+function renderDb(){
+ const tb=$("#dbRows");
+ tb.innerHTML=db.length?"":'<tr><td colspan="3" class="empty">processed_payments is empty</td></tr>';
+ db.forEach(r=>{const tr=document.createElement("tr");tr.innerHTML='<td class="mono muted" title="'+r.hash+'">'+r.hash.slice(0,14)+'…</td><td class="mono">'+esc(r.id)+'</td><td>'+(r.notified?'<span class="badge ok">yes</span>':'<span class="badge warn">pending</span>')+'</td>';tb.appendChild(tr)});
+ $("#dbCount").textContent=db.length+(db.length===1?" row":" rows");
+}
+function msgText(m){return "EMI payment received\nLoan ID: "+m.id+"\nPayment time: 28 Dec 2026, "+fmtT(m.paidAt)+" IST\nPaid amount: "+inr(m.amount)}
+function renderChat(){
+ const chat=$("#chat");chat.querySelectorAll(".msg").forEach(e=>e.remove());$("#chatEmpty").hidden=msgs.length>0;
+ msgs.forEach(m=>{const d=document.createElement("div");d.className="msg"+(m.fresh?" fresh":"");m.fresh=false;
+  d.innerHTML='<div class="tpl">'+(provider==="cloud"?"template: emi_payment_alert":"content template HX… · emi_payment_alert")+'</div><div class="mt">EMI payment received</div><dl><dt>Loan ID</dt><dd class="mono">'+esc(m.id)+'</dd><dt>Payment time</dt><dd>28 Dec 2026, '+fmtT(m.paidAt)+' IST</dd><dt>Paid amount</dt><dd>'+inr(m.amount)+'</dd></dl><span class="msgtime">'+fmtT(m.sent)+'<span class="ticks">✓✓</span></span>';
+  chat.appendChild(d)});
+ chat.scrollTop=chat.scrollHeight;
+ renderPayload();
+}
+function renderPayload(){
+ const m=msgs[msgs.length-1]||{id:"LN-48257",paidAt:592,amount:6800,sent:600};
+ let p;
+ if(provider==="cloud"){p={messaging_product:"whatsapp",to:"<recipient number>",type:"template",template:{name:"emi_payment_alert",language:{code:"en"},components:[{type:"body",parameters:[{type:"text",text:m.id},{type:"text",text:"28 Dec 2026, "+fmtT(m.paidAt)+" IST"},{type:"text",text:inr(m.amount)}]}]}};
+  $("#waNote").textContent="WhatsApp Cloud API · POST /v21.0/<phone_number_id>/messages"}
+ else{p={From:"whatsapp:<sender>",To:"whatsapp:<recipient>",ContentSid:"HX<approved template>",ContentVariables:JSON.stringify({"1":m.id,"2":"28 Dec 2026, "+fmtT(m.paidAt)+" IST","3":inr(m.amount)})};
+  $("#waNote").textContent="Twilio · POST /2010-04-01/Accounts/<sid>/Messages.json"}
+ $("#payload").textContent=JSON.stringify(p,null,2)+(msgs.length?"":"\n\n// example values until the first alert");
+}
+function renderSched(){
+ const s=$("#sched");s.innerHTML="";
+ for(let i=0;i<5;i++){const t=document.createElement("span");t.className="tick"+(i<cycle?" done":i===cycle?" next":"");t.textContent=fmtT(START+15*i)+(i<cycle?" ✓":"");s.appendChild(t)}
+ $("#clock").textContent=fmtT(START+15*cycle);
+ $("#runLabel").textContent=cycle?"· last run "+fmtT(START+15*(cycle-1)):"";
+ $("#stCycles").textContent=cycle;$("#stCyclesSub").textContent=cycle?"Last run "+fmtT(START+15*(cycle-1))+" IST":"Every 15 min";
+ const done=cycle>=SCRIPT.length||!loans.length;
+ $("#run").disabled=running||done;$("#rerun").disabled=running||cycle===0;$("#auto").disabled=done&&!autoTimer;
+ if(cycle>=SCRIPT.length){$("#runState").textContent="Sample timeline finished";$("#runState").className="badge ok"}
+ else if(!running){$("#runState").textContent=cycle?"Cycle #"+cycle+" finished":"Idle";$("#runState").className=cycle?"badge ok":"badge"}
+}
+function renderStats(){
+ $("#stNew").textContent=outSheet.length;$("#stDup").textContent=dupCount;$("#stSent").textContent=msgs.length;
+}
+function renderAll(){renderLoans();renderOut();renderChecks();renderDb();renderChat();renderSched();renderStats()}
+
+async function runCycle(rerun){
+ if(running||!loans.length)return;
+ if(rerun?cycle===0:cycle>=SCRIPT.length)return;
+ running=true;$("#run").disabled=true;$("#rerun").disabled=true;$("#auto").disabled=false;
+ const n=rerun?cycle-1:cycle,now=START+15*n+(rerun?4:0),sc=SCRIPT[n],T=fmtT(now);
+ $("#runState").textContent=rerun?"Re-running cycle #"+(n+1):"Running cycle #"+(n+1);$("#runState").className="badge info";
+ const P=v=>$("#prog").style.width=v+"%";P(3);
+ if(n>0)log(T,"info","──────────");
+ log(T+":00","info",(rerun?"manual re-run of cycle #":"scheduler: start cycle #")+(n+1)+" (lock acquired: /tmp/emi_monitor.lock)");await sleep(260);
+ log(T+":01","info","openpyxl: loaded "+loans.length+" loan IDs from "+file.name+" [Loan IDs]");await sleep(260);
+ log(T+":02","info","playwright: chromium launched (headless), restored session from state/portal.json");await sleep(300);
+ if(n===2){log(T+":04","warn","portal: session expired, signing in again with credentials from environment");await sleep(320)}
+ log(T+":05","ok","portal: signed in, dashboard loaded");P(12);await sleep(260);
+ let newRows=[];
+ for(let i=0;i<loans.length;i++){
+  const l=loans[i];
+  if(sc.retry===l.id){log(T+":"+String(8+i).padStart(2,"0"),"warn",l.id+": timeout waiting for loan page, retry 1/2");await sleep(300)}
+  let paidAt=null;
+  if(file.sample){if(sc.paid[l.id]!=null)paidAt=START+sc.paid[l.id]}
+  else{ // uploaded file: deterministic pseudo portal results
+   const h=parseInt(hash(l.id+n).slice(0,6),16);if(h%3===0)paidAt=now-(h%26);else if(h%7===0)paidAt=now-40-(h%50)}
+  l.checked=now;l.fresh=true;
+  const amount=l.emi||Math.round((2000+(parseInt(hash(l.id).slice(0,4),16)%7000))/10)*10;
+  if(paidAt==null){l.overdue=amount;l.paidAt=null;log(T+":"+String(9+i).padStart(2,"0"),"info",l.id+": overdue "+inr(amount)+" → not paid");}
+  else{
+   l.overdue=0;l.paidAt=paidAt;const age=now-paidAt;
+   if(age>15){log(T+":"+String(9+i).padStart(2,"0"),"info",l.id+": overdue ₹0, paid "+fmtT(paidAt)+" ("+age+" min ago) → outside 15-min window");
+    checks.push({cycle:n+1,at:now,id:l.id,paidAt,amount,age,hash:hash(l.id+"|28-12-2026 "+fmtT(paidAt)+"|"+amount),result:"old",fresh:true});}
+   else{
+    const hs=hash(l.id+"|28-12-2026 "+fmtT(paidAt)+"|"+amount);
+    if(db.some(r=>r.hash===hs)){dupCount++;checks.push({cycle:n+1,at:now,id:l.id,paidAt,amount,age,hash:hs,result:"dup",fresh:true});
+     log(T+":"+String(9+i).padStart(2,"0"),"info",l.id+": overdue ₹0, paid "+fmtT(paidAt)+" → hash "+hs.slice(0,10)+" already in SQLite → duplicate, skipped")}
+    else{db.push({hash:hs,id:l.id,notified:false});const row={id:l.id,paidAt,amount,detected:now,sent:false,fresh:true};outSheet.push(row);newRows.push(row);
+     checks.push({cycle:n+1,at:now,id:l.id,paidAt,amount,age,hash:hs,result:"new",fresh:true});
+     log(T+":"+String(9+i).padStart(2,"0"),"ok",l.id+": overdue ₹0, paid "+fmtT(paidAt)+" ("+age+" min ago) → NEW, hash "+hs.slice(0,10)+" stored","new")}
+   }
+  }
+  P(12+Math.round(68*(i+1)/loans.length));renderLoans();renderChecks();renderDb();renderStats();
+  await sleep(170);
+ }
+ if(newRows.length){log(T+":22","ok","openpyxl: appended "+newRows.length+" row"+(newRows.length>1?"s":"")+" to paid_loans.xlsx [Newly paid] (atomic save)");}
+ else log(T+":22","info","openpyxl: no new rows for paid_loans.xlsx");
+ renderOut();P(86);await sleep(320);
+ log(T+":23","info","sender: "+(provider==="cloud"?"WhatsApp Cloud API":"Twilio WhatsApp API")+" · "+newRows.length+" unsent row"+(newRows.length===1?"":"s"));await sleep(260);
+ for(const r of newRows){r.sent=true;const d=db.find(x=>x.id===r.id&&!x.notified);if(d)d.notified=true;
+  msgs.push({id:r.id,paidAt:r.paidAt,amount:r.amount,sent:now,fresh:true});
+  log(T+":24","ok","sender: message delivered → "+r.id+" · "+fmtT(r.paidAt)+" · "+inr(r.amount)+" (status: delivered)");
+  renderOut();renderDb();renderChat();renderStats();await sleep(300)}
+ const dups=checks.filter(c=>c.cycle===n+1&&c.at===now&&c.result==="dup").length;
+ log(T+":26","ok",(rerun?"re-run":"cycle")+" #"+(n+1)+" finished: "+loans.length+" checked, "+newRows.length+" new, "+dups+" duplicate"+(dups===1?"":"s")+" skipped, next run "+fmtT(START+15*(n+1)));
+ P(100);if(!rerun)cycle++;running=false;renderSched();$("#rerun").disabled=cycle===0;
+ setTimeout(()=>{if(!running)$("#prog").style.width="0"},900);
+ if(cycle>=SCRIPT.length)stopAuto();
+}
+
+function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;$("#auto").textContent="Auto-run"}}
+$("#run").onclick=()=>runCycle(false);$("#rerun").onclick=()=>runCycle(true);
+$("#auto").onclick=async()=>{if(autoTimer){stopAuto();return}$("#auto").textContent="Stop auto-run";await runCycle();if(cycle<SCRIPT.length)autoTimer=setInterval(()=>{if(!running)runCycle()},1400);else stopAuto()};
+function reset(){stopAuto();loans=SAMPLE.map(l=>({...l}));file={name:"loans_input.xlsx",sample:true};cycle=0;running=false;checks=[];outSheet=[];db=[];msgs=[];dupCount=0;logLines=0;$("#log").innerHTML="";$("#prog").style.width="0";$("#runState").textContent="Idle";$("#runState").className="badge";renderAll();log("09:59:58","info","emi-monitor ready · schedule */15 · window 15 min · db emi_monitor.sqlite")}
+$("#reset").onclick=()=>{reset();toast("Demo reset")};
+
+// sheet tabs
+document.querySelectorAll("[data-sheet]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-sheet]").forEach(x=>x.classList.toggle("active",x===b));$("#sheetIn").hidden=b.dataset.sheet!=="in";$("#sheetOut").hidden=b.dataset.sheet!=="out"});
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;renderChecks()});
+document.querySelectorAll("[data-prov]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-prov]").forEach(x=>{x.classList.toggle("active",x===b)});provider=b.dataset.prov;renderChat()});
+$("#payloadBtn").onclick=()=>{const p=$("#payload");p.hidden=!p.hidden;$("#payloadBtn").textContent=p.hidden?"Show API payload":"Hide API payload"};
+$("#sampleBtn").onclick=()=>{reset();toast("Sample workbook loaded")};
+
+// file upload: .csv or .xlsx (xlsx parsed locally with DecompressionStream, no libraries)
+function parseCSV(t){const rows=[];let row=[],cur="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===","||c===";"||c==="\t"){row.push(cur);cur=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cur);rows.push(row);row=[];cur=""}else cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+async function inflate(u8){const ds=new DecompressionStream("deflate-raw");return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer())}
+async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let eocd=-1;for(let i=u8.length-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}if(eocd<0)throw new Error("Not a valid .xlsx file");
+ const n=dv.getUint16(eocd+10,true);let p=dv.getUint32(eocd+16,true);const out={};const td=new TextDecoder();
+ for(let k=0;k<n;k++){const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);const name=td.decode(u8.subarray(p+46,p+46+nl));
+  const lnl=dv.getUint16(off+26,true),lxl=dv.getUint16(off+28,true),start=off+30+lnl+lxl;const data=u8.subarray(start,start+csize);
+  out[name]=method===8?await inflate(data):data;p+=46+nl+xl+cl}
+ return out}
+async function parseXLSX(buf){const z=await unzip(buf),td=new TextDecoder(),px=s=>new DOMParser().parseFromString(td.decode(s),"application/xml");
+ const ss=z["xl/sharedStrings.xml"]?[...px(z["xl/sharedStrings.xml"]).querySelectorAll("si")].map(si=>[...si.querySelectorAll("t")].map(t=>t.textContent).join("")):[];
+ const sheetName=Object.keys(z).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];if(!sheetName)throw new Error("No worksheet found");
+ return [...px(z[sheetName]).querySelectorAll("row")].map(r=>{const row=[];r.querySelectorAll("c").forEach(c=>{const ref=c.getAttribute("r")||"",col=ref.replace(/\d+/g,"").split("").reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1;const t=c.getAttribute("t");let v=c.querySelector("v")?.textContent??"";if(t==="s")v=ss[+v]??"";else if(t==="inlineStr")v=[...c.querySelectorAll("t")].map(x=>x.textContent).join("");row[col>=0?col:row.length]=v});return row})}
+function idsFromRows(rows){if(!rows.length)return[];let col=0,start=0;const hdr=rows[0].map(c=>String(c||"").trim().toLowerCase());const hi=hdr.findIndex(h=>/loan|id|account|lan/.test(h));if(hi>=0){col=hi;start=1}else if(hdr.some(h=>h&&isNaN(h.replace(/[\s-]/g,"")))){start=1}
+ const ids=[];for(let i=start;i<rows.length;i++){const v=String(rows[i][col]??"").trim();if(v&&!ids.includes(v))ids.push(v)}return ids}
+async function loadFile(f){try{const buf=await f.arrayBuffer();const rows=/\.csv$/i.test(f.name)?parseCSV(new TextDecoder().decode(buf)):await parseXLSX(buf);const ids=idsFromRows(rows);if(!ids.length)throw new Error("No loan IDs found in the first column");
+  reset();loans=ids.slice(0,200).map(id=>({id,name:"",emi:0}));file={name:f.name,sample:false};renderAll();log(fmtT(START-1)+":59","info","preview: read "+loans.length+" loan IDs from "+f.name);toast(loans.length+" loan IDs loaded from "+f.name)}
+ catch(e){toast("Could not read this file: "+e.message)}}
+$("#pickBtn").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value=""};
+const drop=$("#drop");["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+
+// code snippets
+const CODES={
+check:'<span class="c"># check_payments.py — runs every 15 minutes (cron: */15 * * * *)</span>\n<span class="kw">import</span> hashlib, os, sqlite3, datetime <span class="kw">as</span> dt\n<span class="kw">from</span> openpyxl <span class="kw">import</span> load_workbook\n<span class="kw">from</span> playwright.sync_api <span class="kw">import</span> sync_playwright\n\nWINDOW = dt.timedelta(minutes=<span class="n">15</span>)\n\n<span class="kw">def</span> <span class="k">payment_hash</span>(loan_id, paid_at, amount):\n    raw = <span class="s">f"{loan_id}|{paid_at:%Y-%m-%d %H:%M}|{amount:.2f}"</span>\n    <span class="kw">return</span> hashlib.sha256(raw.encode()).hexdigest()\n\n<span class="kw">def</span> <span class="k">read_loan</span>(page, loan_id):\n    page.fill(<span class="s">"#loanSearch"</span>, loan_id)          <span class="c"># selectors mapped to your portal</span>\n    page.click(<span class="s">"text=Search"</span>)\n    page.wait_for_selector(<span class="s">".emi-summary"</span>)\n    overdue = money(page.inner_text(<span class="s">".overdue-amount"</span>))\n    paid_at = parse_dt(page.inner_text(<span class="s">".last-payment-time"</span>))\n    amount  = money(page.inner_text(<span class="s">".last-payment-amount"</span>))\n    <span class="kw">return</span> overdue, paid_at, amount\n\n<span class="kw">def</span> <span class="k">main</span>():\n    db = sqlite3.connect(<span class="s">"emi_monitor.sqlite"</span>)\n    ids = [r[<span class="n">0</span>].value <span class="kw">for</span> r <span class="kw">in</span> load_workbook(<span class="s">"loans_input.xlsx"</span>)[<span class="s">"Loan IDs"</span>].iter_rows(min_row=<span class="n">2</span>) <span class="kw">if</span> r[<span class="n">0</span>].value]\n    now = dt.datetime.now()\n    <span class="kw">with</span> sync_playwright() <span class="kw">as</span> p:\n        browser = p.chromium.launch(headless=<span class="kw">True</span>)\n        ctx = browser.new_context(storage_state=state_if_exists(<span class="s">"state/portal.json"</span>))\n        page = ctx.new_page()\n        ensure_logged_in(page, ctx, os.environ[<span class="s">"PORTAL_USER"</span>], os.environ[<span class="s">"PORTAL_PASS"</span>])\n        <span class="kw">for</span> loan_id <span class="kw">in</span> ids:\n            overdue, paid_at, amount = with_retry(read_loan, page, loan_id)\n            db.execute(<span class="s">"INSERT INTO checks VALUES (?,?,?,?,?)"</span>, (loan_id, now, overdue, paid_at, amount))\n            <span class="kw">if</span> overdue != <span class="n">0</span> <span class="kw">or</span> paid_at <span class="kw">is</span> <span class="kw">None</span> <span class="kw">or</span> now - paid_at > WINDOW:\n                <span class="kw">continue</span>\n            h = payment_hash(loan_id, paid_at, amount)\n            <span class="kw">try</span>:\n                db.execute(<span class="s">"INSERT INTO processed_payments VALUES (?,?,?,?,?,0)"</span>, (h, loan_id, paid_at, amount, now))\n            <span class="kw">except</span> sqlite3.IntegrityError:\n                <span class="kw">continue</span>                          <span class="c"># already processed → no duplicate alert</span>\n            append_paid_row(loan_id, paid_at, amount)  <span class="c"># sheet 2, atomic save</span>\n    db.commit()',
+notify:'<span class="c"># send_whatsapp.py — second process, runs right after each check</span>\n<span class="kw">import</span> os, sqlite3, requests\n\n<span class="kw">def</span> <span class="k">send_cloud_api</span>(loan_id, paid_at, amount):\n    url = <span class="s">f"https://graph.facebook.com/v21.0/{os.environ[\'WA_PHONE_ID\']}/messages"</span>\n    body = {\n        <span class="s">"messaging_product"</span>: <span class="s">"whatsapp"</span>, <span class="s">"to"</span>: os.environ[<span class="s">"ALERT_TO"</span>], <span class="s">"type"</span>: <span class="s">"template"</span>,\n        <span class="s">"template"</span>: {<span class="s">"name"</span>: <span class="s">"emi_payment_alert"</span>, <span class="s">"language"</span>: {<span class="s">"code"</span>: <span class="s">"en"</span>},\n            <span class="s">"components"</span>: [{<span class="s">"type"</span>: <span class="s">"body"</span>, <span class="s">"parameters"</span>: [\n                {<span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: loan_id},\n                {<span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: paid_at},\n                {<span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: amount}]}]},\n    }\n    r = requests.post(url, json=body, headers={<span class="s">"Authorization"</span>: <span class="s">f"Bearer {os.environ[\'WA_TOKEN\']}"</span>}, timeout=<span class="n">20</span>)\n    r.raise_for_status()\n\n<span class="kw">def</span> <span class="k">main</span>():\n    db = sqlite3.connect(<span class="s">"emi_monitor.sqlite"</span>)\n    pending = db.execute(<span class="s">"SELECT hash, loan_id, paid_at, amount FROM processed_payments WHERE notified = 0"</span>)\n    <span class="kw">for</span> h, loan_id, paid_at, amount <span class="kw">in</span> pending.fetchall():\n        <span class="kw">try</span>:\n            send_cloud_api(loan_id, paid_at, <span class="s">f"₹{amount:,.0f}"</span>)   <span class="c"># or send_twilio(...)</span>\n        <span class="kw">except</span> requests.RequestException <span class="kw">as</span> e:\n            log.warning(<span class="s">"send failed for %s: %s, will retry next run"</span>, loan_id, e)\n            <span class="kw">continue</span>\n        db.execute(<span class="s">"UPDATE processed_payments SET notified = 1 WHERE hash = ?"</span>, (h,))\n        mark_sent_in_sheet(loan_id)\n        db.commit()',
+schema:'<span class="c">-- schema.sql</span>\n<span class="kw">CREATE TABLE IF NOT EXISTS</span> processed_payments (\n    hash      <span class="k">TEXT PRIMARY KEY</span>,   <span class="c">-- sha256(loan_id | payment date time | amount)</span>\n    loan_id   <span class="k">TEXT NOT NULL</span>,\n    paid_at   <span class="k">TEXT NOT NULL</span>,\n    amount    <span class="k">REAL NOT NULL</span>,\n    found_at  <span class="k">TEXT NOT NULL</span>,\n    notified  <span class="k">INTEGER NOT NULL DEFAULT</span> <span class="n">0</span>\n);\n\n<span class="kw">CREATE TABLE IF NOT EXISTS</span> checks (\n    loan_id   <span class="k">TEXT NOT NULL</span>,\n    checked_at <span class="k">TEXT NOT NULL</span>,\n    overdue   <span class="k">REAL</span>,\n    paid_at   <span class="k">TEXT</span>,\n    amount    <span class="k">REAL</span>\n);\n\n<span class="c"># crontab</span>\n*/<span class="n">15</span> * * * *  cd /opt/emi-monitor && ./venv/bin/python check_payments.py >> logs/check.log <span class="n">2</span>>&<span class="n">1</span> && ./venv/bin/python send_whatsapp.py >> logs/send.log <span class="n">2</span>>&<span class="n">1</span>'
+};
+let codeTab="check";
+function renderCode(){$("#snippet").innerHTML=CODES[codeTab]}
+document.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-code]").forEach(x=>x.classList.toggle("active",x===b));codeTab=b.dataset.code;renderCode()});
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#snippet").textContent);toast("Code copied")}catch(e){toast("Copy not available")}};
+renderCode();reset();
+})();
+</script>
+</body>
+</html>
