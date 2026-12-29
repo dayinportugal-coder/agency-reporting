@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo – Java Website Text Capture Tool</title>
+<style>
+:root{--bg:#0b0f17;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--txt:#e6e9ef;--mut:#8b93a7;--acc:#7aa2ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--txt);background:radial-gradient(1200px 600px at 10% -10%,#1a2340 0,transparent 60%),var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;backdrop-filter:blur(6px)}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 12px}
+pre{margin:0;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cdd6f4;white-space:pre}
+.term{background:#05070c;border-radius:10px;padding:14px;min-height:260px}.ok{color:#7ee2a8}.dim{color:var(--mut)}
+ol{margin:0;padding-left:18px}li{margin:6px 0}.pill{display:inline-block;font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mut);margin-right:6px}
+button{background:var(--acc);color:#0b0f17;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;transition:transform .12s}button:active{transform:scale(.97)}
+</style></head><body><div class="wrap">
+<span class="pill">Java 17</span><span class="pill">Jsoup</span><span class="pill">Login + crawl</span>
+<h1>Java Website Text Capture Tool</h1>
+<p class="sub">Logs in with username + password, visits every page available after login, and saves all the text to one .txt file.</p>
+<div class="grid">
+<div class="card"><h2>How it works</h2><ol>
+<li>POST login form with your username and password, keep the session cookies.</li>
+<li>Crawl every same-domain link found after login (skips logout, no duplicates).</li>
+<li>Extract the readable text of each page.</li>
+<li>Write everything to <code>captured.txt</code>, one section per page URL.</li></ol>
+<p class="dim" style="margin-top:14px">Run: <code>java -jar capture.jar https://yoursite.com USER PASS</code><br>Form field names, CSRF tokens and page limits are adjusted to your site.</p></div>
+<div class="card"><h2>Simulated run</h2><div class="term"><pre id="t"></pre></div><p><button onclick="run()">Run again</button></p></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Core source (SiteTextCapture.java)</h2><pre>import org.jsoup.*;
+import org.jsoup.nodes.*;
+import java.nio.file.*;
+import java.util.*;
+
+public class SiteTextCapture {
+  public static void main(String[] a) throws Exception {
+    String base = a[0], user = a[1], pass = a[2];
+    // 1. Log in with username + password, keep the session cookies
+    Connection.Response login = Jsoup.connect(base + "/login")
+        .data("username", user, "password", pass)
+        .method(Connection.Method.POST).execute();
+    Map&lt;String,String&gt; cookies = login.cookies();
+
+    // 2. Crawl every page reachable after login (same domain only)
+    Deque&lt;String&gt; queue = new ArrayDeque&lt;&gt;(List.of(base + "/"));
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    StringBuilder out = new StringBuilder();
+    while (!queue.isEmpty()) {
+      String url = queue.poll();
+      if (!seen.add(url)) continue;
+      Document doc = Jsoup.connect(url).cookies(cookies).get();
+      out.append("=== ").append(url).append(" ===\n")
+         .append(doc.body().text()).append("\n\n");
+      for (Element link : doc.select("a[href]")) {
+        String next = link.absUrl("href").split("#")[0];
+        if (next.startsWith(base) &amp;&amp; !next.contains("logout")) queue.add(next);
+      }
+    }
+    // 3. Save everything to one text file
+    Files.writeString(Path.of("captured.txt"), out.toString());
+    System.out.println("Pages captured: " + seen.size());
+  }
+}</pre></div>
+<p class="dim" style="margin-top:20px;font-size:13px">Demo by Pedro Carvalho · Day in Portugal</p>
+</div><script>
+const lines=[["dim","$ java -jar capture.jar https://example-portal.com demo ******"],["","→ Logging in as demo ..."],["ok","✓ Login OK (session cookie stored)"],["","→ /dashboard ... 1,204 chars"],["","→ /account ... 642 chars"],["","→ /reports ... 3,118 chars"],["","→ /reports?page=2 ... 2,977 chars"],["","→ /messages ... 1,530 chars"],["","→ /help ... 884 chars"],["ok","✓ Pages captured: 6"],["ok","✓ Saved captured.txt (10,355 chars)"]];
+function run(){const t=document.getElementById('t');t.innerHTML='';let i=0;(function n(){if(i>=lines.length)return;const[c,s]=lines[i++];t.innerHTML+='<span class="'+c+'">'+s.replace(/</g,'&lt;')+'</span>\n';setTimeout(n,260)})()}run();
+</script></body></html>
