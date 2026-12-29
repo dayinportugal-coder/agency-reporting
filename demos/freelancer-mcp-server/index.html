@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo · Servidor MCP para a API do Freelancer</title>
+<style>
+:root{--bg:#0b0d12;--panel:#12151c;--line:#232835;--txt:#e7e9ee;--mut:#8b93a7;--acc:#7c9cff;--ok:#3ccf91;--warn:#f5b84b}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(1200px 500px at 80% -10%,#1b2340 0,transparent 60%),var(--bg);color:var(--txt)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}.sub{color:var(--mut);font-size:13px}
+.pill{font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:20px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.tool{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;transition:background .15s}
+.tool:hover{background:#1a1f2b}.tool span{color:var(--mut);font-family:Inter,sans-serif;font-size:11px}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:360px}
+.msg{padding:10px 12px;border-radius:10px;max-width:92%;animation:in .25s ease}
+.u{align-self:flex-end;background:#1e2a4d;border:1px solid #2c3b6b}.a{background:#161a23;border:1px solid var(--line)}
+.call{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#0e1118;border:1px dashed #2b3242;border-radius:8px;padding:8px 10px;color:#b9c3dc;white-space:pre-wrap}
+.call b{color:var(--acc)}.ok{color:var(--ok)}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{background:#1a2033;color:var(--txt);border:1px solid #2c3550;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;transition:all .15s}
+button:hover{border-color:var(--acc);background:#202945}
+pre{background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12px;color:#c9d2e6;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+ul{margin:0;padding-left:18px;color:#c5cbd8}li{margin:4px 0}
+footer{margin-top:24px;color:var(--mut);font-size:12px}
+</style></head><body><div class="wrap">
+<header><div><h1>Servidor MCP · API do Freelancer</h1><div class="sub">Demo interativa: o Claude Desktop cria e gere projetos através de ferramentas MCP</div></div><span class="pill">Simulação · dados de exemplo</span></header>
+<div class="grid">
+<div class="card"><h3>Ferramentas expostas</h3>
+<div class="tool">create_project<span>POST /projects</span></div>
+<div class="tool">update_project<span>PUT /projects/{id}</span></div>
+<div class="tool">set_project_status<span>close · reopen</span></div>
+<div class="tool">get_project<span>GET /projects/{id}</span></div>
+<div class="tool">list_my_projects<span>owner = me</span></div>
+<div class="tool">list_bids<span>GET /bids</span></div>
+<h3 style="margin-top:14px">Segurança</h3>
+<ul><li>OAuth2 do Freelancer, token só no keychain/variável de ambiente</li><li>Confirmação antes de publicar ou fechar</li><li>Validação de esquema (zod) em cada chamada</li><li>Logs sem dados sensíveis</li></ul></div>
+<div class="card"><h3>Conversa no Claude Desktop</h3><div class="chat" id="chat"></div>
+<div class="row"><button onclick="run(0)">1 · Criar projeto</button><button onclick="run(1)">2 · Editar orçamento</button><button onclick="run(2)">3 · Fechar projeto</button><button onclick="reset()">Limpar</button></div></div>
+</div>
+<div class="two">
+<div class="card"><h3>claude_desktop_config.json</h3><pre>{
+  "mcpServers": {
+    "freelancer": {
+      "command": "npx",
+      "args": ["-y", "freelancer-mcp"],
+      "env": { "FLN_OAUTH_TOKEN": "${env:FLN_OAUTH_TOKEN}",
+               "FLN_ENV": "sandbox" }
+    }
+  }
+}</pre></div>
+<div class="card"><h3>Exemplo de ferramenta (TypeScript)</h3><pre>server.tool("create_project", {
+  title: z.string().min(10),
+  description: z.string(),
+  budget: z.object({ min: z.number(), max: z.number() }),
+  currency: z.enum(["EUR","USD","GBP"]),
+  jobs: z.array(z.string())
+}, async (p) => {
+  const r = await fln.post("/projects/0.1/projects/", toApi(p));
+  return { content: [{ type: "text",
+    text: `Projeto ${r.result.id} criado` }] };
+});</pre></div></div>
+<div class="card" style="margin-top:16px"><h3>Entregáveis</h3><ul><li>Servidor MCP (TypeScript ou Python) com as ferramentas acima, testado primeiro no sandbox do Freelancer</li><li>Autenticação OAuth segura e renovação de token</li><li>README de instalação para Claude Desktop e outros clientes MCP (Cursor, etc.)</li><li>Testes automáticos das chamadas principais</li></ul></div>
+<footer>Pedro Carvalho · Day in Portugal — demo ilustrativa, sem ligação real à API.</footer>
+</div>
+<script>
+const S=[
+[["u","Cria um projeto: «Logótipo para padaria», orçamento 100–250 €, categoria Logo Design."],["c","<b>create_project</b>({ title: \"Logótipo para padaria\", budget: {min:100,max:250}, currency: \"EUR\", jobs: [\"Logo Design\"] })"],["c","<span class='ok'>✓ 201</span> projeto #40912345 criado (estado: active)"],["a","Feito. O projeto <b>#40912345</b> está publicado com orçamento 100–250 €."]],
+[["u","Sobe o orçamento máximo do #40912345 para 300 €."],["c","<b>update_project</b>({ id: 40912345, budget: {max:300} })"],["c","<span class='ok'>✓ 200</span> budget.max = 300"],["a","Orçamento atualizado para 100–300 €."]],
+[["u","Já escolhi alguém, fecha o projeto."],["a","Confirmas que queres fechar o #40912345? (sim/não)"],["u","sim"],["c","<b>set_project_status</b>({ id: 40912345, action: \"close\" })"],["c","<span class='ok'>✓ 200</span> estado: closed"],["a","Projeto fechado."]]];
+const chat=document.getElementById('chat');
+function add(t,h){const d=document.createElement('div');d.className=t==='c'?'call':'msg '+t;d.innerHTML=h;chat.appendChild(d)}
+function run(i){S[i].forEach((m,k)=>setTimeout(()=>add(m[0],m[1]),k*450))}
+function reset(){chat.innerHTML=''}
+run(0);
+</script></body></html>
