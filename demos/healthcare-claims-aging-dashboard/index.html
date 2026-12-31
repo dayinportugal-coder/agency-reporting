@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Healthcare Claims Aging Dashboard · Excel + Power Query demo · Pedro Carvalho</title>
+<style>:root{--ink:#0f1f33;--mut:#5b6475;--bg:#f5f7fa;--line:#e3e8ef;--g:#16a34a;--y:#d97706;--o:#ea580c;--r:#dc2626;--acc:#1d4ed8}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(120deg,#0f1f33,#1e3a5f);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}header small{opacity:.75}
+main{max-width:1100px;margin:0 auto;padding:18px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.k{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.k b{display:block;font-size:22px;margin-top:4px}.k span{color:var(--mut);font-size:12px}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}@media(max-width:800px){.row{grid-template-columns:1fr}}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}h2{font-size:14px;margin:0 0 10px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0}.bar i{display:block;height:20px;border-radius:5px;transition:width .5s}.bar em{font-style:normal;width:70px;color:var(--mut)}.bar small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}td.n{text-align:right}
+.t{padding:2px 7px;border-radius:999px;font-size:11.5px;font-weight:600}.ap{background:#fee2e2;color:var(--r)}.fu{background:#ffedd5;color:var(--o)}.ok{background:#dcfce7;color:var(--g)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.ctl label{font-size:12.5px;color:var(--mut)}input,select{padding:5px 7px;border:1px solid var(--line);border-radius:6px}
+pre{background:#0f1f33;color:#dbeafe;padding:12px;border-radius:8px;overflow:auto;font-size:12px}</style></head><body>
+<header><div><strong>Healthcare Claims Aging Dashboard</strong> <small>· Excel + Power Query build, shown as a live demo</small></div><small>Sample data · Demo by Pedro Carvalho</small></header>
+<main>
+<div class="ctl"><label>Follow-up after <input id="fu" type="number" value="30" style="width:60px"> days unpaid</label><label>Appeal if 61+ days and amount ≥ $<input id="am" type="number" value="1000" style="width:80px"></label><label>Payer <select id="py"><option>All</option></select></label></div>
+<div class="kpis"><div class="k"><span>Unpaid claims</span><b id="k1"></b></div><div class="k"><span>Total outstanding</span><b id="k2"></b></div><div class="k"><span>Need follow-up</span><b id="k3" style="color:var(--o)"></b></div><div class="k"><span>Appeal candidates</span><b id="k4" style="color:var(--r)"></b></div></div>
+<div class="row"><div class="card"><h2>Aging buckets (unpaid)</h2><div id="bars"></div></div><div class="card"><h2>Top payers by outstanding $</h2><table id="pt"></table></div></div>
+<div class="card" style="margin-top:12px"><h2>Work queue — sorted by priority (appeal first, then days × amount)</h2><table id="q"></table></div>
+<div class="card" style="margin-top:12px"><h2>How it works in Excel</h2><p>Your claims export (CSV/XLSX) is loaded by Power Query, which adds <b>Days Unpaid</b>, <b>Aging Bucket</b> and <b>Action</b> columns. One click on <i>Refresh All</i> updates the pivot tables, KPI tiles and charts — no formulas to maintain.</p>
+<pre>DaysUnpaid = Duration.Days(Date.From(DateTime.LocalNow()) - [Service Date]),
+Bucket = if [DaysUnpaid] &lt;= 30 then "0–30" else if [DaysUnpaid] &lt;= 60 then "31–60"
+         else if [DaysUnpaid] &lt;= 90 then "61–90" else "91+",
+Action = if [DaysUnpaid] &gt; 60 and [Balance] &gt;= AppealMin then "Appeal"
+         else if [DaysUnpaid] &gt; FollowUpDays then "Follow-up" else "OK"</pre></div>
+</main>
+<script>
+const payers=["Medicare","Aetna","BlueCross","UnitedHealth","Cigna","Medicaid"];let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+const C=[];for(let i=0;i<60;i++){C.push({id:"CLM-"+(10420+i),p:payers[Math.floor(rnd()*6)],d:Math.floor(rnd()*140),a:Math.round(150+rnd()*rnd()*4800)})}
+const sel=document.getElementById("py");payers.forEach(p=>sel.add(new Option(p)));
+const B=[["0–30",0,30,"var(--g)"],["31–60",31,60,"var(--y)"],["61–90",61,90,"var(--o)"],["91+",91,1e9,"var(--r)"]];const $=n=>"$"+n.toLocaleString("en-US");
+function act(c,fu,am){return c.d>60&&c.a>=am?"Appeal":c.d>fu?"Follow-up":"OK"}
+function draw(){const fu=+document.getElementById("fu").value,am=+document.getElementById("am").value,py=sel.value;const L=C.filter(c=>py=="All"||c.p==py);
+const tot=L.reduce((x,c)=>x+c.a,0);k1.textContent=L.length;k2.textContent=$(tot);k3.textContent=L.filter(c=>act(c,fu,am)=="Follow-up").length;k4.textContent=L.filter(c=>act(c,fu,am)=="Appeal").length;
+const mx=Math.max(...B.map(b=>L.filter(c=>c.d>=b[1]&&c.d<=b[2]).reduce((x,c)=>x+c.a,0)),1);
+bars.innerHTML=B.map(b=>{const g=L.filter(c=>c.d>=b[1]&&c.d<=b[2]);const v=g.reduce((x,c)=>x+c.a,0);return '<div class="bar"><em>'+b[0]+' d</em><i style="width:'+(v/mx*60)+'%;background:'+b[3]+'"></i><small>'+$(v)+' · '+g.length+' claims</small></div>'}).join("");
+const pm={};L.forEach(c=>pm[c.p]=(pm[c.p]||0)+c.a);pt.innerHTML="<tr><th>Payer</th><th class=n>Outstanding</th></tr>"+Object.entries(pm).sort((a,b)=>b[1]-a[1]).map(e=>"<tr><td>"+e[0]+"</td><td class=n>"+$(e[1])+"</td></tr>").join("");
+const o={Appeal:0,"Follow-up":1,OK:2};const Q=[...L].sort((a,b)=>o[act(a,fu,am)]-o[act(b,fu,am)]||b.d*b.a-a.d*a.a).slice(0,15);
+q.innerHTML="<tr><th>Claim</th><th>Payer</th><th class=n>Days unpaid</th><th>Bucket</th><th class=n>Amount</th><th>Action</th></tr>"+Q.map(c=>{const x=act(c,fu,am);const b=B.find(b=>c.d>=b[1]&&c.d<=b[2])[0];return "<tr><td>"+c.id+"</td><td>"+c.p+"</td><td class=n>"+c.d+"</td><td>"+b+"</td><td class=n>"+$(c.a)+"</td><td><span class='t "+(x=="Appeal"?"ap":x=="OK"?"ok":"fu")+"'>"+x+"</span></td></tr>"}).join("")}
+["fu","am"].forEach(i=>document.getElementById(i).oninput=draw);sel.onchange=draw;draw();
+</script></body></html>
